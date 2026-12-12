@@ -13,3 +13,4 @@ Domein: [Network Infrastructure and Connectivity](../) (25% van het examen)
 | 1.3.5 | Storing na WAN-migratie | [1.3.5_storing_na_wan-migratie.yaml](1.3.5_Storing_na_WAN-migratie/1.3.5_storing_na_wan-migratie.yaml) |
 | 1.3.6 | Geen internetverbinding | [1.3.6_geen_internetverbinding.yaml](1.3.6_Geen_internetverbinding/1.3.6_geen_internetverbinding.yaml) |
 | 1.3.7 | Eindlab Bakkerij De Korrel | [1.3.7_eindlab_bakkerij_de_korrel.yaml](1.3.7_Eindlab_Bakkerij_De_Korrel/1.3.7_eindlab_bakkerij_de_korrel.yaml) |
+| 1.3.8 | Eindlab Tuincentrum De Linde | [1.3.8_eindlab_tuincentrum_de_linde.yaml](1.3.8_Eindlab_Tuincentrum_De_Linde/1.3.8_eindlab_tuincentrum_de_linde.yaml) |
