@@ -1,0 +1,833 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      LAB 1.6.3 - GEEN WIFI OP DE LAPTOP (5 fouten)
+       Camping De Kreek - domein kreek.lab
+       AP (2,4 GHz kanaal 6) met twee SSID's, gekoppeld aan het LAN
+         Kreek-Gast       WPA2-Personal
+         Kreek-Personeel  WPA3-Personal (SAE)
+       R1 = gateway, DHCP- en DNS-server
+            wifi 10.163.10.0/24 + 2001:db8:163:10::/64 (SLAAC)
+       RECEPTIE-server 10.163.20.10 (receptie.kreek.lab)
+      Opdracht: open de Lab Notes (tabblad Notes).
+      Login: cisco / cisco
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -700.0
+    y1: -480.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R1
+          ipv6 unicast-routing
+          ip domain name kreek.lab
+          ip dhcp excluded-address 10.163.10.1 10.163.10.99
+          ip dhcp pool WIFI
+           network 10.163.10.0 255.255.255.0
+           default-router 10.163.10.1
+           dns-server 10.163.10.1
+           domain-name kreek.lab
+           lease 0 4
+          ip dns server
+          ip host receptie.kreek.lab 10.163.20.10 2001:DB8:163:20::10
+          interface Ethernet0/0
+           description WIFI-LAN (AP)
+           ip address 10.163.10.1 255.255.255.0
+           ipv6 address 2001:DB8:163:10::1/64
+           no shutdown
+          interface Ethernet0/1
+           description SERVERS
+           ip address 10.163.20.1 255.255.255.0
+           ipv6 address 2001:DB8:163:20::1/64
+           no shutdown
+
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: R1
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -250
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname RECEPTIE
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.163.20.10/24 dev eth0
+          ip route add default via 10.163.20.1
+          ip -6 address add 2001:db8:163:20::10/64 dev eth0
+          ip -6 route add default via 2001:db8:163:20::1
+          # eenvoudige webserver op poort 80
+          (while true; do printf 'HTTP/1.0 200 OK\r\nContent-Type: text/html\r\n\r\n<h1>Receptie Camping De Kreek</h1>\r\n' | nc -l -p 80 -w 2 >/dev/null 2>&1; done) &
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: RECEPTIE
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 350
+    y: -250
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration: []
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: SW
+    node_definition: unmanaged_switch
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -100
+    interfaces:
+      - id: i0
+        label: port0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i1
+        label: port1
+        mac_address: null
+        type: physical
+        slot: 1
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: AP
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/hostapd/lab.conf
+              permissions: '0644'
+              content: |
+                interface=wlan0
+                bridge=br0
+                driver=nl80211
+                ctrl_interface=/var/run/hostapd
+                country_code=NL
+                ieee80211d=1
+                hw_mode=g
+                channel=6
+                ieee80211n=1
+                ssid=Kreek-Gast
+                wpa=2
+                wpa_key_mgmt=WPA-PSK
+                rsn_pairwise=CCMP
+                wpa_passphrase=Zandduin2026
+
+                bss=wlan0_1
+                bridge=br0
+                ssid=Kreek-Personeel
+                wpa=2
+                wpa_key_mgmt=SAE
+                rsn_pairwise=CCMP
+                ieee80211w=2
+                sae_password=Strandpaal7!
+            - path: /etc/systemd/system/lab-ap.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab access point (hostapd)
+                After=network.target
+
+                [Service]
+                ExecStartPre=/usr/sbin/ip link set wlan0 up
+                ExecStart=/usr/sbin/hostapd /etc/hostapd/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - systemctl daemon-reload
+            - systemctl enable --now lab-ap.service
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: false
+            bridges:
+              br0:
+                interfaces: [ens2]
+                dhcp4: false
+                addresses: [10.163.10.5/24]
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: AP
+    node_definition: wireless-ap
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: 0
+    y: 50
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: TABLET-GAST
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/wpa_supplicant/lab.conf
+              permissions: '0600'
+              content: |
+                ctrl_interface=/var/run/wpa_supplicant
+                country=NL
+                p2p_disabled=1
+                network={
+                    ssid="Kreek-Gast"
+                    key_mgmt=WPA-PSK
+                    psk="Zandduin2025"
+                }
+            - path: /etc/systemd/system/lab-wifi.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab WLAN client (wpa_supplicant)
+                After=network.target
+
+                [Service]
+                ExecStart=/usr/sbin/wpa_supplicant -i wlan0 -c /etc/wpa_supplicant/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - ip link set wlan0 up
+            - ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+            - systemctl restart systemd-resolved
+            - systemctl daemon-reload
+            - systemctl enable --now lab-wifi.service
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              wlan0:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: TABLET-GAST
+    node_definition: wireless-client
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: -500
+    y: 250
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: LAPTOP-GAST
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/wpa_supplicant/lab.conf
+              permissions: '0600'
+              content: |
+                ctrl_interface=/var/run/wpa_supplicant
+                country=NL
+                p2p_disabled=1
+                network={
+                    ssid="kreek-gast"
+                    key_mgmt=WPA-PSK
+                    psk="Zandduin2026"
+                }
+            - path: /etc/systemd/system/lab-wifi.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab WLAN client (wpa_supplicant)
+                After=network.target
+
+                [Service]
+                ExecStart=/usr/sbin/wpa_supplicant -i wlan0 -c /etc/wpa_supplicant/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - ip link set wlan0 up
+            - ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+            - systemctl restart systemd-resolved
+            - systemctl daemon-reload
+            - systemctl enable --now lab-wifi.service
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              wlan0:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: LAPTOP-GAST
+    node_definition: wireless-client
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: -250
+    y: 250
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: PC-KANTOOR
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/wpa_supplicant/lab.conf
+              permissions: '0600'
+              content: |
+                ctrl_interface=/var/run/wpa_supplicant
+                country=NL
+                p2p_disabled=1
+                network={
+                    ssid="Kreek-Personeel"
+                    key_mgmt=WPA-PSK
+                    psk="Strandpaal7!"
+                }
+            - path: /etc/systemd/system/lab-wifi.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab WLAN client (wpa_supplicant)
+                After=network.target
+
+                [Service]
+                ExecStart=/usr/sbin/wpa_supplicant -i wlan0 -c /etc/wpa_supplicant/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - ip link set wlan0 up
+            - ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+            - systemctl restart systemd-resolved
+            - systemctl daemon-reload
+            - systemctl enable --now lab-wifi.service
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              wlan0:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: null
+    label: PC-KANTOOR
+    node_definition: wireless-client
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: 0
+    y: 250
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: LAPTOP-BEHEER
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/wpa_supplicant/lab.conf
+              permissions: '0600'
+              content: |
+                ctrl_interface=/var/run/wpa_supplicant
+                country=NL
+                p2p_disabled=1
+                network={
+                    ssid="Kreek-Personeel"
+                    key_mgmt=SAE
+                    sae_password="Strandpaal7!"
+                    ieee80211w=2
+                }
+            - path: /etc/systemd/system/lab-wifi.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab WLAN client (wpa_supplicant)
+                After=network.target
+
+                [Service]
+                ExecStart=/usr/sbin/wpa_supplicant -i wlan0 -c /etc/wpa_supplicant/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - ip link set wlan0 up
+            - ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+            - systemctl restart systemd-resolved
+            - systemctl daemon-reload
+            - systemctl enable --now lab-wifi.service
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n7
+    image_definition: null
+    label: LAPTOP-BEHEER
+    node_definition: wireless-client
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: 250
+    y: 250
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: TELEFOON-GAST
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/wpa_supplicant/lab.conf
+              permissions: '0600'
+              content: |
+                ctrl_interface=/var/run/wpa_supplicant
+                country=NL
+                p2p_disabled=1
+                network={
+                    ssid="Kreek-Gast"
+                    key_mgmt=WPA-PSK
+                    psk="Zandduin2026"
+                    ieee80211w=2
+                }
+            - path: /etc/systemd/system/lab-wifi.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab WLAN client (wpa_supplicant)
+                After=network.target
+
+                [Service]
+                ExecStart=/usr/sbin/wpa_supplicant -i wlan0 -c /etc/wpa_supplicant/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - ip link set wlan0 up
+            - ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+            - systemctl restart systemd-resolved
+            - systemctl daemon-reload
+            - systemctl enable --now lab-wifi.service
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              wlan0:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n8
+    image_definition: null
+    label: TELEFOON-GAST
+    node_definition: wireless-client
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: 500
+    y: 250
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n2
+    i1: i1
+    i2: i0
+    conditioning: {}
+    label: R1-Ethernet0/0<->SW-port0
+  - id: l1
+    n1: n0
+    n2: n1
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: R1-Ethernet0/1<->RECEPTIE-eth0
+  - id: l2
+    n1: n3
+    n2: n2
+    i1: i0
+    i2: i1
+    conditioning: {}
+    label: AP-ens2<->SW-port1
+lab:
+  description: 'CCNA 200-301 v2.0 - leerdoel 1.6: troubleshooting draadloze clients:
+    beveiligingsinstellingen en IP-configuratie (5 fouten + casussen Windows/macOS).'
+  notes: |2-
+
+    # Lab 1.6.3 - Geen wifi op de laptop
+
+    **Leerdoel (CCNA 200-301 v2.0, 1.6):** draadloze clientconnectiviteit troubleshooten (IP-configuratie, bereikbaarheid en **beveiligingsinstellingen van wifi**) op Windows, macOS en Linux.
+
+    In het CML-deel van dit lab zitten **5 fouten**. Daarna volgen vier praktijkcasussen van Windows en macOS (deel 2).
+
+    ## Scenario
+    Camping **De Kreek** heeft één access point (AP) met twee netwerken. Het AP is via een kabel aan het LAN gekoppeld (bridge): wificlients krijgen hun adres via DHCP van R1.
+
+    | SSID | Beveiliging | Sleutel (uit de netwerkdocumentatie) |
+    |---|---|---|
+    | `Kreek-Gast` | WPA2-Personal (PSK), AES/CCMP | `Zandduin2026` |
+    | `Kreek-Personeel` | WPA3-Personal (SAE), PMF verplicht | `Strandpaal7!` |
+
+    Doel voor iedere client: verbonden met het goede netwerk, een IPv4-adres uit 10.163.10.0/24 (plus een IPv6-adres via SLAAC), en `curl http://receptie` toont de webpagina.
+
+    | Client | Netwerk | Gebruiker zegt |
+    |---|---|---|
+    | TABLET-GAST | Kreek-Gast | "Hij blijft maar proberen te verbinden." |
+    | LAPTOP-GAST | Kreek-Gast | "Ik zie het netwerk wel staan, maar mijn laptop doet niets." |
+    | PC-KANTOOR | Kreek-Personeel | "Sinds het AP is vernieuwd, verbindt hij niet meer." |
+    | LAPTOP-BEHEER | Kreek-Personeel | "Hij zegt verbonden, maar ik heb geen internet." |
+    | TELEFOON-GAST | Kreek-Gast | "Bij mijn collega werkt het, bij mij niet. Ik heb de 'extra beveiligde' instellingen aangezet." |
+
+    Alle clients zijn Linux-wificlients (Ubuntu met wpa_supplicant). Inloggen: `cisco` / `cisco`.
+
+    ## Deel 1 - De Linux-clients
+    **Wifi op Linux in dit lab:**
+    - Het wifiprofiel staat in `/etc/wpa_supplicant/lab.conf`.
+    - wpa_supplicant draait als dienst **`lab-wifi`**. Na een wijziging: `sudo systemctl restart lab-wifi`.
+    - Het IP-adres via wifi komt van systemd-networkd. De instellingen staan in `/etc/netplan/`; activeren met `sudo netplan apply`.
+    - Op een Linux-desktop met NetworkManager doe je hetzelfde met `nmcli device wifi list`, `nmcli connection show <naam>` en `nmcli connection modify …`.
+
+    | Wat wil je weten? | Commando |
+    |---|---|
+    | Status van de verbinding | `sudo wpa_cli -i wlan0 status` |
+    | Logboek (waarom lukt het niet?) | `sudo journalctl -u lab-wifi -n 30 --no-pager` |
+    | Welke netwerken zijn er, en hoe zijn ze beveiligd? | `sudo wpa_cli -i wlan0 scan` en daarna `sudo wpa_cli -i wlan0 scan_results` |
+    | Signaal en AP | `iw dev wlan0 link` |
+    | IP-configuratie | `ip addr show wlan0`, `ip route`, `networkctl status wlan0`, `resolvectl status wlan0` |
+    | Bereikbaarheid | `ping -c3 10.163.10.1`, `ping -c3 receptie`, `curl http://receptie` |
+
+    **Werkwijze per client:**
+    1. Ziet de client het netwerk (scan)? Hoe is het netwerk beveiligd volgens de scan (`[WPA2-PSK-CCMP]`, `[WPA2-SAE-CCMP]`)?
+    2. Klopt het profiel met wat het netwerk vraagt? Controleer het SSID (exact!), `key_mgmt`, de sleutel en PMF (`ieee80211w`).
+    3. Wat zegt het logboek? Let op meldingen als `4-Way Handshake failed`, `WRONG_KEY`, of juist **helemaal geen** verbindingspoging.
+    4. Verbonden (`wpa_state=COMPLETED`)? Ga dan verder met de IP-configuratie en de bereikbaarheid.
+
+    Noteer per client: **symptoom → test → oorzaak → oplossing → controle**.
+
+    **Tip:** op het AP (log in op AP) zie je de kant van het AP:
+    - `sudo journalctl -u lab-ap -n 30 --no-pager`: aan- en afmeldingen op beide SSID's (`wlan0` = Kreek-Gast, `wlan0_1` = Kreek-Personeel)
+    - `sudo hostapd_cli -i wlan0 all_sta`: de clients die verbonden zijn met Kreek-Gast
+    - `bridge link`: welke interfaces het AP koppelt aan het bekabelde LAN (`ens2`)
+
+    ## Deel 2 - Windows en macOS (casussen)
+    Deze apparaten kunnen niet in CML. Bepaal bij elke casus de oorzaak en de oplossing.
+
+    **Casus A - Windows-laptop in de kantine (`netsh wlan show interfaces`)**
+    ```
+        Name                   : Wi-Fi
+        State                  : connected
+        SSID                   : Kreek-Gast
+        BSSID                  : 2a:91:5c:0e:44:10
+        Network type           : Infrastructure
+        Radio type             : 802.11n
+        Authentication         : WPA2-Personal
+        Cipher                 : CCMP
+        Connection mode        : Auto Connect
+        Band                   : 2.4 GHz
+        Channel                : 6
+        Receive rate (Mbps)    : 6.5
+        Transmit rate (Mbps)   : 6.5
+        Signal                 : 14%
+        Profile                : Kreek-Gast
+    ```
+    De gebruiker klaagt dat "internet heel traag is en steeds wegvalt".
+
+    **Casus B - Windows-pc van de beheerder**
+    ```
+    C:\> netsh wlan show networks
+    SSID 2 : Kreek-Personeel
+        Network type            : Infrastructure
+        Authentication          : WPA3-Personal
+        Encryption              : CCMP
+
+    C:\> netsh wlan show profile name="Kreek-Personeel"
+        Security settings
+        -----------------
+        Authentication         : WPA2-Personal
+        Cipher                 : CCMP
+        Security key           : Present
+    ```
+    Windows meldt: *"Kan geen verbinding maken met dit netwerk."* Het werkte vorige week nog.
+
+    **Casus C - Windows-laptop van een gast**
+    ```
+    C:\> netsh wlan show interfaces | findstr /C:"State" /C:"SSID" /C:"Signal"
+        State                  : connected
+        SSID                   : Kreek-Gast
+        Signal                 : 88%
+
+    C:\> ipconfig
+    Wireless LAN adapter Wi-Fi:
+       Autoconfiguration IPv4 Address. . : 169.254.81.17
+       Subnet Mask . . . . . . . . . . . : 255.255.0.0
+       Default Gateway . . . . . . . . . :
+    ```
+    Alle gasten hebben dit sinds vanochtend. Vannacht heeft de leverancier de switchpoort van het AP "opgeruimd".
+
+    **Casus D - MacBook van de receptie**
+    ```
+    $ networksetup -getairportnetwork en0
+    Current Wi-Fi Network: Kreek-Personeel
+
+    $ ipconfig getifaddr en0
+    10.163.10.117
+
+    $ ping -c2 10.163.20.10
+    64 bytes from 10.163.20.10: icmp_seq=0 ttl=63 time=3.1 ms
+    64 bytes from 10.163.20.10: icmp_seq=1 ttl=63 time=2.8 ms
+
+    $ ping -c2 receptie.kreek.lab
+    ping: cannot resolve receptie.kreek.lab: Unknown host
+
+    $ scutil --dns | grep nameserver
+      nameserver[0] : 8.8.8.8
+      nameserver[1] : 1.1.1.1
+
+    $ networksetup -getdnsservers Wi-Fi
+    8.8.8.8
+    1.1.1.1
+    ```
+    **Vragen bij de casussen:**
+    1. Geef per casus de laag/het onderdeel (RF, beveiliging, IP/DHCP, DNS), de oorzaak en de oplossing.
+    2. Casus A: wat is de relatie tussen *Signal 14%* en *Receive rate 6.5 Mbps*? Hoe zou je het signaal in dBm controleren op een Mac (`wdutil info` of Option-klik op het wifi-icoon) en op Linux?
+    3. Casus B: hoe los je dit op in Windows? (Tip: `netsh wlan delete profile name="…"`.)
+    4. Casus C: waarom geeft Windows zichzelf een 169.254-adres? Wat zou je op de switchpoort van het AP controleren?
+    5. Casus D: waarom werkt het IP-adres wel en de naam niet? Hoe zet je DNS op de Mac terug naar automatisch (`networksetup -setdnsservers Wi-Fi empty`)?
+
+    ## Reflectie
+    1. Bij welke fouten zag je in het logboek van de client **geen enkele** verbindingspoging? Waarom gebeurt er dan niets?
+    2. Waarom is "verbonden met wifi" nog geen garantie voor "internet"? Welke stappen komen na de associatie?
+    3. Welke beveiligingsinstellingen moeten op client en AP precies overeenkomen? Welke mogen verschillen (denk aan de transition mode uit lab 1.5.3)?
+  title: Lab 1.6.3 - Geen wifi op de laptop
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1

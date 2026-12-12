@@ -1,0 +1,561 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      LAB 1.6.2 - HELPDESK: INTERNET DOET HET NIET (5 fouten)
+       Dierenkliniek De Duinen - domein duinen.lab
+       VLAN 10 PERSONEEL 10.162.10.0/24 + 2001:db8:162:10::/64
+       VLAN 30 GASTEN 10.162.30.0/24 (alleen IPv4)
+       Servers 10.162.20.0/24: AGENDA 10.162.20.10 (agenda.duinen.lab)
+       R1 = gateway, DHCP- en DNS-server   SW1 = switch
+      Opdracht: open de Lab Notes (tabblad Notes).
+      Login Linux/IOS: cisco / cisco   Windows: IEUser / Passw0rd!
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -700.0
+    y1: -480.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R1
+          ipv6 unicast-routing
+          ip domain name duinen.lab
+          ip dhcp excluded-address 10.162.10.1 10.162.10.99
+          ip dhcp excluded-address 10.162.30.1 10.162.30.99
+          ip dhcp pool PERSONEEL
+           network 10.162.10.0 255.255.255.0
+           default-router 10.162.10.1
+           dns-server 10.162.10.250
+           domain-name duinen.lab
+          ip dhcp pool GASTEN
+           network 10.162.30.0 255.255.255.0
+           default-router 10.162.30.1
+           dns-server 10.162.30.1
+          ip dns server
+          ip host agenda.duinen.lab 10.162.20.10 2001:DB8:162:20::10
+          ip host r1.duinen.lab 10.162.10.1
+          ip access-list extended GASTEN-IN
+           remark gasten mogen alleen naar internet, niet naar interne netten
+           permit udp any host 10.162.30.1 eq domain
+           permit udp any any eq bootps
+           deny   ip any 10.162.10.0 0.0.0.255
+           deny   ip any 10.162.20.0 0.0.0.255
+           permit ip any any
+          interface Ethernet0/0
+           description TRUNK-SW1
+           no ip address
+           no shutdown
+          interface Ethernet0/0.10
+           description PERSONEEL
+           encapsulation dot1Q 10
+           ip address 10.162.10.1 255.255.255.0
+           ipv6 address 2001:DB8:162:10::1/64
+          interface Ethernet0/0.30
+           description GASTEN
+           encapsulation dot1Q 30
+           ip address 10.162.30.1 255.255.255.0
+           ip access-group GASTEN-IN in
+          interface Ethernet0/1
+           description SERVERS
+           ip address 10.162.20.1 255.255.255.0
+           ipv6 address 2001:DB8:162:20::1/64
+           no shutdown
+
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: R1
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -250
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname AGENDA
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.162.20.10/24 dev eth0
+          ip route add default via 10.162.20.1
+          ip -6 address add 2001:db8:162:20::10/64 dev eth0
+          ip -6 route add default via 2001:db8:162:20::1
+          # eenvoudige webserver op poort 80
+          (while true; do printf 'HTTP/1.0 200 OK\r\nContent-Type: text/html\r\n\r\n<h1>Agenda Dierenkliniek De Duinen</h1>\r\n' | nc -l -p 80 -w 2 >/dev/null 2>&1; done) &
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: AGENDA
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 350
+    y: -250
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname SW1
+          vlan 10
+           name PERSONEEL
+          vlan 30
+           name GASTEN
+          interface Ethernet0/0
+           description TRUNK-R1
+           switchport trunk encapsulation dot1q
+           switchport mode trunk
+          interface Ethernet0/1
+           description WIN11-RECEPTIE
+           switchport mode access
+           switchport access vlan 30
+           spanning-tree portfast
+          interface Ethernet0/2
+           description BALIE
+           switchport mode access
+           switchport access vlan 10
+           spanning-tree portfast
+          interface Ethernet0/3
+           description SPREEKKAMER
+           switchport mode access
+           switchport access vlan 10
+           spanning-tree portfast
+          interface Ethernet1/0
+           description LABORATORIUM
+           switchport mode access
+           switchport access vlan 10
+           spanning-tree portfast
+          interface Ethernet1/1
+           description GASTEN-WACHTKAMER
+           switchport mode access
+           switchport access vlan 30
+           spanning-tree portfast
+
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: SW1
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -50
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: Ethernet1/0
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: Ethernet1/1
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: Ethernet1/2
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: Ethernet1/3
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration: []
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: WIN11
+    node_definition: win11
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -450
+    y: 150
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname BALIE
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.162.10.21/24 dev eth0
+          ip route add default via 10.162.10.1
+          printf 'search duinen.lab\nnameserver 10.162.10.1\n' > /etc/resolv.conf
+          cat >> /etc/hosts <<'EOF'
+          # tijdelijk: oude agendaserver (migratie maart)
+          10.162.20.99   agenda.duinen.lab agenda
+          EOF
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: BALIE
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -150
+    y: 150
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname SPREEKKAMER
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          # vaste IPv6-configuratie (geen SLAAC)
+          sysctl -w net.ipv6.conf.eth0.accept_ra=0 >/dev/null
+          ip link set dev eth0 up
+          ip address add 10.162.10.22/24 dev eth0
+          ip route add default via 10.162.10.1
+          ip -6 address add 2001:db8:162:11::22/64 dev eth0
+          ip -6 route add default via 2001:db8:162:11::1
+          printf 'search duinen.lab\nnameserver 10.162.10.1\n' > /etc/resolv.conf
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: SPREEKKAMER
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 150
+    y: 150
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: LABORATORIUM
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/nftables.conf
+              permissions: '0755'
+              content: |
+                #!/usr/sbin/nft -f
+                flush ruleset
+
+                table inet werkplek {
+                    chain uit {
+                        type filter hook output priority 0; policy accept;
+                        # webfilter (installatie leverancier)
+                        ip daddr 10.162.20.0/24 tcp dport { 80, 443 } drop
+                        ip6 daddr 2001:db8:162:20::/64 tcp dport { 80, 443 } drop
+                    }
+                }
+          runcmd:
+            - systemctl enable --now nftables
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: false
+                addresses: [10.162.10.23/24]
+                routes:
+                  - to: default
+                    via: 10.162.10.1
+                nameservers:
+                  addresses: [10.162.10.1]
+                  search: [duinen.lab]
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: null
+    label: LABORATORIUM
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 450
+    y: 150
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n2
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: R1-Ethernet0/0<->SW1-Ethernet0/0
+  - id: l1
+    n1: n0
+    n2: n1
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: R1-Ethernet0/1<->AGENDA-eth0
+  - id: l2
+    n1: n3
+    n2: n2
+    i1: i0
+    i2: i2
+    conditioning: {}
+    label: WIN11-eth0<->SW1-Ethernet0/1
+  - id: l3
+    n1: n4
+    n2: n2
+    i1: i0
+    i2: i3
+    conditioning: {}
+    label: BALIE-eth0<->SW1-Ethernet0/2
+  - id: l4
+    n1: n5
+    n2: n2
+    i1: i0
+    i2: i4
+    conditioning: {}
+    label: SPREEKKAMER-eth0<->SW1-Ethernet0/3
+  - id: l5
+    n1: n6
+    n2: n2
+    i1: i0
+    i2: i5
+    conditioning: {}
+    label: LABORATORIUM-ens2<->SW1-Ethernet1/0
+lab:
+  description: 'CCNA 200-301 v2.0 - leerdoel 1.6: troubleshooting clientconnectiviteit
+    op Windows en Linux (5 fouten).'
+  notes: |-
+    # Lab 1.6.2 - Helpdesk: internet doet het niet
+
+    **Leerdoel (CCNA 200-301 v2.0, 1.6):** clientconnectiviteit troubleshooten (IP-configuratie en bereikbaarheid) op Windows en Linux.
+
+    In dit lab zitten **5 fouten**.
+
+    ## Scenario
+    Je werkt op de helpdesk van **Dierenkliniek De Duinen**. Iedereen werkt met de webapplicatie **agenda** (`http://agenda.duinen.lab`, server AGENDA 10.162.20.10). Vanochtend kwamen vier meldingen binnen.
+
+    | Melding | Werkplek | Gebruiker zegt |
+    |---|---|---|
+    | 1 | **WIN11** (receptie, Windows 11) | "Ik heb een nieuwe pc gekregen, maar de agenda opent niet. Ik zit wel op het netwerk." |
+    | 2 | **BALIE** (Linux) | "De agenda doet het niet op mijn computer. Bij mijn collega's wel." |
+    | 3 | **SPREEKKAMER** (Linux) | "De agenda opent niet. Als ik het IP-adres 10.162.20.10 intyp, werkt het wel." |
+    | 4 | **LABORATORIUM** (Ubuntu) | "Ping naar de agendaserver werkt, maar de website laadt niet." |
+
+    Het netwerk is **dual-stack**: VLAN 10 en de servers hebben ook IPv6 (2001:db8:162:10::/64 en 2001:db8:162:20::/64, SLAAC). Het gastennetwerk (VLAN 30) is alleen IPv4. De Windows-pc krijgt zijn IPv4-adres via DHCP. De Linux-werkplekken hebben een vast IPv4-adres.
+
+    **Inloggen:** Linux en IOS met `cisco` / `cisco`. WIN11 via de **VNC-console** met `IEUser` / `Passw0rd!`, tenzij je docent een ander wachtwoord opgeeft. Windows heeft na de start een paar minuten nodig.
+
+    ## Werkwijze
+    1. Begin **op de client**: bekijk de IP-configuratie, de gateway, DNS en de bereikbaarheid. Gebruik de commando's uit lab 1.6.1 (zie de tabel hieronder).
+    2. Werk bij elke melding van onder naar boven: heb ik een (goed) adres? → bereik ik de gateway? → bereik ik de server op IP-adres? → werkt de naam? → werkt de dienst (poort 80)?
+    3. Noteer per melding: **symptoom → test → oorzaak → oplossing → controle**.
+    4. Een oorzaak kan op de client zitten, maar ook in het netwerk (R1 of SW1). Los hem op waar hij zit.
+    5. Melding 1 kan meer dan één oorzaak hebben. Is het na de eerste oplossing nog niet helemaal goed, zoek dan verder.
+
+    ## Handig
+    - Windows: `ipconfig /release` en `ipconfig /renew` vragen een nieuw DHCP-adres aan; `ipconfig /flushdns` leegt de DNS-cache.
+    - Linux: `ip -6 addr`, `ip -6 route`, `ping -4` / `ping -6` en `wget http://[2001:db8::…]/` testen IPv4 en IPv6 apart.
+    - Linux: wijzigingen in `/etc/hosts` en `/etc/resolv.conf` maak je met `sudo vi`. Op Ubuntu staan de netwerkinstellingen in `/etc/netplan/` (activeren met `sudo netplan apply`).
+    - Ubuntu-firewall: `sudo nft list ruleset`. De firewall wordt bij het opstarten geladen uit `/etc/nftables.conf`.
+    - IOS: `show ip dhcp binding`, `show running-config | section dhcp`, `show interfaces status`, `show vlan brief`.
+
+    ## Opdracht
+    1. Los de vier meldingen op (samen 5 fouten).
+    2. Controleer na elke oplossing of de gebruiker echt verder kan: `curl http://agenda` / `wget -qO- http://agenda` op Linux, en `Test-NetConnection agenda -Port 80` plus de browser op Windows.
+    3. Zorg ervoor dat je oplossing ook na een herstart van de client blijft werken, waar dat in dit lab kan. Leg uit waarom dat bij de Alpine-werkplekken in dit lab niet kan.
+
+    ## Commando's per besturingssysteem
+
+    | Wat wil je weten? | Windows | Linux (Ubuntu) | Linux (Alpine/BusyBox) | macOS |
+    |---|---|---|---|---|
+    | IP-adres en masker | `ipconfig` | `ip -4 addr` | `ip addr` | `ifconfig en0` / `ipconfig getifaddr en0` |
+    | Alle details (DHCP, DNS, MAC) | `ipconfig /all`, `Get-NetIPConfiguration -Detailed` | `networkctl status ens2`, `resolvectl status` | `cat /etc/resolv.conf` | `networksetup -getinfo Ethernet`, `ipconfig getpacket en0` |
+    | Default gateway / routes | `route print`, `Get-NetRoute` | `ip route` | `ip route` | `netstat -rn`, `route -n get default` |
+    | DNS-server | `ipconfig /all`, `Get-DnsClientServerAddress` | `resolvectl status` | `cat /etc/resolv.conf` | `scutil --dns` |
+    | Naam opzoeken | `nslookup`, `Resolve-DnsName` | `dig`, `nslookup`, `resolvectl query` | `nslookup` | `dig`, `nslookup`, `dscacheutil -q host -a name …` |
+    | Bereikbaarheid | `ping`, `tracert`, `Test-NetConnection` | `ping`, `tracepath` | `ping`, `traceroute` | `ping`, `traceroute` |
+    | Poort testen | `Test-NetConnection host -Port 80` | `curl`, `nc -zv` | `wget`, `nc` | `nc -zv`, `curl` |
+    | ARP/neighbor-tabel | `arp -a`, `Get-NetNeighbor` | `ip neigh` | `ip neigh` | `arp -a`, `ndp -a` |
+    | DHCP vernieuwen | `ipconfig /release` + `/renew` | `sudo networkctl renew ens2` | `udhcpc -i eth0 -n -q` (als root) | `sudo ipconfig set en0 DHCP` |
+    | DNS-cache leegmaken | `ipconfig /flushdns` | `resolvectl flush-caches` | - | `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` |
+    | Hosts-bestand | `C:\Windows\System32\drivers\etc\hosts` | `/etc/hosts` | `/etc/hosts` | `/etc/hosts` |
+
+    ## Reflectie
+    1. Welke van de vijf fouten had je **niet** kunnen vinden met alleen `ping`?
+    2. Bij welke melding gaf `nslookup` het juiste antwoord, terwijl de applicatie toch naar het verkeerde adres ging? Waarom kan dat?
+    3. Melding 1: waarom is het belangrijk om na een wijziging in het netwerk op de client een nieuw DHCP-adres aan te vragen?
+  title: Lab 1.6.2 - Helpdesk internet doet het niet
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
