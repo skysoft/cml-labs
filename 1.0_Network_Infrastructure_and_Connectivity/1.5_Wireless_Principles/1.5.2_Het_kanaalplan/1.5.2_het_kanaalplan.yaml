@@ -1,0 +1,729 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      LAB 1.5.2 - HET KANAALPLAN (onderzoekslab)
+       Hotel Zeezicht: zes AP's, SSID HOTEL-ZEEZICHT
+       AP-1 t/m AP-4: 2,4 GHz   AP-5 en AP-6: 5 GHz
+       SURVEY = draadloze client (scant, maakt geen verbinding)
+       Gasten klagen over trage wifi. Onderzoek het kanaalplan
+       en maak een beter plan.
+      Opdracht: open de Lab Notes (tabblad Notes).
+      Login: cisco / cisco (sudo voor wijzigingen)
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -1100.0
+    y1: -520.0
+    z_index: 1
+  - border_color: '#1F4E79'
+    border_radius: 0
+    border_style: 2,2
+    color: '#DCE9F5'
+    rotation: 0
+    thickness: 2
+    type: rectangle
+    x1: -950.0
+    y1: -330.0
+    x2: 1900.0
+    y2: 280.0
+    z_index: 0
+  - border_color: '#1F4E79'
+    border_radius: 0
+    border_style: 2,2
+    color: '#E8F0DC'
+    rotation: 0
+    thickness: 2
+    type: rectangle
+    x1: -950.0
+    y1: 70.0
+    x2: 1900.0
+    y2: 280.0
+    z_index: 0
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: true
+    text_content: 1e VERDIEPING
+    text_font: monospace
+    text_italic: false
+    text_size: 14
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -930.0
+    y1: -320.0
+    z_index: 2
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: true
+    text_content: BEGANE GROND
+    text_font: monospace
+    text_italic: false
+    text_size: 14
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -930.0
+    y1: 80.0
+    z_index: 2
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: AP-1
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/hostapd/lab.conf
+              permissions: '0644'
+              content: |
+                interface=wlan0
+                driver=nl80211
+                ctrl_interface=/var/run/hostapd
+                country_code=NL
+                ieee80211d=1
+                hw_mode=g
+                channel=1
+                ieee80211n=1
+                ssid=HOTEL-ZEEZICHT
+                wpa=2
+                wpa_key_mgmt=WPA-PSK
+                rsn_pairwise=CCMP
+                wpa_passphrase=Zeezicht2026
+            - path: /etc/systemd/system/lab-ap.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab access point (hostapd)
+                After=network.target
+
+                [Service]
+                ExecStartPre=/usr/sbin/ip link set wlan0 up
+                ExecStart=/usr/sbin/hostapd /etc/hostapd/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - systemctl daemon-reload
+            - systemctl enable --now lab-ap.service
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: AP-1
+    node_definition: wireless-ap
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: -650
+    y: -200
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: AP-2
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/hostapd/lab.conf
+              permissions: '0644'
+              content: |
+                interface=wlan0
+                driver=nl80211
+                ctrl_interface=/var/run/hostapd
+                country_code=NL
+                ieee80211d=1
+                hw_mode=g
+                channel=3
+                ieee80211n=1
+                ssid=HOTEL-ZEEZICHT
+                wpa=2
+                wpa_key_mgmt=WPA-PSK
+                rsn_pairwise=CCMP
+                wpa_passphrase=Zeezicht2026
+            - path: /etc/systemd/system/lab-ap.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab access point (hostapd)
+                After=network.target
+
+                [Service]
+                ExecStartPre=/usr/sbin/ip link set wlan0 up
+                ExecStart=/usr/sbin/hostapd /etc/hostapd/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - systemctl daemon-reload
+            - systemctl enable --now lab-ap.service
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: AP-2
+    node_definition: wireless-ap
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: 0
+    y: -200
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: AP-3
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/hostapd/lab.conf
+              permissions: '0644'
+              content: |
+                interface=wlan0
+                driver=nl80211
+                ctrl_interface=/var/run/hostapd
+                country_code=NL
+                ieee80211d=1
+                hw_mode=g
+                channel=6
+                ieee80211n=1
+                ssid=HOTEL-ZEEZICHT
+                wpa=2
+                wpa_key_mgmt=WPA-PSK
+                rsn_pairwise=CCMP
+                wpa_passphrase=Zeezicht2026
+            - path: /etc/systemd/system/lab-ap.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab access point (hostapd)
+                After=network.target
+
+                [Service]
+                ExecStartPre=/usr/sbin/ip link set wlan0 up
+                ExecStart=/usr/sbin/hostapd /etc/hostapd/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - systemctl daemon-reload
+            - systemctl enable --now lab-ap.service
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: AP-3
+    node_definition: wireless-ap
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: 650
+    y: -200
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: AP-4
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/hostapd/lab.conf
+              permissions: '0644'
+              content: |
+                interface=wlan0
+                driver=nl80211
+                ctrl_interface=/var/run/hostapd
+                country_code=NL
+                ieee80211d=1
+                hw_mode=g
+                channel=6
+                ieee80211n=1
+                ssid=HOTEL-ZEEZICHT
+                wpa=2
+                wpa_key_mgmt=WPA-PSK
+                rsn_pairwise=CCMP
+                wpa_passphrase=Zeezicht2026
+            - path: /etc/systemd/system/lab-ap.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab access point (hostapd)
+                After=network.target
+
+                [Service]
+                ExecStartPre=/usr/sbin/ip link set wlan0 up
+                ExecStart=/usr/sbin/hostapd /etc/hostapd/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - systemctl daemon-reload
+            - systemctl enable --now lab-ap.service
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: AP-4
+    node_definition: wireless-ap
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: 650
+    y: 200
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: AP-5
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/hostapd/lab.conf
+              permissions: '0644'
+              content: |
+                interface=wlan0
+                driver=nl80211
+                ctrl_interface=/var/run/hostapd
+                country_code=NL
+                ieee80211d=1
+                hw_mode=a
+                channel=36
+                ieee80211n=1
+                ieee80211ac=1
+                ht_capab=[HT40+]
+                vht_oper_chwidth=1
+                vht_oper_centr_freq_seg0_idx=42
+                ssid=HOTEL-ZEEZICHT
+                wpa=2
+                wpa_key_mgmt=WPA-PSK
+                rsn_pairwise=CCMP
+                wpa_passphrase=Zeezicht2026
+            - path: /etc/systemd/system/lab-ap.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab access point (hostapd)
+                After=network.target
+
+                [Service]
+                ExecStartPre=/usr/sbin/ip link set wlan0 up
+                ExecStart=/usr/sbin/hostapd /etc/hostapd/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - systemctl daemon-reload
+            - systemctl enable --now lab-ap.service
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: AP-5
+    node_definition: wireless-ap
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: -650
+    y: 200
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: AP-6
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/hostapd/lab.conf
+              permissions: '0644'
+              content: |
+                interface=wlan0
+                driver=nl80211
+                ctrl_interface=/var/run/hostapd
+                country_code=NL
+                ieee80211d=1
+                hw_mode=a
+                channel=44
+                ieee80211n=1
+                ieee80211ac=1
+                vht_oper_chwidth=0
+                ssid=HOTEL-ZEEZICHT
+                wpa=2
+                wpa_key_mgmt=WPA-PSK
+                rsn_pairwise=CCMP
+                wpa_passphrase=Zeezicht2026
+            - path: /etc/systemd/system/lab-ap.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab access point (hostapd)
+                After=network.target
+
+                [Service]
+                ExecStartPre=/usr/sbin/ip link set wlan0 up
+                ExecStart=/usr/sbin/hostapd /etc/hostapd/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - systemctl daemon-reload
+            - systemctl enable --now lab-ap.service
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: AP-6
+    node_definition: wireless-ap
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: 0
+    y: 200
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: SURVEY
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          runcmd:
+            - ip link set wlan0 up
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: null
+    label: SURVEY
+    node_definition: wireless-client
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: 0
+    y: 0
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+links: []
+lab:
+  description: 'CCNA 200-301 v2.0 - leerdoel 1.5: onderzoekslab band- en kanaalkeuze
+    en interferentie. Onderzoek en verbeter het kanaalplan van een hotel.'
+  notes: |2-
+
+    # Lab 1.5.2 - Het kanaalplan
+
+    **Leerdoel (CCNA 200-301 v2.0, 1.5):** draadloze principes beschrijven: **band- en kanaalkeuze** en **oorzaken van interferentie**.
+
+    Dit is een **onderzoekslab**. Er is geen storing, maar wel een **slecht ontwerp** dat je onderzoekt en verbetert.
+
+    ## Scenario
+    Hotel Zeezicht heeft zes access points. Gasten klagen dat de wifi traag is, vooral 's avonds als het druk is. Een installateur heeft de AP's "gewoon ergens op een kanaal" gezet. Jij onderzoekt het kanaalplan en maakt een beter plan.
+
+    **Over de simulatie:** CML berekent de signaalsterkte alleen uit de afstand op het canvas. AP's op hetzelfde of een overlappend kanaal storen elkaar in CML **niet** echt. Daarom onderzoek je in dit lab het **ontwerp** (welke kanalen, welke kanaalbreedte, welke AP's horen elkaar) en niet de snelheid.
+
+    Alle nodes starten automatisch. Inloggen: **cisco / cisco**.
+
+    ## Deel 1 - De survey
+    1. Op **SURVEY**:
+       ```
+       sudo ip link set wlan0 up
+       sudo iw dev wlan0 scan > /tmp/scan.txt
+       grep -E "^BSS|freq|signal|primary channel|secondary channel offset|STA channel width|channel width|center freq segment 1" /tmp/scan.txt
+       ```
+    2. Log in op elk AP en noteer het BSSID: `iw dev wlan0 info` (regels `addr` en `channel`).
+    3. Vul de tabel in:
+
+    | AP | BSSID | Band | Kanaal | Kanaalbreedte (MHz) | Signaal bij SURVEY |
+    |---|---|---|---|---|---|
+    | AP-1 | | | | | |
+    | AP-2 | | | | | |
+    | AP-3 | | | | | |
+    | AP-4 | | | | | |
+    | AP-5 | | | | | |
+    | AP-6 | | | | | |
+
+    Tip: bij 5 GHz staat de breedte in het blok *VHT operation*: `channel width: 1 (80 MHz)` met `center freq segment 1: 42` betekent dat het kanaal 36 tot en met 48 beslaat.
+
+    ## Deel 2 - Wat is er mis in 2,4 GHz?
+    1. Teken de 2,4 GHz-band (kanaal 1-13, 2412-2472 MHz). Elk kanaal is ongeveer 20-22 MHz breed, terwijl de middenfrequenties maar 5 MHz uit elkaar liggen. Teken de kanalen van AP-1 tot en met AP-4.
+    2. Welke kanalen overlappen elkaar gedeeltelijk? Dat heet **adjacent channel interference** (ACI).
+    3. Welke AP's gebruiken precies hetzelfde kanaal én horen elkaar goed (kijk naar hun posities op het canvas)? Dat heet **co-channel interference** (CCI) of contention: de AP's en hun clients moeten om de beurt zenden (CSMA/CA).
+    4. Waarom is ACI eigenlijk erger dan CCI?
+    5. Welke drie kanalen gebruik je in Europa normaal in 2,4 GHz, en waarom precies die?
+
+    ## Deel 3 - Wat is er mis in 5 GHz?
+    1. AP-5 gebruikt 80 MHz. Welke 20 MHz-kanalen bezet AP-5 daarmee?
+    2. AP-6 staat op kanaal 44. Wat is het probleem?
+    3. Hoeveel niet-overlappende kanalen heeft 5 GHz (in Europa) bij 20, 40 en 80 MHz? Waarom kiest een ontwerper in een druk gebouw vaak voor 20 of 40 MHz in plaats van 80 MHz?
+    4. Wat is **DFS**? Welke 5 GHz-kanalen vallen eronder, en wat moet een AP doen voordat hij op zo'n kanaal mag zenden?
+
+    ## Deel 4 - Experiment: 40 MHz in 2,4 GHz
+    1. Log in op **AP-2** en bekijk de configuratie: `cat /etc/hostapd/lab.conf`.
+    2. Zet AP-2 op kanaal 9 met 40 MHz:
+       ```
+       sudo sed -i 's/^channel=.*/channel=9/' /etc/hostapd/lab.conf
+       echo 'ht_capab=[HT40-]' | sudo tee -a /etc/hostapd/lab.conf
+       sudo systemctl restart lab-ap
+       sleep 5
+       sudo journalctl -u lab-ap -n 10 --no-pager
+       iw dev wlan0 info | grep channel
+       ```
+    3. Welke breedte gebruikt AP-2 nu echt? Lees de melding in de journal. Waarom doet hostapd dit? Wat zegt dit over 40 MHz in 2,4 GHz?
+    4. Zet de regel `ht_capab` weer uit: `sudo sed -i '/^ht_capab/d' /etc/hostapd/lab.conf`
+
+    ## Deel 5 - Het nieuwe kanaalplan
+    1. Maak een nieuw kanaalplan voor alle zes AP's. Houd rekening met de posities op het canvas (welke AP's zijn buren?). Leg per AP uit waarom je dat kanaal en die breedte kiest.
+    2. Voer je plan uit. Per AP:
+       ```
+       sudo sed -i 's/^channel=.*/channel=NIEUW/' /etc/hostapd/lab.conf
+       sudo systemctl restart lab-ap
+       iw dev wlan0 info | grep channel
+       ```
+       Voor AP-5 pas je ook de breedte aan:
+       - **40 MHz** (kanaal 36+40): zet `vht_oper_chwidth=0` en `vht_oper_centr_freq_seg0_idx=38`. De regel `ht_capab=[HT40+]` blijft staan.
+       - **20 MHz**: zet `vht_oper_chwidth=0` en verwijder de regels `ht_capab` en `vht_oper_centr_freq_seg0_idx`.
+       - Een regel verwijderen gaat zo: `sudo sed -i '/^ht_capab/d' /etc/hostapd/lab.conf`
+    3. Controleer je plan met een nieuwe survey op SURVEY.
+    4. In een echt netwerk doet een controller dit vaak automatisch. Zoek op wat **RRM** (Radio Resource Management) en **DCA** (Dynamic Channel Assignment) doen.
+
+    ## Deel 6 - Andere oorzaken van interferentie
+    Niet alle storing komt van andere AP's. Hieronder staan **voorbeeldwaarnemingen** uit echte netwerken. Welke oorzaak past bij elke waarneming, en wat zou je doen?
+
+    **A.** Spectrumanalyse in de personeelskantine, elke dag tussen 12:00 en 13:00: een breed blok energie van ongeveer 2450 tot 2470 MHz, dat steeds even aan en uit gaat. De kanaalbezetting op kanaal 9-11 springt naar 70 %, maar het aantal wifi-clients is niet veranderd.
+
+    **B.** In een vergaderzaal korte, smalle pieken verspreid over de hele 2,4 GHz-band, honderden keren per seconde op steeds een andere frequentie. Ze komen van de draadloze headsets en presentatie-afstandsbedieningen.
+
+    **C.** Logmelding van een AP in 5 GHz:
+    ```
+    Radar detected on channel 52, moving to channel 112 (Non-Occupancy: 30 min)
+    ```
+    Alle clients van dit AP waren een paar seconden hun verbinding kwijt.
+
+    **D.** Een survey van een appartementencomplex toont op kanaal 6 zeventien verschillende netwerken van buren, waarvan vier met een signaal sterker dan −70 dBm. Het eigen netwerk staat ook op kanaal 6.
+
+    **E.** Een beveiligingscamera met een "draadloze videozender" op 2,4 GHz, die continu uitzendt. Het signaal is overal in het magazijn te zien als een constant blok van 20 MHz, en de ruisvloer stijgt van −95 naar −75 dBm.
+
+    ## Reflectie
+    1. Waarom is "zoveel mogelijk kanaalbreedte" niet altijd beter?
+    2. Wat is het voordeel van 6 GHz (wifi 6E/7) voor het kanaalplan?
+    3. Welke informatie heeft een spectrumanalyzer die een gewone wifi-scan (zoals in deel 1) niet heeft?
+  title: Lab 1.5.2 - Het kanaalplan
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1

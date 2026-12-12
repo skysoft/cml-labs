@@ -1,0 +1,644 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      LAB 1.5.1 - SIGNAAL OP DE WERKVLOER (verkenningslab)
+       Drie AP's met SSID DE-WERKVLOER (WPA2):
+         AP-KANTOOR  2,4 GHz kanaal 1
+         AP-MAGAZIJN 2,4 GHz kanaal 6
+         AP-KANTINE  2,4 GHz kanaal 11
+       LAPTOP = draadloze client. Sleep hem naar de meetpunten A-F.
+       In CML bepaalt de AFSTAND op het canvas de signaalsterkte.
+      Opdracht: open de Lab Notes (tabblad Notes).
+      Login: cisco / cisco
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -1500.0
+    y1: -1000.0
+    z_index: 1
+  - border_color: '#1F4E79'
+    border_radius: 0
+    border_style: 2,2
+    color: '#DCE9F5'
+    rotation: 0
+    thickness: 2
+    type: rectangle
+    x1: -1500.0
+    y1: -600.0
+    x2: 1000.0
+    y2: 800.0
+    z_index: 0
+  - border_color: '#1F4E79'
+    border_radius: 0
+    border_style: 2,2
+    color: '#E8F0DC'
+    rotation: 0
+    thickness: 2
+    type: rectangle
+    x1: 500.0
+    y1: -600.0
+    x2: 1000.0
+    y2: 800.0
+    z_index: 0
+  - border_color: '#1F4E79'
+    border_radius: 0
+    border_style: 2,2
+    color: '#F5EBDC'
+    rotation: 0
+    thickness: 2
+    type: rectangle
+    x1: -500.0
+    y1: 450.0
+    x2: 1000.0
+    y2: 700.0
+    z_index: 0
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: true
+    text_content: KANTOOR
+    text_font: monospace
+    text_italic: false
+    text_size: 18
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -1480.0
+    y1: -590.0
+    z_index: 2
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: true
+    text_content: MAGAZIJN
+    text_font: monospace
+    text_italic: false
+    text_size: 18
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 520.0
+    y1: -590.0
+    z_index: 2
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: true
+    text_content: KANTINE
+    text_font: monospace
+    text_italic: false
+    text_size: 18
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -480.0
+    y1: 460.0
+    z_index: 2
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: true
+    text_content: A
+    text_font: monospace
+    text_italic: false
+    text_size: 22
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -900.0
+    y1: -150.0
+    z_index: 2
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: true
+    text_content: B
+    text_font: monospace
+    text_italic: false
+    text_size: 22
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 0.0
+    y1: -250.0
+    z_index: 2
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: true
+    text_content: C
+    text_font: monospace
+    text_italic: false
+    text_size: 22
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 1100.0
+    y1: -150.0
+    z_index: 2
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: true
+    text_content: D
+    text_font: monospace
+    text_italic: false
+    text_size: 22
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 100.0
+    y1: 650.0
+    z_index: 2
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: true
+    text_content: E (parkeerplaats)
+    text_font: monospace
+    text_italic: false
+    text_size: 16
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -2300.0
+    y1: 1100.0
+    z_index: 2
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: true
+    text_content: F (fietsenstalling)
+    text_font: monospace
+    text_italic: false
+    text_size: 16
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 2000.0
+    y1: 1400.0
+    z_index: 2
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: AP-KANTOOR
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/hostapd/lab.conf
+              permissions: '0644'
+              content: |
+                interface=wlan0
+                driver=nl80211
+                ctrl_interface=/var/run/hostapd
+                country_code=NL
+                ieee80211d=1
+                hw_mode=g
+                channel=1
+                ieee80211n=1
+                ssid=DE-WERKVLOER
+                wpa=2
+                wpa_key_mgmt=WPA-PSK
+                rsn_pairwise=CCMP
+                wpa_passphrase=Werkvloer2026
+            - path: /etc/systemd/system/lab-ap.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab access point (hostapd)
+                After=network.target
+
+                [Service]
+                ExecStartPre=/usr/sbin/ip link set wlan0 up
+                ExecStart=/usr/sbin/hostapd /etc/hostapd/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - systemctl daemon-reload
+            - systemctl enable --now lab-ap.service
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: AP-KANTOOR
+    node_definition: wireless-ap
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: -1000
+    y: -200
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: AP-MAGAZIJN
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/hostapd/lab.conf
+              permissions: '0644'
+              content: |
+                interface=wlan0
+                driver=nl80211
+                ctrl_interface=/var/run/hostapd
+                country_code=NL
+                ieee80211d=1
+                hw_mode=g
+                channel=6
+                ieee80211n=1
+                ssid=DE-WERKVLOER
+                wpa=2
+                wpa_key_mgmt=WPA-PSK
+                rsn_pairwise=CCMP
+                wpa_passphrase=Werkvloer2026
+            - path: /etc/systemd/system/lab-ap.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab access point (hostapd)
+                After=network.target
+
+                [Service]
+                ExecStartPre=/usr/sbin/ip link set wlan0 up
+                ExecStart=/usr/sbin/hostapd /etc/hostapd/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - systemctl daemon-reload
+            - systemctl enable --now lab-ap.service
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: AP-MAGAZIJN
+    node_definition: wireless-ap
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: 1000
+    y: -200
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: AP-KANTINE
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/hostapd/lab.conf
+              permissions: '0644'
+              content: |
+                interface=wlan0
+                driver=nl80211
+                ctrl_interface=/var/run/hostapd
+                country_code=NL
+                ieee80211d=1
+                hw_mode=g
+                channel=11
+                ieee80211n=1
+                ssid=DE-WERKVLOER
+                wpa=2
+                wpa_key_mgmt=WPA-PSK
+                rsn_pairwise=CCMP
+                wpa_passphrase=Werkvloer2026
+            - path: /etc/systemd/system/lab-ap.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab access point (hostapd)
+                After=network.target
+
+                [Service]
+                ExecStartPre=/usr/sbin/ip link set wlan0 up
+                ExecStart=/usr/sbin/hostapd /etc/hostapd/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - systemctl daemon-reload
+            - systemctl enable --now lab-ap.service
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: AP-KANTINE
+    node_definition: wireless-ap
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: 0
+    y: 800
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: LAPTOP
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/wpa_supplicant/lab.conf
+              permissions: '0600'
+              content: |
+                ctrl_interface=/var/run/wpa_supplicant
+                country=NL
+                p2p_disabled=1
+                network={
+                    ssid="DE-WERKVLOER"
+                    psk="Werkvloer2026"
+                    key_mgmt=WPA-PSK
+                }
+            - path: /etc/systemd/system/lab-wifi.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab WLAN client (wpa_supplicant)
+                After=network.target
+
+                [Service]
+                ExecStart=/usr/sbin/wpa_supplicant -i wlan0 -c /etc/wpa_supplicant/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - ip link set wlan0 up
+            - systemctl daemon-reload
+            - systemctl enable --now lab-wifi.service
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: LAPTOP
+    node_definition: wireless-client
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: -900
+    y: -100
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+links: []
+lab:
+  description: 'CCNA 200-301 v2.0 - leerdoel 1.5: verkenningslab RF-eigenschappen
+    en bandkeuze. Doe een site survey met een draadloze client.'
+  notes: |-
+    # Lab 1.5.1 - Signaal op de werkvloer
+
+    **Leerdoel (CCNA 200-301 v2.0, 1.5):** draadloze principes beschrijven: **RF-eigenschappen** en **bandkeuze**.
+
+    Dit is een **verkenningslab**: er zitten geen fouten in. Je doet een kleine *site survey*: je meet de signaalsterkte op verschillende plekken in het gebouw.
+
+    ## Hoe werkt draadloos in CML?
+    De nodes AP-KANTOOR, AP-MAGAZIJN, AP-KANTINE en LAPTOP hebben een (gesimuleerde) wifi-kaart. Er zijn geen kabels nodig: alle draadloze nodes in het lab delen dezelfde "ether". CML berekent de signaalsterkte uit de **afstand tussen de nodes op het canvas**. Als je LAPTOP versleept, verandert het signaal direct.
+
+    **Let op, beperking van de simulatie:** CML rekent alleen met de afstand. In het echt spelen ook de frequentie (2,4, 5 of 6 GHz), het zendvermogen, muren, mensen en reflecties een grote rol. Daar kom je in deel 5 op terug.
+
+    Alle nodes starten automatisch. De AP's zenden uit, en LAPTOP maakt zelf verbinding met DE-WERKVLOER. Dat duurt na de start ongeveer 1-2 minuten. Inloggen: **cisco / cisco**.
+
+    ## Handige commando's op LAPTOP
+    | Commando | Wat zie je? |
+    |---|---|
+    | `iw dev wlan0 link` | met welk AP (BSSID) je verbonden bent, de frequentie en het **signaal** (dBm) |
+    | `sudo wpa_cli -i wlan0 status` | verbindingsstatus |
+    | `sudo wpa_cli -i wlan0 signal_poll` | RSSI, linksnelheid en frequentie van de huidige verbinding |
+
+    **De scan** (alle AP's die LAPTOP hoort, met frequentie en signaal):
+    ```
+    sudo iw dev wlan0 scan | grep -E "^BSS|SSID|freq|signal"
+    ```
+
+    Het **BSSID** is het MAC-adres van de radio van een AP. Noteer eerst welk BSSID bij welk AP hoort: log in op elk AP en voer `iw dev wlan0 info` uit (regel `addr`).
+
+    ## Deel 1 - Eerste meting
+    1. Op LAPTOP: `iw dev wlan0 link`. Met welk AP ben je verbonden, op welke frequentie, en met welk signaal?
+    2. Voer de scan uit. Welke drie AP's hoor je? Zet ze in een tabel met BSSID, frequentie, kanaal en signaal.
+    3. Reken de frequenties om naar kanalen. In 2,4 GHz is kanaal 1 = 2412 MHz, en elk volgend kanaal ligt 5 MHz hoger. Waarom zijn juist de kanalen 1, 6 en 11 gekozen?
+
+    ## Deel 2 - Site survey
+    Op het canvas staan de meetpunten **A** tot en met **F**. Zoom zo nodig uit, want het gebouw is groot. Sleep LAPTOP naar elk meetpunt. Laat LAPTOP daarna opnieuw zoeken naar AP's en meet:
+    ```
+    sudo wpa_cli -i wlan0 scan
+    sleep 10
+    sudo wpa_cli -i wlan0 scan_results
+    iw dev wlan0 link
+    ```
+    Vul de tabel in:
+
+    | Meetpunt | Signaal AP-KANTOOR | Signaal AP-MAGAZIJN | Signaal AP-KANTINE | Verbonden met (en signaal) |
+    |---|---|---|---|---|
+    | A | | | | |
+    | B | | | | |
+    | C | | | | |
+    | D | | | | |
+    | E | | | | |
+    | F | | | | |
+
+    1. Wat gebeurt er met het signaal als de afstand groter wordt? Is dat verband lineair? (Tip: vergelijk wat er gebeurt als de afstand verdubbelt.)
+    2. Op welk(e) meetpunt(en) wisselde LAPTOP van AP (**roaming**)? Op welk meetpunt bleef LAPTOP verbonden met een ver AP, terwijl er een veel sterker AP in de buurt was?
+    3. Een veelgebruikte ontwerpregel is: overal minimaal **-67 dBm** voor spraak en video, en ongeveer 15-20 % overlap tussen de cellen. Op welke meetpunten wordt aan die regel voldaan (voor het beste AP)? Waar zou je een extra AP plaatsen?
+
+    ## Deel 3 - Waarom roamt de laptop (niet)?
+    Niet het AP, maar de **client** beslist wanneer hij roamt. Zet de uitgebreide log van wpa_supplicant aan, sleep LAPTOP naar een ander meetpunt en laat hem opnieuw zoeken:
+    ```
+    sudo wpa_cli -i wlan0 log_level debug
+    sudo wpa_cli -i wlan0 scan
+    sleep 10
+    sudo journalctl -u lab-wifi --since "-15s" --no-pager | grep -E "Current BSS|Selected BSS|roam"
+    ```
+    Zet de log daarna weer terug: `sudo wpa_cli -i wlan0 log_level info`
+
+    1. Wat betekenen `level` en `snr` in de regels *Current BSS* en *Selected BSS*?
+    2. Welke reden geeft LAPTOP als hij **niet** roamt? Bij welke waarde roamt hij wel?
+    3. Een client die te lang aan een ver AP "blijft plakken" heet een **sticky client**. Waarom is dat slecht voor die client? En waarom ook voor alle andere clients op dat AP? (Tip: een zwak signaal geeft een lage datasnelheid, dus de client houdt het kanaal langer bezet.)
+    4. Hoe proberen netwerkbeheerders sticky clients te voorkomen? Zoek op: *minimum RSSI*, *802.11k/v/r* en *band steering*.
+
+    ## Deel 4 - Rekenen met dBm
+    1. dBm is een logaritmische eenheid: 0 dBm = 1 mW. Vul in:
+
+    | dBm | mW |
+    |---|---|
+    | 30 | |
+    | 20 | |
+    | 10 | |
+    | 3 | |
+    | 0 | 1 |
+    | -10 | |
+    | -30 | |
+    | -70 | |
+
+    2. Wat betekenen de vuistregels **+3 dB = 2× het vermogen** en **+10 dB = 10× het vermogen**? Een AP zendt op 100 mW. Hoeveel dBm is dat? En als je het vermogen halveert?
+    3. Je meet −60 dBm op meetpunt A en −80 dBm op meetpunt E. Hoeveel keer zwakker is het signaal op E?
+    4. **SNR** (signal-to-noise ratio) = signaal − ruisvloer. De ruisvloer is in een kantoor ongeveer **−92 dBm**. Bereken de SNR op meetpunt A en E. Voor een stabiele verbinding wil je minimaal 20-25 dB SNR. Wordt dat gehaald?
+    5. Wat is **RSSI**? Waarom is RSSI alleen niet genoeg om de kwaliteit van een verbinding te beoordelen?
+
+    ## Deel 5 - De echte wereld (theorie)
+    1. **Experiment: 5 GHz.** Zet AP-KANTINE om naar 5 GHz, kanaal 36:
+       ```
+       sudo sed -i 's/^hw_mode=g/hw_mode=a/; s/^channel=11/channel=36/' /etc/hostapd/lab.conf
+       sudo systemctl restart lab-ap
+       iw dev wlan0 info | grep channel
+       ```
+       Sleep LAPTOP naar meetpunt A en laat hem opnieuw verbinden: `sudo systemctl restart lab-wifi`. Wacht 20 s en kijk met `iw dev wlan0 link` en `sudo wpa_cli -i wlan0 scan_results`. Met welk AP verbindt LAPTOP, en is dat het sterkste signaal? Waarom kiezen moderne clients (en *band steering* op AP's) bewust voor 5 GHz?
+    2. Vergelijk in de scan het signaal van AP-KANTINE op 5 GHz met het signaal op 2,4 GHz vanaf dezelfde plek. In CML is dat hetzelfde. Wat zou je in een echt gebouw verwachten, en waarom?
+    3. Vul in:
+
+    | | 2,4 GHz | 5 GHz | 6 GHz |
+    |---|---|---|---|
+    | Bereik | | | |
+    | Doordringing (muren) | | | |
+    | Aantal niet-overlappende 20 MHz-kanalen | | | |
+    | Storingsbronnen | | | |
+    | Welke wifi-standaarden? | | | |
+
+    4. Leg uit wat de volgende RF-verschijnselen zijn, en geef bij elk een voorbeeld uit een kantoor of magazijn: **absorptie**, **reflectie**, **refractie**, **verstrooiing (scattering)**, **diffractie**, **free space path loss**.
+    5. Een magazijn heeft hoge stellingen met metalen schappen en dozen met flessen water. Welk verschijnsel speelt daar, en wat betekent dat voor het aantal AP's?
+    6. In CML heeft het zendvermogen van een AP geen invloed op het signaal. Waarom is in het echt "zendvermogen zo hoog mogelijk" vaak juist **geen** goed idee? (Tip: denk aan de client, die terug moet zenden.)
+
+    ## Reflectie
+    1. Waarom doet een netwerkbeheerder een site survey vóór én na het plaatsen van AP's?
+    2. Wat is het verschil tussen een site survey met een laptop (zoals hier) en een **predictive survey** met software op een plattegrond?
+    3. Je baas zegt: "Zet gewoon één heel sterk AP in het midden van het gebouw." Geef twee redenen waarom dat geen goed plan is.
+  title: Lab 1.5.1 - Signaal op de werkvloer
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1

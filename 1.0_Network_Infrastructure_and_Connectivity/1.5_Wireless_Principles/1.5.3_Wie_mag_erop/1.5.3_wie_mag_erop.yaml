@@ -1,0 +1,409 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      LAB 1.5.3 - WIE MAG EROP? (onderzoekslab)
+       AP-SECURE zendt zes SSID's uit (2,4 GHz kanaal 6):
+         GAST-OPEN, GAST-OWE, KANTOOR-WPA2, KANTOOR-WPA3,
+         KANTOOR-MIX en PERSONEEL-8021X
+       LAPTOP: verbind met 'verbind <naam>' (zie Notes)
+      Opdracht: open de Lab Notes (tabblad Notes).
+      Login: cisco / cisco
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -700.0
+    y1: -320.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: AP-SECURE
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/hostapd/lab.conf
+              permissions: '0644'
+              content: |
+                interface=wlan0
+                driver=nl80211
+                ctrl_interface=/var/run/hostapd
+                country_code=NL
+                ieee80211d=1
+                hw_mode=g
+                channel=6
+                ieee80211n=1
+                ssid=GAST-OPEN
+                auth_algs=1
+
+                bss=wlan0_1
+                ssid=KANTOOR-WPA2
+                wpa=2
+                wpa_key_mgmt=WPA-PSK
+                rsn_pairwise=CCMP
+                wpa_passphrase=Lente2026!
+
+                bss=wlan0_2
+                ssid=KANTOOR-WPA3
+                wpa=2
+                wpa_key_mgmt=SAE
+                rsn_pairwise=CCMP
+                ieee80211w=2
+                sae_password=Zomer2026!
+
+                bss=wlan0_3
+                ssid=KANTOOR-MIX
+                wpa=2
+                wpa_key_mgmt=WPA-PSK SAE
+                rsn_pairwise=CCMP
+                ieee80211w=1
+                wpa_passphrase=Herfst2026!
+
+                bss=wlan0_4
+                ssid=PERSONEEL-8021X
+                wpa=2
+                wpa_key_mgmt=WPA-EAP
+                rsn_pairwise=CCMP
+                ieee8021x=1
+                eap_server=1
+                eap_user_file=/etc/hostapd/eap_user
+                ca_cert=/etc/hostapd/server.pem
+                server_cert=/etc/hostapd/server.pem
+                private_key=/etc/hostapd/server.key
+
+                bss=wlan0_5
+                ssid=GAST-OWE
+                wpa=2
+                wpa_key_mgmt=OWE
+                rsn_pairwise=CCMP
+                ieee80211w=2
+            - path: /etc/hostapd/eap_user
+              permissions: '0600'
+              content: |
+                * PEAP
+                "student1" MSCHAPV2 "Winter2026!" [2]
+            - path: /etc/systemd/system/lab-ap.service
+              permissions: '0644'
+              content: |
+                [Unit]
+                Description=Lab access point (hostapd)
+                After=network.target
+
+                [Service]
+                ExecStartPre=/usr/sbin/ip link set wlan0 up
+                ExecStart=/usr/sbin/hostapd /etc/hostapd/lab.conf
+                Restart=on-failure
+                RestartSec=5
+
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - openssl req -x509 -newkey rsa:2048 -nodes -keyout /etc/hostapd/server.key -out /etc/hostapd/server.pem -days 3650 -subj /CN=radius.lab.local
+            - systemctl daemon-reload
+            - systemctl enable --now lab-ap.service
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: AP-SECURE
+    node_definition: wireless-ap
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: -150
+    y: 0
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: LAPTOP
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/lab-wifi/open.conf
+              permissions: '0644'
+              content: |
+                ctrl_interface=/var/run/wpa_supplicant
+                country=NL
+                p2p_disabled=1
+                network={
+                    ssid="GAST-OPEN"
+                    key_mgmt=NONE
+                }
+            - path: /etc/lab-wifi/wpa2.conf
+              permissions: '0644'
+              content: |
+                ctrl_interface=/var/run/wpa_supplicant
+                country=NL
+                p2p_disabled=1
+                network={
+                    ssid="KANTOOR-WPA2"
+                    key_mgmt=WPA-PSK
+                    psk="Lente2026!"
+                }
+            - path: /etc/lab-wifi/wpa3.conf
+              permissions: '0644'
+              content: |
+                ctrl_interface=/var/run/wpa_supplicant
+                country=NL
+                p2p_disabled=1
+                network={
+                    ssid="KANTOOR-WPA3"
+                    key_mgmt=SAE
+                    sae_password="Zomer2026!"
+                    ieee80211w=2
+                }
+            - path: /etc/lab-wifi/mix-als-wpa2.conf
+              permissions: '0644'
+              content: |
+                ctrl_interface=/var/run/wpa_supplicant
+                country=NL
+                p2p_disabled=1
+                network={
+                    ssid="KANTOOR-MIX"
+                    key_mgmt=WPA-PSK
+                    psk="Herfst2026!"
+                }
+            - path: /etc/lab-wifi/mix-als-wpa3.conf
+              permissions: '0644'
+              content: |
+                ctrl_interface=/var/run/wpa_supplicant
+                country=NL
+                p2p_disabled=1
+                network={
+                    ssid="KANTOOR-MIX"
+                    key_mgmt=SAE
+                    sae_password="Herfst2026!"
+                    ieee80211w=2
+                }
+            - path: /etc/lab-wifi/owe.conf
+              permissions: '0644'
+              content: |
+                ctrl_interface=/var/run/wpa_supplicant
+                country=NL
+                p2p_disabled=1
+                network={
+                    ssid="GAST-OWE"
+                    key_mgmt=OWE
+                    ieee80211w=2
+                }
+            - path: /etc/lab-wifi/enterprise.conf
+              permissions: '0644'
+              content: |
+                ctrl_interface=/var/run/wpa_supplicant
+                country=NL
+                p2p_disabled=1
+                network={
+                    ssid="PERSONEEL-8021X"
+                    key_mgmt=WPA-EAP
+                    eap=PEAP
+                    identity="student1"
+                    password="VUL-HIER-IN"
+                    phase2="auth=MSCHAPV2"
+                }
+            - path: /usr/local/bin/verbind
+              permissions: '0755'
+              content: |
+                #!/bin/sh
+                # gebruik: verbind <naam>   (bijv. verbind wpa2)  of  verbind /tmp/eigen.conf
+                f="$1"; [ -f "$f" ] || f="/etc/lab-wifi/$1.conf"
+                [ -f "$f" ] || { echo "Bestand niet gevonden: $1"; ls /etc/lab-wifi; exit 1; }
+                sudo pkill wpa_supplicant 2>/dev/null; sleep 1
+                sudo rm -f /tmp/wpa.log
+                sudo wpa_supplicant -B -i wlan0 -c "$f" -f /tmp/wpa.log
+                echo "Verbinden met $f ... (20 s)"; sleep 20
+                sudo wpa_cli -i wlan0 status | grep -E "^ssid|^bssid|^freq|key_mgmt|pairwise_cipher|group_cipher|pmf|wpa_state|EAP state|selectedMethod"
+          runcmd:
+            - ip link set wlan0 up
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                optional: true
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: LAPTOP
+    node_definition: wireless-client
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 1024
+    tags: []
+    x: 150
+    y: 0
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+links: []
+lab:
+  description: 'CCNA 200-301 v2.0 - leerdoel 1.5: onderzoekslab beveiligingsprotocollen
+    (open, OWE, WPA2, WPA3, transition mode, 802.1X).'
+  notes: |2-
+
+    # Lab 1.5.3 - Wie mag erop?
+
+    **Leerdoel (CCNA 200-301 v2.0, 1.5):** draadloze principes beschrijven: **beveiligingsprotocollen**.
+
+    Dit is een **onderzoekslab**: er zitten geen fouten in. Je maakt verbinding met zes draadloze netwerken die elk anders beveiligd zijn, en vergelijkt ze.
+
+    ## Opbouw
+    **AP-SECURE** heeft één radio (2,4 GHz, kanaal 6), maar zendt zes SSID's uit. Elke SSID heeft een eigen BSSID. **LAPTOP** is de client. Beide starten automatisch. Inloggen: **cisco / cisco**.
+
+    | SSID | Beveiliging | Sleutel / inloggegevens |
+    |---|---|---|
+    | GAST-OPEN | open | - |
+    | GAST-OWE | Enhanced Open (OWE) | - |
+    | KANTOOR-WPA2 | WPA2-Personal (PSK) | `Lente2026!` |
+    | KANTOOR-WPA3 | WPA3-Personal (SAE) | `Zomer2026!` |
+    | KANTOOR-MIX | WPA2/WPA3 transition mode | `Herfst2026!` |
+    | PERSONEEL-8021X | WPA2-Enterprise (802.1X, PEAP) | gebruiker `student1`, wachtwoord `Winter2026!` |
+
+    Op LAPTOP staan kant-en-klare configuratiebestanden in `/etc/lab-wifi/`. Het commando `verbind <naam>` maakt verbinding en toont na 20 s de status. Voorbeeld: `verbind wpa2`. De namen zijn: open, owe, wpa2, wpa3, mix-als-wpa2, mix-als-wpa3 en enterprise.
+
+    ## Deel 1 - Wat zendt het AP uit?
+    1. Op LAPTOP: `sudo iw dev wlan0 scan > /tmp/scan.txt` en daarna:
+       ```
+       grep -E "^BSS|SSID:|Authentication suites|Pairwise ciphers|Capabilities: .*MFP" /tmp/scan.txt
+       ```
+    2. Vul per SSID in: BSSID, authenticatie (*Authentication suites*), versleuteling (*Pairwise ciphers*) en PMF (*MFP-capable* / *MFP-required*).
+    3. Hoe ziet een client al **vóór** het verbinden welke beveiliging een netwerk gebruikt? In welk soort frame staat die informatie?
+
+    ## Deel 2 - Verbinden met elk netwerk
+    Maak met `verbind` verbinding met elk netwerk en noteer `key_mgmt`, `pairwise_cipher` en `pmf`:
+
+    | Naam | SSID | key_mgmt | pairwise_cipher | pmf | Gelukt? |
+    |---|---|---|---|---|---|
+    | open | | | | | |
+    | owe | | | | | |
+    | wpa2 | | | | | |
+    | wpa3 | | | | | |
+    | mix-als-wpa2 | | | | | |
+    | mix-als-wpa3 | | | | | |
+    | enterprise | | | | | |
+
+    Voor **enterprise** vul je eerst zelf het wachtwoord in:
+    ```
+    cp /etc/lab-wifi/enterprise.conf /tmp/ent.conf
+    nano /tmp/ent.conf        (vervang VUL-HIER-IN door het wachtwoord)
+    verbind /tmp/ent.conf
+    ```
+
+    1. Wat is het verschil tussen GAST-OPEN en GAST-OWE voor de gebruiker? En voor een afluisteraar?
+    2. KANTOOR-MIX accepteert zowel WPA2- als WPA3-clients. Waarom bestaat deze **transition mode**? Wat is het nadeel?
+    3. Waarom is PMF (*Protected Management Frames*, 802.11w) bij WPA3 verplicht? Tegen welke aanval beschermt het?
+
+    ## Deel 3 - Een verkeerde sleutel
+    1. Maak een kopie met een fout wachtwoord:
+       ```
+       sed 's/Lente2026!/Fout12345/' /etc/lab-wifi/wpa2.conf > /tmp/fout.conf
+       verbind /tmp/fout.conf
+       ```
+    2. In welke `wpa_state` blijft LAPTOP hangen? Bekijk ook `sudo cat /tmp/wpa.log`.
+    3. Kijk op **AP-SECURE** in de log: `sudo journalctl -u lab-ap -n 20 --no-pager`. Welke melding geeft het AP? Kan het AP weten of het wachtwoord fout is, of alleen vermoeden?
+    4. De authenticatie en associatie lukken wel, maar de **4-way handshake** mislukt. Leg uit wat er in de 4-way handshake gebeurt, en waarom het wachtwoord zelf nooit over de lucht gaat.
+
+    ## Deel 4 - De 4-way handshake bekijken
+    De EAPOL-frames van de handshake gaan in hostapd buiten de gewone netwerkinterface om. Om ze te zien zet je op AP-SECURE een tweede interface in **monitor mode**. Die vangt alle draadloze frames op het kanaal op.
+    1. Op **AP-SECURE** (eenmalig):
+       ```
+       sudo iw phy phy0 interface add mon0 type monitor
+       sudo ip link set mon0 up
+       ```
+    2. Start de capture. Hij stopt na 40 s:
+       ```
+       sudo timeout 40 tcpdump -i mon0 -e -n "ether proto 0x888e" | cut -c1-120
+       ```
+    3. Voer binnen die 40 s op LAPTOP `verbind wpa2` uit.
+    4. Hoeveel EAPOL-frames zie je? Bepaal per frame met **SA** (afzender) en **DA** (ontvanger) of het van het AP (BSSID) of van LAPTOP komt. Welke kant stuurt bericht 1, 2, 3 en 4?
+    5. Herhaal met `verbind /tmp/fout.conf`. Welke berichten zie je nu, en hoe vaak? Waarom komt bericht 3 nooit?
+    6. Doe het ook met PERSONEEL-8021X en `verbind /tmp/ent.conf`. Waarom zie je nu veel meer EAPOL-frames vóór de 4-way handshake?
+    7. Wat is het verschil tussen een wifi-kaart in **monitor mode** en een normale client? Waarom kan een normale client deze frames niet zien?
+
+    ## Deel 5 - Enterprise onder de loep
+    1. Bekijk `sudo cat /tmp/wpa.log` na het verbinden met PERSONEEL-8021X. Zoek de regels met **EAP**, **PEAP** en **PEER-CERT**.
+    2. Welke drie rollen heeft 802.1X (supplicant, authenticator, authentication server)? Wie is wie in dit lab? (Hier zit de RADIUS-server ingebouwd in AP-SECURE. In een echt netwerk is dat een aparte server, zoals Cisco ISE.)
+    3. LAPTOP controleert het certificaat van de server in dit lab **niet** (er staat geen `ca_cert` in de configuratie). Waarom is dat in het echt gevaarlijk? (Zoek op: *evil twin*.)
+    4. Waarom gebruiken bedrijven Enterprise in plaats van één PSK voor alle medewerkers? Noem er drie redenen.
+
+    ## Deel 6 - Geschiedenis en theorie
+    Vul in:
+
+    | | WEP | WPA | WPA2 | WPA3 |
+    |---|---|---|---|---|
+    | Jaar | | | | |
+    | Versleuteling | RC4 | TKIP (RC4) | | |
+    | Authenticatie Personal | | PSK | | |
+    | Authenticatie Enterprise | - | 802.1X | | |
+    | Status nu | | | | |
+
+    1. Waarom is WEP onveilig? En TKIP?
+    2. Wat is het verschil tussen **AES-CCMP** en **GCMP-256** (WPA3-Enterprise 192-bit)?
+    3. Waarom is SAE (WPA3) veiliger dan PSK (WPA2) tegen een **offline dictionary attack**?
+    4. Wat is **WPS**, en waarom wordt het afgeraden?
+
+    ## Reflectie
+    1. Welke beveiliging adviseer je voor (a) het gastennetwerk van een hotel, (b) het kantoornetwerk van een klein bedrijf met 10 medewerkers en (c) een ziekenhuis met 2000 medewerkers? Leg uit waarom.
+    2. Een collega zegt: "Ons wifi-wachtwoord staat op een briefje in de kantine, maar we gebruiken WPA3, dus het is veilig." Wat vind jij?
+  title: Lab 1.5.3 - Wie mag erop
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
