@@ -30,7 +30,7 @@ Gebruikte node-types: `iol-xe`, `ioll2-xe`, `unmanaged_switch` en `alpine`.
 | Leerdoel | Labs |
 |---|---|
 | [1.1 Interface and Cable Issues](1.0_Network_Infrastructure_and_Connectivity/1.1_Interface_and_Cable_Issues/) | 2 |
-| [1.2 Virtualization](1.0_Network_Infrastructure_and_Connectivity/1.2_Virtualization/) | - |
+| [1.2 Virtualization](1.0_Network_Infrastructure_and_Connectivity/1.2_Virtualization/) | 3 |
 | [1.3 IPv4 Addressing](1.0_Network_Infrastructure_and_Connectivity/1.3_IPv4_Addressing/) | 8 |
 | [1.4 IPv6 Addressing](1.0_Network_Infrastructure_and_Connectivity/1.4_IPv6_Addressing/) | 9 |
 | [1.5 Wireless Principles](1.0_Network_Infrastructure_and_Connectivity/1.5_Wireless_Principles/) | - |

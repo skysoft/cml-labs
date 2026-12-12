@@ -1,0 +1,607 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      LAB 1.2.3 - DE SWITCH IN DE SERVER (onderzoekslab)
+       HV = hypervisor-host met virtuele switch
+         eth0 = fysieke uplink (trunk) naar SW1 E0/0
+         eth1-eth3 = virtuele netwerkkaarten van de VM's
+       VLAN 10 WEB      10.123.10.0/24  VM-WEB1 .11  VM-WEB2 .12  PC-FYSIEK .50
+       VLAN 20 DATABASE 10.123.20.0/24  VM-DB .21
+       VLAN 99 BEHEER   10.123.99.0/24  HV .10  BEHEER-PC .50
+       R1 = gateway .1 in elk VLAN (router-on-a-stick)
+      Opdracht: open de Lab Notes (tabblad Notes).
+      Login hosts: cisco / cisco (sudo voor wijzigingen)
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -700.0
+    y1: -320.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R1
+          no ip domain lookup
+          !
+          interface Ethernet0/0
+           description Trunk naar SW1
+           no ip address
+           no shutdown
+          !
+          interface Ethernet0/0.10
+           description VLAN 10 WEB
+           encapsulation dot1Q 10
+           ip address 10.123.10.1 255.255.255.0
+          !
+          interface Ethernet0/0.20
+           description VLAN 20 DATABASE
+           encapsulation dot1Q 20
+           ip address 10.123.20.1 255.255.255.0
+          !
+          interface Ethernet0/0.99
+           description VLAN 99 BEHEER
+           encapsulation dot1Q 99
+           ip address 10.123.99.1 255.255.255.0
+          !
+
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: R1
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -250
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname SW1
+          no ip domain lookup
+          !
+          vtp mode transparent
+          no ip routing
+          spanning-tree mode rapid-pvst
+          !
+          vlan 10
+           name WEB
+          vlan 20
+           name DATABASE
+          vlan 99
+           name BEHEER
+          !
+          interface Ethernet0/0
+           description Uplink van hypervisor HV (eth0)
+           switchport trunk encapsulation dot1q
+           switchport trunk allowed vlan 10,20,99
+           switchport mode trunk
+          !
+          interface Ethernet0/1
+           description Trunk naar R1
+           switchport trunk encapsulation dot1q
+           switchport trunk allowed vlan 10,20,99
+           switchport mode trunk
+          !
+          interface Ethernet0/2
+           description BEHEER-PC
+           switchport mode access
+           switchport access vlan 99
+           spanning-tree portfast
+          !
+          interface Ethernet0/3
+           description PC-FYSIEK
+           switchport mode access
+           switchport access vlan 10
+           spanning-tree portfast
+          !
+
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: SW1
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -100
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname BEHEER-PC
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.123.99.50/24 dev eth0
+          ip route add default via 10.123.99.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: BEHEER-PC
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 250
+    y: -150
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname PC-FYSIEK
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.123.10.50/24 dev eth0
+          ip route add default via 10.123.10.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: PC-FYSIEK
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 250
+    y: -30
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname HV
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          # fysieke uplink (trunk) en de virtuele netwerkkaarten van de VM's
+          for i in eth0 eth1 eth2 eth3; do ip link set dev $i up; done
+          # VLAN-subinterfaces op de uplink
+          ip link add link eth0 name eth0.10 type vlan id 10
+          ip link add link eth0 name eth0.20 type vlan id 20
+          ip link add link eth0 name eth0.99 type vlan id 99
+          # virtuele switch: een bridge per VLAN ("port group")
+          ip link add br10 type bridge
+          ip link add br20 type bridge
+          ip link set eth0.10 master br10
+          ip link set eth1 master br10
+          ip link set eth2 master br10
+          ip link set eth0.20 master br20
+          ip link set eth3 master br20
+          for i in eth0.10 eth0.20 eth0.99 br10 br20; do ip link set dev $i up; done
+          # beheeradres van de hypervisor zelf (VLAN 99)
+          ip address add 10.123.99.10/24 dev eth0.99
+          ip route add default via 10.123.99.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: HV
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 80
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i1
+        label: eth1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i2
+        label: eth2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i3
+        label: eth3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname VM-WEB1
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.123.10.11/24 dev eth0
+          ip route add default via 10.123.10.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: VM-WEB1
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: 250
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname VM-WEB2
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.123.10.12/24 dev eth0
+          ip route add default via 10.123.10.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: null
+    label: VM-WEB2
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 250
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname VM-DB
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.123.20.21/24 dev eth0
+          ip route add default via 10.123.20.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n7
+    image_definition: null
+    label: VM-DB
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 200
+    y: 250
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i1
+    i2: i2
+    conditioning: {}
+    label: R1-Ethernet0/0<->SW1-Ethernet0/1
+  - id: l1
+    n1: n1
+    n2: n2
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: SW1-Ethernet0/2<->BEHEER-PC-eth0
+  - id: l2
+    n1: n1
+    n2: n3
+    i1: i4
+    i2: i0
+    conditioning: {}
+    label: SW1-Ethernet0/3<->PC-FYSIEK-eth0
+  - id: l3
+    n1: n1
+    n2: n4
+    i1: i1
+    i2: i0
+    conditioning: {}
+    label: SW1-Ethernet0/0<->HV-eth0
+  - id: l4
+    n1: n4
+    n2: n5
+    i1: i1
+    i2: i0
+    conditioning: {}
+    label: HV-eth1<->VM-WEB1-eth0
+  - id: l5
+    n1: n4
+    n2: n6
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: HV-eth2<->VM-WEB2-eth0
+  - id: l6
+    n1: n4
+    n2: n7
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: HV-eth3<->VM-DB-eth0
+lab:
+  description: 'CCNA 200-301 v2.0 - leerdoel 1.2: onderzoekslab virtuele switch in
+    een hypervisor (port groups, uplink-trunk, verkeer tussen VM''s).'
+  notes: |-
+    # Lab 1.2.3 - De switch in de server
+
+    **Leerdoel (CCNA 200-301 v2.0, 1.2):** de rol en functie van hypervisors, virtuele machines en containers beschrijven. In dit lab staat het **netwerk binnen een hypervisor** centraal: de virtuele switch.
+
+    Dit is een **onderzoekslab**: er zitten geen fouten in. In deel 5 voer je zelf experimenten uit, en daarna zet je alles terug.
+
+    ## Achtergrond
+    Een hypervisor-host (VMware ESXi, Microsoft Hyper-V, KVM) heeft een of meer fysieke netwerkkaarten, maar draait tientallen VM's. Elke VM krijgt een **virtuele netwerkkaart (vNIC)**. Die is aangesloten op een **virtuele switch (vSwitch)** in de hypervisor. De vSwitch is via de fysieke netwerkkaart (de **uplink**) met de fysieke switch verbonden, meestal met een **802.1Q-trunk**. Een **port group** bepaalt in welk VLAN een VM zit.
+
+    In dit lab speelt **HV** (Alpine Linux) de hypervisor-host. De vSwitch is gebouwd met Linux-bridges, net zoals KVM dat doet: een bridge per VLAN. De VM's zijn in CML losse nodes. De kabel tussen een VM en HV stelt de vNIC voor.
+
+    | VMware-begrip | In dit lab (HV) |
+    |---|---|
+    | vmnic0 (fysieke uplink) | eth0 |
+    | vSwitch met port groups | bridges br10 en br20 |
+    | port group "VLAN 10" | br10 (met eth0.10) |
+    | vNIC van een VM | eth1, eth2, eth3 |
+    | VMkernel-poort voor beheer (vmk0) | eth0.99 met 10.123.99.10 |
+
+    ## Adressen
+    | Apparaat | VLAN | IP-adres | Gateway |
+    |---|---|---|---|
+    | VM-WEB1 | 10 | 10.123.10.11/24 | 10.123.10.1 |
+    | VM-WEB2 | 10 | 10.123.10.12/24 | 10.123.10.1 |
+    | PC-FYSIEK | 10 | 10.123.10.50/24 | 10.123.10.1 |
+    | VM-DB | 20 | 10.123.20.21/24 | 10.123.20.1 |
+    | HV (beheer) | 99 | 10.123.99.10/24 | 10.123.99.1 |
+    | BEHEER-PC | 99 | 10.123.99.50/24 | 10.123.99.1 |
+
+    Inloggen op de hosts en op HV: **cisco / cisco**. Routers en switches: console, geen wachtwoord.
+
+    ## Deel 1 - De virtuele switch bekijken
+    Op HV:
+    1. `brctl show`. Welke bridges zijn er, en welke interfaces zitten in elke bridge?
+    2. `sudo cat /proc/net/vlan/config`. Wat betekent `eth0.20`?
+    3. `ip -4 addr | grep inet`. Op welke interface staat het IP-adres van HV zelf? Waarom heeft HV geen IP-adres in VLAN 10 of 20?
+    4. Teken de virtuele switch: uplink, bridges, vNIC's en VM's. Gebruik de tabel met VMware-begrippen hierboven.
+
+    ## Deel 2 - De kant van de fysieke switch
+    Op SW1:
+    1. `show interfaces trunk`. Welke VLAN's gaan over E0/0?
+    2. Ping vanaf elke VM één keer naar zijn gateway. Bekijk daarna `show mac address-table`.
+       - Hoeveel MAC-adressen ziet SW1 op E0/0? Met welk voorvoegsel beginnen ze (zie lab 1.2.1)?
+       - Waarom is een switchpoort met veel MAC-adressen in verschillende VLAN's vaak een teken dat er een hypervisor aan hangt?
+    3. Wat zou er misgaan als iemand port security met `maximum 1` op E0/0 zou zetten (zie leerdoel 4.7)?
+
+    ## Deel 3 - Verkeer dat de fysieke switch nooit ziet
+    1. Noteer op SW1: `show interfaces e0/0 | include packets input`.
+    2. Ping op VM-WEB1 100 keer naar VM-WEB2: `ping -c 100 -i 0.2 10.123.10.12`.
+    3. Bekijk de teller op SW1 opnieuw. Hoeveel pakketten zijn erbij gekomen?
+    4. Herhaal met 100 pings van VM-WEB1 naar **PC-FYSIEK** (10.123.10.50). En de teller?
+    5. Leg uit: welk verkeer blijft binnen de hypervisor, en welk verkeer gaat over de fysieke uplink?
+    6. Op HV: `brctl showmacs br10`. Wat is dit voor een tabel? Vergelijk met `show mac address-table` op een switch.
+
+    ## Deel 4 - Tussen VLAN's
+    1. Traceroute op VM-WEB1 naar VM-DB: `traceroute 10.123.20.21`.
+    2. VM-WEB1 en VM-DB draaien op dezelfde host. Waarom gaat dit verkeer toch via R1?
+    3. Hoe vaak gaat elk pakket over de uplink eth0 (heen en terug)? Wat betekent dit voor de bandbreedte van de uplink, als veel VM's in verschillende VLAN's met elkaar praten?
+
+    ## Deel 5 - Experimenten (en daarna terugzetten)
+    Voer elk experiment uit, noteer wat er gebeurt en zet het daarna terug. Test na het terugzetten of alles weer werkt.
+
+    **A. VM in de verkeerde port group**
+    ```
+    sudo brctl delif br20 eth3
+    sudo brctl addif br10 eth3
+    ```
+    Kan VM-DB zijn gateway nog pingen? En VM-WEB1? Verklaar. Terugzetten:
+    ```
+    sudo brctl delif br10 eth3
+    sudo brctl addif br20 eth3
+    ```
+
+    **B. VLAN ontbreekt op de trunk** (SW1)
+    ```
+    interface Ethernet0/0
+     switchport trunk allowed vlan remove 20
+    ```
+    Wat werkt nog en wat niet? Terugzetten met `switchport trunk allowed vlan add 20`.
+
+    **C. De uplink valt uit** (HV)
+    ```
+    sudo ip link set eth0 down
+    ```
+    Test van VM-WEB1 naar VM-WEB2, naar de gateway en naar PC-FYSIEK. Verklaar het verschil. Terugzetten met `sudo ip link set eth0 up`.
+
+    1. Welk experiment komt overeen met een fout in de configuratie van de VM (de port group)? Welk met een fout op de fysieke switch? Welk met een hardwarestoring?
+    2. Waarom hebben echte hypervisors bijna altijd **twee of meer** uplinks (NIC teaming)?
+
+    ## Reflectie
+    1. Een serverbeheerder zegt: "Mijn VM kan zijn gateway niet bereiken, het netwerk is stuk." Welke drie dingen controleer je, op basis van dit lab?
+    2. Waarom moet de netwerkbeheerder weten welke VLAN's de hypervisorbeheerder in zijn port groups gebruikt?
+    3. Wat is het verschil tussen de virtuele switch in een hypervisor en een fysieke switch? Noem twee overeenkomsten en twee verschillen.
+    4. In lab 1.2.2 had Docker ook een bridge (`docker0`). Wat is de overeenkomst met br10 in dit lab, en wat is het verschil? (Tip: NAT.)
+  title: Lab 1.2.3 - De switch in de server
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1

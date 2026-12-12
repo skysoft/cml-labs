@@ -1,0 +1,377 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      LAB 1.2.1 - WAT DRAAIT WAAR (verkenningslab)
+       LAN 10.121.0.0/24
+       R1 (IOL)        .1
+       PC1 (Alpine)    .11
+       PC2 (Alpine)    .12
+       SRV1 (Ubuntu)   .20
+      Opdracht: open de Lab Notes (tabblad Notes).
+      Login PC1/PC2/SRV1: cisco / cisco
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -560.0
+    y1: -260.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R1
+          no ip domain lookup
+          !
+          interface Ethernet0/0
+           description LAN
+           ip address 10.121.0.1 255.255.255.0
+           no shutdown
+          !
+
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: R1
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -150
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration: []
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: SW
+    node_definition: unmanaged_switch
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 0
+    interfaces:
+      - id: i0
+        label: port0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i1
+        label: port1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i2
+        label: port2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i3
+        label: port3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname PC1
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.121.0.11/24 dev eth0
+          ip route add default via 10.121.0.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: PC1
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: 150
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname PC2
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.121.0.12/24 dev eth0
+          ip route add default via 10.121.0.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: PC2
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 150
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: SRV1
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                addresses: [10.121.0.20/24]
+                routes:
+                  - to: default
+                    via: 10.121.0.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: SRV1
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 200
+    y: 150
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i1
+    i2: i0
+    conditioning: {}
+    label: R1-Ethernet0/0<->SW-port0
+  - id: l1
+    n1: n1
+    n2: n2
+    i1: i1
+    i2: i0
+    conditioning: {}
+    label: SW-port1<->PC1-eth0
+  - id: l2
+    n1: n1
+    n2: n3
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: SW-port2<->PC2-eth0
+  - id: l3
+    n1: n1
+    n2: n4
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: SW-port3<->SRV1-ens2
+lab:
+  description: 'CCNA 200-301 v2.0 - leerdoel 1.2: verkenningslab hypervisors en virtuele
+    machines. Onderzoek wat er onder de motorkap van CML draait.'
+  notes: |-
+    # Lab 1.2.1 - Wat draait waar
+
+    **Leerdoel (CCNA 200-301 v2.0, 1.2):** de rol en functie van hypervisors, virtuele machines en containers beschrijven. In dit lab staan de **hypervisor** en de **virtuele machine** centraal.
+
+    Dit is een **verkenningslab**: er zitten geen fouten in. Je onderzoekt wat er onder de motorkap van CML gebeurt.
+
+    ## Achtergrond
+    CML is zelf een virtualisatieplatform. De CML-server draait Linux met **KVM**, een hypervisor die in de Linux-kernel zit. Bijna elke node in je lab is een **virtuele machine (VM)**: een complete computer met een eigen besturingssysteem, maar met virtuele hardware. De hypervisor verdeelt de echte CPU, het geheugen, de schijf en de netwerkkaarten van de server over alle VM's.
+
+    ## Topologie
+    | Node | Soort | IP-adres |
+    |---|---|---|
+    | R1 | IOL (IOS XE) | 10.121.0.1/24 |
+    | PC1, PC2 | Alpine Linux | 10.121.0.11 en .12 /24 |
+    | SRV1 | Ubuntu Server 24.04 | 10.121.0.20/24 |
+    | SW | unmanaged switch | - |
+
+    Inloggen op PC1, PC2 en SRV1: **cisco / cisco**. SRV1 heeft na de start ongeveer een minuut nodig voordat je kunt inloggen. Alle commando's in dit lab zijn alleen-lezen, tenzij er "experiment" staat.
+
+    ## Deel 1 - Wat krijgt een VM van de hypervisor?
+    1. Klik in CML op **PC1** en open in het paneel onderaan het tabblad **SETTINGS** (of **Node Info**). Noteer hoeveel **RAM** en hoeveel **CPU's** er voor PC1 zijn ingesteld. Doe hetzelfde voor **SRV1** en **R1**. Staat er geen waarde, dan gebruikt CML de standaard van het node-type: Alpine 512 MB, Ubuntu 2048 MB, IOL 1024 MB, met 1 vCPU.
+    2. Log in op PC1 en op SRV1 en bekijk wat het besturingssysteem ziet:
+       - `free -m` (geheugen)
+       - `grep -c processor /proc/cpuinfo` (aantal CPU's)
+       - `grep -m1 "model name" /proc/cpuinfo` (welke processor?)
+       - op SRV1 ook `df -h /` (schijf)
+    3. Vergelijk met stap 1. Waarom is het totale geheugen in `free -m` iets kleiner dan wat CML toewijst?
+    4. De processor die je ziet, is de echte processor van de CML-server. Wat zegt dat over hoe de hypervisor de CPU aan de VM geeft?
+
+    ## Deel 2 - Weet een VM dat hij een VM is?
+    Voer op PC1 en op SRV1 uit en noteer de uitvoer:
+    | Commando | Wat zie je? |
+    |---|---|
+    | `grep -o -m1 hypervisor /proc/cpuinfo` | |
+    | `cat /sys/class/dmi/id/sys_vendor` | |
+    | `cat /sys/class/dmi/id/product_name` | |
+    | `readlink /sys/class/net/eth0/device/driver` (SRV1: `ens2`) | |
+    | `ip link show eth0` (SRV1: `ens2`): MAC-adres | |
+    | alleen SRV1: `systemd-detect-virt` | |
+
+    Vragen:
+    1. Welke uitvoer bewijst dat dit een VM is?
+    2. **QEMU** en **virtio** zijn onderdelen van KVM. QEMU bootst de "moederbord"-hardware na. Wat is virtio, en waarom gebruikt een VM liever een virtio-netwerkkaart dan een nagebootste echte netwerkkaart (bijvoorbeeld een Intel e1000)?
+    3. Alle VM-netwerkkaarten beginnen met **52:54:00**. Wat is dat voor een deel van een MAC-adres, en waarom is dat handig voor een netwerkbeheerder die `show mac address-table` bekijkt?
+
+    ## Deel 3 - De schijf van een VM
+    1. Op SRV1 toont `df -h /` een schijf van ongeveer 60 GB. Gebruik `lsblk` om de naam van de schijf te zien (`vda`). De "v" staat voor virtio.
+    2. De CML-server reserveert niet 60 GB voor elke Ubuntu-node. Zoek op wat **thin provisioning** is en leg uit hoe dat hier werkt.
+    3. Noem een risico van thin provisioning als veel VM's tegelijk hun schijf vullen.
+
+    ## Deel 4 - Niet alles is een VM: IOL
+    1. Voer op R1 uit: `show version`. Zoek de regels met **Linux**.
+    2. IOL (IOS on Linux) is geen VM, maar een **gewoon proces** op de CML-server. Het gebruikt de kernel van de server en heeft geen eigen virtuele hardware. Vergelijk de opstarttijd: stop R1 en start hem opnieuw, en meet met een stopwatch hoe lang het duurt tot je een prompt krijgt. Doe hetzelfde met PC1. Op SRV1 toont `systemd-analyze` hoe lang alleen het besturingssysteem over het opstarten deed.
+    3. Het MAC-adres van R1 (`show interfaces e0/0 | include address`) begint niet met 52:54:00. Waarom niet?
+    4. Waar lijkt IOL dus meer op: een VM of een container? (In lab 1.2.2 zie je echte containers.)
+
+    ## Deel 5 - Het virtuele netwerk
+    1. Ping van PC1 naar R1, PC2 en SRV1. Bekijk daarna `ip neigh` op PC1.
+    2. De **unmanaged switch** in dit lab is geen apparaat, maar een **virtuele switch (bridge)** in de Linux-kernel van de CML-server. Iedere virtuele netwerkkaart is met een virtuele kabel op die bridge aangesloten.
+    3. Teken het pad van een ping van PC1 naar SRV1: welke onderdelen zijn virtueel en welke zijn fysiek? Gaat dit verkeer ooit over een echte kabel? (Tip: de nodes kunnen op verschillende compute-servers draaien.)
+
+    ## Deel 6 - Experiment: geheugen bijstellen
+    1. Probeer bij de draaiende **PC2** in SETTINGS het RAM te wijzigen. Lukt dat?
+    2. Stop PC2 (rechtermuisklik > **Stop**) en probeer het opnieuw. Lukt het nu?
+    3. Kies **Wipe** (de virtuele schijf wordt gewist) en wijzig het RAM naar **768** MB. Start PC2 opnieuw.
+    4. Log in en controleer met `free -m`.
+    5. Waarom moest de VM eerst uit? Zoek op wat **hot-add** is en welke hypervisors dat ondersteunen.
+    6. Tel het RAM van alle nodes in dit lab op. In een klas met 25 studenten draait dit lab 25 keer. Leg uit wat **overcommitment** is, en wat er gebeurt als de hypervisor meer geheugen belooft dan er is.
+
+    ## Deel 7 - Theorie: type 1 en type 2
+    Vul de tabel in:
+    | | Type 1 (bare-metal) | Type 2 (hosted) |
+    |---|---|---|
+    | Draait op | | |
+    | Voorbeelden | | |
+    | Typisch gebruik | | |
+    | Prestaties | | |
+
+    1. In welke kolom past de CML-server (KVM)? En CML op je eigen laptop in VMware Workstation?
+    2. Op SRV1 bestaat `/dev/kvm` (`ls -l /dev/kvm`). Dat betekent dat je in deze VM zelf weer VM's kunt starten. Hoe heet dat?
+    3. Leg in je eigen woorden uit wat deze begrippen betekenen: **snapshot**, **live migration** (vMotion), **template**.
+
+    ## Reflectie
+    1. Noem drie voordelen van servervirtualisatie voor een bedrijf.
+    2. Een collega zegt: "Een VM is veilig, want hij kan niet bij de andere VM's." Klopt dat? Welke rol speelt de hypervisor daarbij?
+    3. Waarom is het voor een netwerkbeheerder belangrijk om te weten dat er tientallen VM's achter één fysieke switchpoort kunnen zitten?
+  title: Lab 1.2.1 - Wat draait waar
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1

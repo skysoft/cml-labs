@@ -1,0 +1,264 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      LAB 1.2.2 - VAN VM NAAR CONTAINER (onderzoekslab)
+       DOCKERHOST (Ubuntu-VM met Docker)
+         ens2 = internet (DHCP via de External Connector)
+         ens3 = 10.122.0.10/24
+       CLIENT (Alpine) 10.122.0.20/24
+      Wacht tot het bestand ~/DOCKER-KLAAR bestaat (3-5 min).
+      Opdracht: open de Lab Notes (tabblad Notes).
+      Login: cisco / cisco
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -620.0
+    y1: -260.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: default
+        content: NAT
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: INTERNET
+    node_definition: external_connector
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -250
+    interfaces:
+      - id: i0
+        label: port
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: DOCKERHOST
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          package_update: true
+          packages: [docker.io]
+          runcmd:
+            - usermod -aG docker cisco
+            - docker pull alpine
+            - docker pull nginx:alpine
+            - touch /home/cisco/DOCKER-KLAAR
+      - name: network-config
+        content: |-
+          #network-config
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+              ens3:
+                addresses: [10.122.0.10/24]
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: DOCKERHOST
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -50
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i1
+        label: ens3
+        mac_address: null
+        type: physical
+        slot: 1
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname CLIENT
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.122.0.20/24 dev eth0
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: CLIENT
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 150
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i0
+    i2: i0
+    conditioning: {}
+    label: INTERNET-port<->DOCKERHOST-ens2
+  - id: l1
+    n1: n1
+    n2: n2
+    i1: i1
+    i2: i0
+    conditioning: {}
+    label: DOCKERHOST-ens3<->CLIENT-eth0
+lab:
+  description: 'CCNA 200-301 v2.0 - leerdoel 1.2: onderzoekslab containers. Draai
+    containers in een VM en vergelijk ze met virtuele machines.'
+  notes: |-
+    # Lab 1.2.2 - Van VM naar container
+
+    **Leerdoel (CCNA 200-301 v2.0, 1.2):** de rol en functie van hypervisors, virtuele machines en containers beschrijven. In dit lab staan **containers** centraal, en het verschil met een VM.
+
+    Dit is een **onderzoekslab**: er zitten geen fouten in. Je voert experimenten uit en noteert wat je ziet.
+
+    ## Topologie
+    | Node | Soort | Adres |
+    |---|---|---|
+    | DOCKERHOST | Ubuntu Server 24.04 (een VM) met Docker | ens2: internet (DHCP), ens3: 10.122.0.10/24 |
+    | CLIENT | Alpine Linux | 10.122.0.20/24 |
+    | INTERNET | External Connector (NAT) | - |
+
+    Inloggen: **cisco / cisco**. DOCKERHOST installeert Docker bij de eerste start via internet. Dat duurt 3-5 minuten. Het is klaar als `ls ~/DOCKER-KLAAR` het bestand toont. Controleer daarna met `docker --version`.
+
+    ## Deel 1 - De host
+    Op DOCKERHOST:
+    1. `systemd-detect-virt` en `uname -r`. Wat voor machine is DOCKERHOST, en welke kernelversie draait hij?
+    2. `cat /etc/os-release | head -2`. Welk besturingssysteem?
+    3. `docker images`. Welke images staan er al klaar, en hoe groot zijn ze? Vergelijk met de schijf die de VM gebruikt: `df -h /` (kolom Used).
+
+    ## Deel 2 - Je eerste container
+    1. Start een container en kijk erin rond:
+       ```
+       docker run --rm -it alpine sh
+       ```
+       Je zit nu **in** de container. Voer uit en noteer:
+       - `cat /etc/os-release | head -2`
+       - `uname -r`
+       - `ps`
+       - `hostname`
+       - `ip addr show eth0`
+       Typ `exit` om de container te verlaten (`--rm` ruimt hem daarna op).
+    2. Het besturingssysteem in de container is Alpine, maar de kernel is die van Ubuntu. Hoe kan dat? Wat betekent "**containers delen de kernel van de host**"?
+    3. Waarom ziet `ps` in de container maar één of twee processen, terwijl de host er honderden heeft? Zoek op wat **namespaces** zijn.
+    4. Kun je op deze host een Windows-container starten? Waarom niet?
+
+    ## Deel 3 - Hoe snel is een container?
+    1. Meet hoe lang het starten van een container duurt:
+       ```
+       time docker run --rm alpine echo hallo
+       ```
+    2. Meet hoe lang het opstarten van de VM duurde: `systemd-analyze`. Tel daar de tijd bij op dat CML de VM aanzette (ongeveer 30-60 s).
+    3. Leg het verschil uit. Wat moet een VM allemaal doen bij het opstarten dat een container overslaat?
+
+    ## Deel 4 - Een webserver in een container
+    1. Start een webserver op de achtergrond, met **port mapping**:
+       ```
+       docker run -d --name web1 -p 8080:80 nginx:alpine
+       docker ps
+       ```
+    2. Test vanaf **CLIENT**: `wget -q -O - http://10.122.0.10:8080 | grep title`
+    3. Test vanaf CLIENT ook poort 80: `wget -T 3 -q -O - http://10.122.0.10:80`. Wat gebeurt er, en waarom?
+    4. Op DOCKERHOST: `docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' web1`. Kan CLIENT dat adres direct pingen? Probeer het.
+    5. Bekijk het containernetwerk op DOCKERHOST:
+       - `ip -br addr show docker0`
+       - `ip -br link | grep veth`
+       - `sudo nft list ruleset | grep 8080`
+       Teken hoe een verzoek van CLIENT bij de webserver komt. Gebruik de begrippen **docker0 (bridge)**, **veth-paar** en **NAT/DNAT**. Welk begrip uit lab 1.2.1 lijkt op docker0?
+    6. Start een tweede webserver: `docker run -d --name web2 -p 8081:80 nginx:alpine`. Test hem vanaf CLIENT. Waarom kunnen beide containers intern poort 80 gebruiken?
+
+    ## Deel 5 - Processen en isolatie
+    1. Op DOCKERHOST: `ps aux | grep nginx`. Zie je de nginx-processen van de containers op de host?
+    2. Vergelijk met een VM: zie je op de CML-server de processen die in SRV1 (lab 1.2.1) draaien? Waarom is dit verschil belangrijk voor de beveiliging?
+    3. `docker stats --no-stream`. Hoeveel geheugen gebruikt één nginx-container? Vergelijk met de 2 GB van deze VM.
+    4. Begrens een container: `docker run --rm -m 32m alpine cat /sys/fs/cgroup/memory.max`. Welk Linux-mechanisme regelt deze limiet? (Zoek op: **cgroups**.)
+
+    ## Deel 6 - Containers zijn wegwerpartikelen
+    1. `docker exec web1 sh -c 'echo test > /tmp/bestand; ls /tmp'`
+    2. `docker rm -f web1` en start hem daarna opnieuw met hetzelfde `docker run`-commando uit deel 4.
+    3. `docker exec web1 ls /tmp`. Is het bestand er nog? Wat betekent dit voor data, zoals een database, in een container? Zoek op wat een **volume** is.
+
+    ## Deel 7 - Vergelijken
+    Vul de tabel in op basis van je metingen:
+    | | VM (SRV1 / DOCKERHOST) | Container |
+    |---|---|---|
+    | Eigen kernel? | | |
+    | Opstarttijd | | |
+    | Grootte image/schijf | | |
+    | Isolatie | | |
+    | Ander besturingssysteem mogelijk? | | |
+    | Wat regelt het? | hypervisor | |
+
+    ## Reflectie
+    1. Een bedrijf wil 40 kleine webapplicaties draaien. Kies je voor 40 VM's of voor containers? Geef twee argumenten.
+    2. Wanneer kies je juist wél voor een VM?
+    3. Containers en VM's gaan vaak samen: hier draaien de containers zelf in een VM. Waarom doen cloudproviders dat ook?
+    4. Cisco-switches en -routers kunnen ook containers draaien (**app hosting**, zoals IOx op een Catalyst 9000). Bedenk een toepassing voor een netwerkbeheerder.
+    5. Je hebt van Kubernetes gehoord. Wat is **orchestration**, en waarom heb je dat nodig bij honderden containers?
+  title: Lab 1.2.2 - Van VM naar container
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
