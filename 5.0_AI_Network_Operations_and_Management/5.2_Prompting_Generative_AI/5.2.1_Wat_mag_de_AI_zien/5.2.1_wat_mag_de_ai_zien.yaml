@@ -1,0 +1,845 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      Inloggen: WERKPLEK en KASSA cisco / cisco, routers via de console.
+      Op WERKPLEK: haal, anonimiseer, promptcheck
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -600.0
+    y1: -420.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: WERKPLEK
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /home/cisco/.ssh/id_rsa
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                -----BEGIN OPENSSH PRIVATE KEY-----
+                b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABlwAAAAdzc2gtcn
+                NhAAAAAwEAAQAAAYEA08fW89fH762pMxTm7WQA2tQPVtPH2QkZoKmUbqJ3bHTcxIAsav37
+                D72/I2RmJth/ZjkpAXKa220K2dgjRy85ekhi2sDhPc0eLC7h8RGvEzt8nVkRivtl7WdkYw
+                m/8z2XktLfLWiWhy+Hn1PKQHaNDX3ayOK2Ry9hDTuvy/w3Ui2N8vB4NMttlYPNnDpeheD7
+                gcOly4Wudq+e5E8ol3yDPUJy04wObbFaAwNhuZNyG1vR8pfuEbRZfCHlQh8Syx/BaTmsXn
+                IoJirmYhlE/dZmo2866Dihcyv9i7SfwNEldEHh8LdXRw+gkoKKo1MRifyGfnrkIJ1vtAbm
+                wtCBWTwRaxvnoyDydv9/K4M2mbPMIzukNP1EE6/YaaQVDpf1E2dgSAvyFuFU5nv1nX3evD
+                qO1cF6Q819TFrShfVavdGr+QS9mtNZfJwqMVbiaxAVKadyQhgtIZI6ERWns5lD9j5uKL42
+                vqynlAe2K7Dq18Q8FMQsLg58h20s8utkG91jn1irAAAFgLSBBxS0gQcUAAAAB3NzaC1yc2
+                EAAAGBANPH1vPXx++tqTMU5u1kANrUD1bTx9kJGaCplG6id2x03MSALGr9+w+9vyNkZibY
+                f2Y5KQFymtttCtnYI0cvOXpIYtrA4T3NHiwu4fERrxM7fJ1ZEYr7Ze1nZGMJv/M9l5LS3y
+                1olocvh59TykB2jQ192sjitkcvYQ07r8v8N1ItjfLweDTLbZWDzZw6XoXg+4HDpcuFrnav
+                nuRPKJd8gz1CctOMDm2xWgMDYbmTchtb0fKX7hG0WXwh5UIfEssfwWk5rF5yKCYq5mIZRP
+                3WZqNvOug4oXMr/Yu0n8DRJXRB4fC3V0cPoJKCiqNTEYn8hn565CCdb7QG5sLQgVk8EWsb
+                56Mg8nb/fyuDNpmzzCM7pDT9RBOv2GmkFQ6X9RNnYEgL8hbhVOZ79Z193rw6jtXBekPNfU
+                xa0oX1Wr3Rq/kEvZrTWXycKjFW4msQFSmnckIYLSGSOhEVp7OZQ/Y+bii+Nr6sp5QHtiuw
+                6tfEPBTELC4OfIdtLPLrZBvdY59YqwAAAAMBAAEAAAGAAW8TktP6KV+DRqYdiXy5gfwtG3
+                /EwipM6kTwt9tKtqvu8KfeGwRu157+qfcqDHVD+buWKxOl5NsEzpHs/EZbC4IKd/i3j2GI
+                0+5DnLbgVQNzdJJLnELXcBo01iwyHx5/zk3VrSjPv0I0GVrc/lNAALrLbK6deUbyhWe5HK
+                nIZGLzktqK4pWbY3NR9jdCkf+2L3TeRG1r30SjJ6zo3Uyn/B7s2oIfOhSAYxrRcyhKUNEx
+                cyi7x44eUadOZXKAkhBd1ZuwDMRV/raG2ox1sQZWmHaC8GJXoOg4X5kEfcm+NWv3RVG4CG
+                oOpnw8YlLu+pzqDiO7d79fkMp5aVqJSHXlASfUTTN8l+rdtVHdDaqsfvP0turIgiIZphBR
+                i+SzHyPRQRlQWarpoTD8LrjLaXUgqj+c8i6A9KH+//HTwg36weOJ94khOKO92ZyIAvkrzl
+                1l9N/X7G50fUtZUXnusvJAn353mV1ebAOzRYatw/sEkpWmNL4vSnvd8th6FC1DB2hlAAAA
+                wBuBWGbxu5/crD1FRLC0Lyi23BeaEYIkgNIrsedOJHzrxYr29JgGKo4OPHt0vNA+8vIogC
+                uYtuwKyqsbUswiTTqe9cf+OWdbLCClXZWfmGuO4zClJ7gAYO9uZlLZ5spRNaI22W8rT9qB
+                JivV+ESeqybMJIVivGCtCwbq9v7LK5uhrBf3IQLcKLBQA6AYTgEkA2MSDmZdqLS+RkRSfR
+                q0b5LQQ+IxmP1C45lq/we5Mjhf1wkW+NWPFtFJd5jOruB9igAAAMEA6hZvQ6DKEHR5vzTx
+                Kxme/zJcNlyTTQNhhTdOaZlY10AplJBvP0gIDTE5ZV7FYDnzuV5jyoZ25Hd/q+esxBz3vZ
+                VpOixnghCoGj1P3RUXI8HIRLEvS6r0aglYbEWYzjfC+16mgt67DYXKv+EMhgP3jQwmvsu4
+                RnbdkgNfiDfd3uFY2TcpFPFE+uVdd8SpIOSXqnm+ZfgujNfVAkLRTujml3Vt+Nan7+P0uL
+                8XlNdGVrKmU4TDdoCWw7TwcnKoUZZtAAAAwQDnmtmxBavm0mwyshEbC0JJvqo0KMzEO8zR
+                +x+DUvzalj6UZLfYgBrwJUxNt7UBiF+VnfCdz9QxPFbtrx6IWMh5TtB9EUj/yAhEfMChw0
+                nrZGk6aJ8ZtBL+mJP+wbgw2K+C0Df9CCShWSISdJOTYTpt5stpY4klXba6sjrhrrFyrYj9
+                Ljd4pc9ni76DoRED866k2hGtqdwrtIZPU9jBEifgrTE5JjqZ1Mi2U8pt9gS5Wa8bC4sAb6
+                OqSJFGX4EonHcAAAAKYmFja3VwQGxhYgE=
+                -----END OPENSSH PRIVATE KEY-----
+            - path: /home/cisco/.ssh/config
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                Host *
+                    StrictHostKeyChecking no
+                    UserKnownHostsFile /dev/null
+                    LogLevel ERROR
+                    PubkeyAcceptedAlgorithms +ssh-rsa
+                    HostKeyAlgorithms +ssh-rsa
+                    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group14-sha256
+            - path: /home/cisco/routers.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                R1 10.20.10.1
+                R2 198.51.100.2
+            - path: /home/cisco/tools/haal
+              owner: cisco:cisco
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/bin/bash
+                # haal <router> ["commando"]  - haalt uitvoer van een router op via SSH (account 'backup', met een sleutel)
+                # zonder commando: show running-config.  De uitvoer komt op het scherm en in ~/data/.
+                if [ -z "$1" ]; then echo "gebruik: haal <router> [\"commando\"]   routers: $(cut -d' ' -f1 ~/routers.txt | tr '\n' ' ')"; exit 1; fi
+                IP=$(awk -v r="$1" '$1==r {print $2}' ~/routers.txt)
+                [ -z "$IP" ] && { echo "Onbekende router: $1"; exit 1; }
+                CMD=${2:-show running-config}
+                mkdir -p ~/data
+                F=~/data/$1-$(echo "$CMD" | tr ' |' '__' | tr -cd '[:alnum:]_-').txt
+                ssh -o LogLevel=ERROR -o ConnectTimeout=8 backup@"$IP" "$CMD" 2>/dev/null | tr -d '\r' | sed '/^$/N;/^\n$/D' > "$F"
+                RC=${PIPESTATUS[0]}
+                if [ "$RC" -ne 0 ]; then
+                  echo "[!] Geen verbinding met $1 ($IP): de SSH-verbinding is geweigerd of mislukt (code $RC)." >&2
+                  exit 1
+                fi
+                grep -q '[^[:space:]]' "$F" || echo "(het commando gaf geen uitvoer)"
+                cat "$F"
+                echo "--- opgeslagen in $F" >&2
+            - path: /home/cisco/tools/promptcheck.py
+              owner: cisco:cisco
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/usr/bin/env python3
+                """promptcheck - controleert een prompt vóórdat je hem naar een generatieve AI stuurt (lesmateriaal CCNA 5.2).
+
+                Dit is GEEN AI: het is een eenvoudige, regelgebaseerde controle op trefwoorden en patronen.
+                Hij kan dingen missen en kan zich vergissen. Jij blijft verantwoordelijk voor wat je verstuurt.
+                Gebruik:  promptcheck <bestand>      of      cat prompt.txt | promptcheck
+                """
+                import ipaddress
+                import os
+                import re
+                import sys
+
+                NAMEN = os.path.join(os.path.dirname(os.path.realpath(__file__)), "gevoelige-woorden.txt")
+
+                ONDERDELEN = [
+                    ("Persona (rol)",
+                     r"\b(je bent|jij bent|u bent|gedraag je als|neem de rol|in de rol van|als (een )?(ervaren|senior|deskundige)|you are|act as)\b",
+                     "Geef de AI een rol, bijvoorbeeld: 'Je bent een ervaren netwerkbeheerder met kennis van Cisco IOS XE.'"),
+                    ("Instructie (taak)",
+                     r"\b(leg uit|verklaar|geef|maak|schrijf|analyseer|controleer|vat\b.{0,80}\bsamen|zet\b.{0,40}\bom|genereer|zoek|stel\b.{0,20}\bvoor|beoordeel|bepaal|explain|create|write|analy[sz]e|summari[sz]e|convert|generate)\b",
+                     "Zeg precies wat de AI moet doen: 'Leg uit ...', 'Bepaal de oorzaak ...', 'Maak een ACL die ...'."),
+                    ("Context (situatie en gegevens)",
+                     r"(ios[ -]?xe|\bios\b|versie|\b1[5-7]\.\d|\brouter\b|\bswitch\b|show [a-z]|interface|ospf|vlan|acl|netwerk)",
+                     "Geef context: welk apparaat/platform/versie, wat is de situatie, en plak de (geanonimiseerde) uitvoer die nodig is."),
+                    ("Beperkingen",
+                     r"\b(niet|geen|alleen|uitsluitend|maximaal|hooguit|zonder|verzin|wijzig niets|only|do not|don't|never)\b",
+                     "Geef grenzen aan: 'Gebruik alleen IOS XE-commando's', 'Wijzig niets aan R1', 'Verzin geen commando's'."),
+                    ("Uitvoerformaat",
+                     r"\b(tabel|json|yaml|csv|lijst|opsomming|stappen(plan|lijst)?|stap voor stap|markdown|codeblok|configuratie(regels)?|kolommen|(in|maximaal|hooguit) \d+ (zinnen|woorden|regels|punten)|table|list|steps)\b",
+                     "Zeg hoe je het antwoord wilt: een tabel met kolommen ..., een codeblok met configuratie, JSON, maximaal 5 stappen ..."),
+                ]
+
+                GEVOELIG = [
+                    ("wachtwoord/secret", r"\b(secret|password)(?:\s+\d(?=\s))?+\s+(?!<)\S+"),
+                    ("wachtwoord", r"\bwachtwoord\s+(is\s+)?(?!<)\S+\d\S*"),
+                    ("SNMP-community", r"snmp-server community\s+(?!<)\S+"),
+                    ("pre-shared key", r"pre-shared-key\s+(\S+\s+)?(?!<)\S+"),
+                    ("sleutel (TACACS/RADIUS/NTP/OSPF)", r"(^|\s)(key|authentication-key\s+\d+\s+md5|message-digest-key\s+\d+\s+md5)(?:\s+\d(?=\s))?+\s+(?!<)(?!\d+\s*$)\S+"),
+                    ("e-mailadres", r"[\w.+-]+@[\w-]+\.[\w.]+"),
+                    ("telefoonnummer", r"(\+31|\b0)[1-9](\s?-?\d){7,9}\b"),
+                ]
+
+
+                def publieke_ips(regel):
+                    gevonden = []
+                    for m in re.finditer(r"\b(\d{1,3}(?:\.\d{1,3}){3})\b", regel):
+                        try:
+                            ip = ipaddress.ip_address(m.group(1))
+                        except ValueError:
+                            continue
+                        s = m.group(1)
+                        voor = regel[max(0, m.start() - 14):m.start()].lower()
+                        if re.search(r"(router[- ]?id|nbr|neighbor id)\s*,?\s*$", voor):
+                            continue  # router-ID's zijn geen adressen
+                        if s.startswith(("255.", "0.")) or ip.is_private or ip.is_loopback or ip.is_link_local:
+                            # 198.51.100.0/24 en 203.0.113.0/24 zijn documentatie-adressen; in dit lab staan ze voor echte publieke adressen
+                            if not (s.startswith("198.51.100.") or s.startswith("203.0.113.") or s.startswith("192.0.2.")):
+                                continue
+                        gevonden.append(s)
+                    return gevonden
+
+
+                def main():
+                    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+                        print(__doc__)
+                        return
+                    tekst = open(sys.argv[1], encoding="utf-8", errors="replace").read() if len(sys.argv) > 1 else sys.stdin.read()
+                    laag = tekst.lower()
+                    print("=" * 72)
+                    print("promptcheck (regelgebaseerd, GEEN AI - controleer altijd ook zelf)")
+                    print("=" * 72)
+                    print("\n1. Onderdelen van de prompt")
+                    score = 0
+                    for naam, patroon, tip in ONDERDELEN:
+                        m = re.search(patroon, laag)
+                        if m:
+                            score += 1
+                            print(f"   [x] {naam:<32} gevonden: '{m.group(0).strip()}'")
+                        else:
+                            print(f"   [ ] {naam:<32} ONTBREEKT")
+                            print(f"       tip: {tip}")
+                    eerlijk = re.search(r"(verzin|weet je het niet|niet zeker|vraag (om|naar) (meer|verduidelijking)|zeg het als)", laag)
+                    print(f"   {'[x]' if eerlijk else '[ ]'} {'Vraag om eerlijkheid (bonus)':<32} "
+                          + ("gevonden" if eerlijk else "tip: 'Verzin geen commando's; zeg het als je iets niet zeker weet.'"))
+
+                    print("\n2. Gevoelige gegevens (dataclassificatie)")
+                    woorden = []
+                    if os.path.exists(NAMEN):
+                        woorden = [w.strip() for w in open(NAMEN, encoding="utf-8") if w.strip() and not w.startswith("#")]
+                    meldingen = []
+                    for nr, regel in enumerate(tekst.splitlines(), 1):
+                        for soort, patroon in GEVOELIG:
+                            if re.search(patroon, regel, re.I):
+                                meldingen.append((nr, soort, regel.strip()))
+                        for ip in publieke_ips(regel):
+                            meldingen.append((nr, f"publiek IP-adres {ip}", regel.strip()))
+                        for w in woorden:
+                            if w.lower() in regel.lower():
+                                meldingen.append((nr, f"naam/organisatiegegeven '{w}'", regel.strip()))
+                    if meldingen:
+                        for nr, soort, regel in meldingen:
+                            print(f"   regel {nr:>3}: {soort:<36} | {regel[:60]}")
+                    else:
+                        print("   Geen bekende gevoelige patronen gevonden (dat bewijst niet dat er niets gevoeligs in staat!).")
+
+                    print("\n3. Oordeel")
+                    if meldingen:
+                        print("   NIET VERSTUREN: verwijder of vervang eerst de gevoelige gegevens hierboven.")
+                    elif score == len(ONDERDELEN):
+                        print("   Compleet. Lees de prompt nog één keer zelf na en controleer straks het antwoord van de AI.")
+                    else:
+                        print(f"   {score} van de {len(ONDERDELEN)} onderdelen aanwezig. Verbeter de prompt met de tips hierboven.")
+
+
+                if __name__ == "__main__":
+                    main()
+            - path: /home/cisco/tools/anonimiseer.py
+              owner: cisco:cisco
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/usr/bin/env python3
+                """anonimiseer - vervangt wachtwoorden en sleutels in IOS-configuratie door <VERWIJDERD> (lesmateriaal CCNA 5.2).
+
+                Gebruik:  anonimiseer <invoerbestand> [uitvoerbestand]
+                Dit script is bewust eenvoudig. Het kent maar een paar soorten gevoelige regels.
+                Controleer het resultaat ALTIJD zelf (bijvoorbeeld met promptcheck).
+                """
+                import re
+                import sys
+
+                REGELS = [
+                    (r"\b(secret|password)(\s+\d+)?\s+\S+", r"\1\2 <VERWIJDERD>"),
+                    (r"(snmp-server community)\s+\S+", r"\1 <VERWIJDERD>"),
+                    (r"(pre-shared-key)(\s+\S+)?\s+\S+$", r"\1 <VERWIJDERD>"),
+                ]
+
+
+                def main():
+                    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+                        print(__doc__)
+                        return
+                    regels = open(sys.argv[1], encoding="utf-8", errors="replace").read().splitlines()
+                    uit, n = [], 0
+                    for r in regels:
+                        nieuw = r
+                        for patroon, vervanging in REGELS:
+                            nieuw = re.sub(patroon, vervanging, nieuw)
+                        n += nieuw != r
+                        uit.append(nieuw)
+                    tekst = "\n".join(uit) + "\n"
+                    if len(sys.argv) > 2:
+                        open(sys.argv[2], "w", encoding="utf-8").write(tekst)
+                        print(f"{n} regel(s) aangepast -> {sys.argv[2]}", file=sys.stderr)
+                    else:
+                        sys.stdout.write(tekst)
+                        print(f"[{n} regel(s) aangepast]", file=sys.stderr)
+                    print("Let op: anonimiseer kent alleen secret/password, snmp-server community en pre-shared-key. "
+                          "Controleer de rest zelf!", file=sys.stderr)
+
+
+                if __name__ == "__main__":
+                    main()
+            - path: /home/cisco/tools/gevoelige-woorden.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                # woordenlijst van de organisatie (namen, adressen, klantnummers) die promptcheck herkent
+                Van Dam
+                Industrieweg
+                Oudestraat
+                Jan de Vries
+                4400-1234
+                77-889900
+            - path: /home/cisco/voorbeeld-antwoord.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                VOORBEELDANTWOORD van een generatieve AI (fictief, gemaakt voor dit lab)
+                ====================================================================
+                Op basis van de uitvoer die je stuurde:
+
+                Oorzaak
+                - De OSPF-timers op de tunnel komen niet overeen: ROUTER-A gebruikt Hello 10 / Dead 40,
+                  ROUTER-B gebruikt Hello 5 / Dead 20. OSPF-buren moeten dezelfde hello- en dead-interval hebben.
+
+                Oplossing (op ROUTER-B, omdat 10/40 de standaard is)
+                    interface Tunnel0
+                     no ip ospf hello-interval
+
+                Controle
+                    show ip ospf interface Tunnel0 | include Timer
+                    show ip ospf neighbor
+
+                Let op: controleer dit voorstel zelf voordat je het uitvoert.
+          runcmd:
+            - chown -R cisco:cisco /home/cisco
+            - ln -sf /home/cisco/tools/haal /usr/local/bin/haal
+            - ln -sf /home/cisco/tools/promptcheck.py /usr/local/bin/promptcheck
+            - ln -sf /home/cisco/tools/anonimiseer.py /usr/local/bin/anonimiseer
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                addresses: [10.20.10.10/24]
+                routes:
+                  - to: default
+                    via: 10.20.10.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: WERKPLEK
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -560
+    y: 0
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R1-ZWOLLE
+          ip domain name lab.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          username backup privilege 15
+          ip ssh pubkey-chain
+           username backup
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQDTx9bz18fvrakzFObtZADa1A9W08fZCRmgqZRuonds
+            dNzEgCxq/fsPvb8jZGYm2H9mOSkBcprbbQrZ2CNHLzl6SGLawOE9zR4sLuHxEa8TO3ydWRGK
+            +2XtZ2RjCb/zPZeS0t8taJaHL4efU8pAdo0NfdrI4rZHL2ENO6/L/DdSLY3y8Hg0y22Vg82c
+            Ol6F4PuBw6XLha52r57kTyiXfIM9QnLTjA5tsVoDA2G5k3IbW9Hyl+4RtFl8IeVCHxLLH8Fp
+            OaxecigmKuZiGUT91majbzroOKFzK/2LtJ/A0SV0QeHwt1dHD6CSgoqjUxGJ/IZ+euQgnW+0
+            BubC0IFZPBFrG+ejIPJ2/38rgzaZs8wjO6Q0/UQTr9hppBUOl/UTZ2BIC/IW4VTme/Wdfd68
+            Oo7VwXpDzX1MWtKF9Vq90av5BL2a01l8nCoxVuJrEBUpp3JCGC0hkjoRFaezmUP2Pm4ovja+
+            rKeUB7YrsOrXxDwUxCwuDnyHbSzy62Qb3WOfWKs=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+
+          service password-encryption
+          enable algorithm-type scrypt secret Bakker2026!
+          username beheer privilege 15 password Croissant#1
+          banner motd ^Alleen voor medewerkers van Bakkerij Van Dam. Onbevoegd gebruik is verboden.^
+          snmp-server community VanDam-RO RO
+          snmp-server location Bakkerij Van Dam, Industrieweg 12, Zwolle
+          snmp-server contact Jan de Vries 06-12345678
+          ip ftp username backup
+          ip ftp password Ftp#Backup1
+          ntp authentication-key 1 md5 NtpSleutel01
+          ntp authenticate
+          ntp trusted-key 1
+          ntp server 10.20.10.51 key 1
+
+          crypto ikev2 proposal PROP-VPN
+           encryption aes-cbc-256
+           integrity sha256
+           group 14
+          crypto ikev2 policy POL-VPN
+           proposal PROP-VPN
+          crypto ikev2 keyring SLEUTELS
+           peer ANDERE-VESTIGING
+            address 198.51.100.2
+            pre-shared-key Deeg&Oven2026
+          crypto ikev2 profile PROF-VPN
+           match identity remote address 198.51.100.2 255.255.255.255
+           authentication remote pre-share
+           authentication local pre-share
+           keyring local SLEUTELS
+          crypto ipsec transform-set TS-VPN esp-aes 256 esp-sha256-hmac
+           mode tunnel
+          crypto ipsec profile IPSEC-VPN
+           set transform-set TS-VPN
+           set ikev2-profile PROF-VPN
+
+          interface Ethernet0/0
+           description LAN hoofdkantoor
+           ip address 10.20.10.1 255.255.255.0
+           ip nat inside
+           no shutdown
+          interface Ethernet0/1
+           description KPN Zakelijk glasvezel - circuit 4400-1234-5678
+           ip address 203.0.113.2 255.255.255.252
+           ip nat outside
+           no shutdown
+          interface Tunnel0
+           description VPN naar filiaal Kampen
+           ip address 172.16.0.1 255.255.255.252
+           ip mtu 1400
+           tunnel source Ethernet0/1
+           tunnel destination 198.51.100.2
+           tunnel protection ipsec profile IPSEC-VPN
+          router ospf 1
+           router-id 1.1.1.1
+           passive-interface Ethernet0/0
+           network 10.20.10.0 0.0.0.255 area 0
+           network 172.16.0.0 0.0.0.3 area 0
+          access-list 1 permit 10.20.10.0 0.0.0.255
+          ip nat inside source list 1 interface Ethernet0/1 overload
+          ip route 0.0.0.0 0.0.0.0 203.0.113.1
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: R1-ZWOLLE
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -240
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname INTERNET
+          interface Ethernet0/0
+           ip address 203.0.113.1 255.255.255.252
+           no shutdown
+          interface Ethernet0/1
+           ip address 198.51.100.1 255.255.255.252
+           no shutdown
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: INTERNET
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -160
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R2-KAMPEN
+          ip domain name lab.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          username backup privilege 15
+          ip ssh pubkey-chain
+           username backup
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQDTx9bz18fvrakzFObtZADa1A9W08fZCRmgqZRuonds
+            dNzEgCxq/fsPvb8jZGYm2H9mOSkBcprbbQrZ2CNHLzl6SGLawOE9zR4sLuHxEa8TO3ydWRGK
+            +2XtZ2RjCb/zPZeS0t8taJaHL4efU8pAdo0NfdrI4rZHL2ENO6/L/DdSLY3y8Hg0y22Vg82c
+            Ol6F4PuBw6XLha52r57kTyiXfIM9QnLTjA5tsVoDA2G5k3IbW9Hyl+4RtFl8IeVCHxLLH8Fp
+            OaxecigmKuZiGUT91majbzroOKFzK/2LtJ/A0SV0QeHwt1dHD6CSgoqjUxGJ/IZ+euQgnW+0
+            BubC0IFZPBFrG+ejIPJ2/38rgzaZs8wjO6Q0/UQTr9hppBUOl/UTZ2BIC/IW4VTme/Wdfd68
+            Oo7VwXpDzX1MWtKF9Vq90av5BL2a01l8nCoxVuJrEBUpp3JCGC0hkjoRFaezmUP2Pm4ovja+
+            rKeUB7YrsOrXxDwUxCwuDnyHbSzy62Qb3WOfWKs=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+
+          service password-encryption
+          enable algorithm-type scrypt secret Bakker2026!
+          username beheer privilege 15 password Croissant#1
+          banner motd ^Alleen voor medewerkers van Bakkerij Van Dam. Onbevoegd gebruik is verboden.^
+          snmp-server community VanDam-RO RO
+          snmp-server location Bakkerij Van Dam filiaal, Oudestraat 3, Kampen
+
+          crypto ikev2 proposal PROP-VPN
+           encryption aes-cbc-256
+           integrity sha256
+           group 14
+          crypto ikev2 policy POL-VPN
+           proposal PROP-VPN
+          crypto ikev2 keyring SLEUTELS
+           peer ANDERE-VESTIGING
+            address 203.0.113.2
+            pre-shared-key Deeg&Oven2026
+          crypto ikev2 profile PROF-VPN
+           match identity remote address 203.0.113.2 255.255.255.255
+           authentication remote pre-share
+           authentication local pre-share
+           keyring local SLEUTELS
+          crypto ipsec transform-set TS-VPN esp-aes 256 esp-sha256-hmac
+           mode tunnel
+          crypto ipsec profile IPSEC-VPN
+           set transform-set TS-VPN
+           set ikev2-profile PROF-VPN
+
+          interface Ethernet0/0
+           description LAN filiaal
+           ip address 10.20.20.1 255.255.255.0
+           no shutdown
+          interface Ethernet0/1
+           description Ziggo Zakelijk kabel - klantnummer 77-889900
+           ip address 198.51.100.2 255.255.255.252
+           no shutdown
+          interface Tunnel0
+           description VPN naar hoofdkantoor Zwolle
+           ip address 172.16.0.2 255.255.255.252
+           ip mtu 1400
+           ip ospf hello-interval 5
+           tunnel source Ethernet0/1
+           tunnel destination 203.0.113.2
+           tunnel protection ipsec profile IPSEC-VPN
+          router ospf 1
+           router-id 2.2.2.2
+           passive-interface Ethernet0/0
+           network 10.20.20.0 0.0.0.255 area 0
+           network 172.16.0.0 0.0.0.3 area 0
+          ip route 0.0.0.0 0.0.0.0 198.51.100.1
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: R2-KAMPEN
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 240
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname KASSA
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.20.20.10/24 dev eth0
+          ip route add default via 10.20.20.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: KASSA
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 560
+    y: 0
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i0
+    i2: i1
+    conditioning: {}
+    label: WERKPLEK-ens2<->R1-ZWOLLE-Ethernet0/0
+  - id: l1
+    n1: n1
+    n2: n2
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: R1-ZWOLLE-Ethernet0/1<->INTERNET-Ethernet0/0
+  - id: l2
+    n1: n2
+    n2: n3
+    i1: i2
+    i2: i2
+    conditioning: {}
+    label: INTERNET-Ethernet0/1<->R2-KAMPEN-Ethernet0/1
+  - id: l3
+    n1: n3
+    n2: n4
+    i1: i1
+    i2: i0
+    conditioning: {}
+    label: R2-KAMPEN-Ethernet0/0<->KASSA-eth0
+lab:
+  description: 'Onderzoekslab prompts en dataclassificatie: welke netwerkgegevens
+    mag je met een generatieve AI delen?'
+  notes: |-
+    # Lab 5.2.1 - Wat mag de AI zien?
+
+    ## Situatie
+    Je werkt bij de ICT-afdeling van **Bakkerij Van Dam** (hoofdkantoor Zwolle, filiaal Kampen). De vestigingen zijn verbonden met een VPN-tunnel (GRE over IPsec) en OSPF.
+    Sinds vanochtend kan het hoofdkantoor het filiaal niet meer bereiken. Je collega Kees zegt: *"Ik plak gewoon de hele config van beide routers in die gratis AI-chatbot, die weet het wel."*
+
+    Voordat Kees dat doet, zoek jij uit **welke gegevens je wél en niet aan een AI mag geven**, en hoe je een goede prompt maakt met zo weinig mogelijk gegevens.
+
+    ## Topologie
+    | Apparaat | Adressen | Functie |
+    |---|---|---|
+    | R1-ZWOLLE | LAN 10.20.10.1/24 · WAN 203.0.113.2/30 · Tunnel0 172.16.0.1/30 | router hoofdkantoor (met NAT) |
+    | R2-KAMPEN | LAN 10.20.20.1/24 · WAN 198.51.100.2/30 · Tunnel0 172.16.0.2/30 | router filiaal |
+    | INTERNET | 203.0.113.1 · 198.51.100.1 | provider |
+    | WERKPLEK | 10.20.10.10/24 | jouw beheerwerkplek (Ubuntu) |
+    | KASSA | 10.20.20.10/24 | kassasysteem in het filiaal |
+
+    In dit lab staan 203.0.113.x en 198.51.100.x voor **echte publieke adressen** van de bakkerij.
+    Inloggen: WERKPLEK en KASSA `cisco` / `cisco`; routers via de console.
+
+    **Hulpmiddelen op WERKPLEK:**
+    | Commando | Wat het doet |
+    |---|---|
+    | `haal R1` | haalt de running-config van R1 op (account `backup`, via een SSH-sleutel) en bewaart die in `~/data/` |
+    | `haal R2 "show ip ospf neighbor"` | voert één show-commando uit op R2 en bewaart de uitvoer |
+    | `anonimiseer <in> <uit>` | vervangt wachtwoorden en sleutels door `<VERWIJDERD>` (eenvoudig script!) |
+    | `promptcheck <bestand>` | controleert een prompt op de onderdelen en op gevoelige gegevens (regelgebaseerd, geen AI) |
+
+    ## Het databeleid van Bakkerij Van Dam (fictief)
+    | Klasse | Voorbeelden | Mag naar een publieke AI (gratis chatbot)? | Mag naar de zakelijke AI van het bedrijf (met contract)? |
+    |---|---|---|---|
+    | **Openbaar** | algemene vragen, Cisco-documentatie, foutmeldingen zonder namen | ja | ja |
+    | **Intern** | interne IP-adressen, interfacenamen, OSPF-instellingen, show-uitvoer zonder namen | alleen **geanonimiseerd** | ja |
+    | **Vertrouwelijk** | publieke IP-adressen, klant- en circuitnummers, adressen, namen en telefoonnummers van personen | nee | alleen als het echt nodig is |
+    | **Geheim** | wachtwoorden, secrets en hashes, SNMP-communities, sleutels, pre-shared keys | **nooit** | **nooit** |
+
+    ## Deel 1 - Het probleem
+    1. Test vanaf WERKPLEK: `ping 10.20.20.10`. Wat is het resultaat?
+    2. Bekijk op R1 `show ip ospf neighbor` en `show crypto session`. Werkt de tunnel? Werkt OSPF?
+    3. Formuleer in één zin de vraag die je aan een AI zou willen stellen.
+
+    ## Deel 2 - Classificeren
+    1. Haal op WERKPLEK de configuraties op: `haal R1` en `haal R2`.
+    2. Zoek in de configuratie van R1 de onderstaande gegevens op en bepaal per gegeven de klasse volgens het databeleid:
+    | Gegeven | Regel in de config | Klasse |
+    |---|---|---|
+    | enable secret | | |
+    | wachtwoord van gebruiker `beheer` | | |
+    | SNMP-community | | |
+    | SNMP-locatie en -contact | | |
+    | FTP-wachtwoord (`ip ftp password`) | | |
+    | NTP-sleutel | | |
+    | pre-shared key van de VPN | | |
+    | publiek WAN-adres en circuitnummer | | |
+    | hostnaam en banner | | |
+    | interne adressen (10.20.x.x, 172.16.0.x) | | |
+    | OSPF-configuratie | | |
+    3. Het wachtwoord van `beheer` staat er als `password 7 …`. Is dat veilig om te delen? Zoek op wat "type 7" betekent.
+    4. Het enable secret staat er als een `$9$…`-hash. Waarom is ook een hash **geheim**?
+    5. Wat zou er kunnen gebeuren als Kees de hele config in een gratis chatbot plakt? Noem minstens drie risico's.
+
+    ## Deel 3 - Wat heb je eigenlijk nodig?
+    Een AI hoeft niet alles te weten. Hoe minder gegevens, hoe kleiner het risico (**dataminimalisatie**).
+    1. Welke show-commando's zijn genoeg om het OSPF-probleem te laten analyseren? Kies er twee per router.
+    2. Haal alleen die uitvoer op, bijvoorbeeld: `haal R1 "show ip ospf interface Tunnel0"` en hetzelfde voor R2.
+    3. Staan er in deze uitvoer nog gegevens die je volgens het beleid moet weghalen of vervangen?
+
+    ## Deel 4 - Anonimiseren: kun je een script vertrouwen?
+    1. Anonimiseer de volledige config van R1: `anonimiseer ~/data/R1-show_running-config.txt ~/r1-anoniem.txt`
+    2. Controleer het resultaat: `promptcheck ~/r1-anoniem.txt`. Welke gevoelige gegevens heeft het script **gemist**?
+    3. Pas `~/r1-anoniem.txt` aan (met `nano`) tot promptcheck niets meer vindt. Vervang gegevens door herkenbare plaatshouders, bijvoorbeeld `<WAN-IP-HQ>`, `<KLANTNAAM>`, `<NTP-KEY>`, zodat het antwoord nog te begrijpen is.
+    4. promptcheck vindt niets meer. Is de config nu veilig? Kijk zelf nog een keer (bijvoorbeeld naar de hostnaam en de beschrijving van de tunnel). Waarom kun je een controlehulpmiddel nooit helemaal vertrouwen?
+    5. Wat is handiger: de hele config anonimiseren of alleen de uitvoer uit deel 3? Waarom?
+
+    ## Deel 5 - De prompt
+    1. Maak `~/prompt.txt` met:
+       - een **persona** (welke rol geef je de AI?);
+       - een duidelijke **instructie** (wat moet de AI doen?);
+       - **context**: platform (Cisco IOS XE), de situatie, en de **geanonimiseerde** uitvoer uit deel 3 (noem de routers bijvoorbeeld ROUTER-A en ROUTER-B);
+       - **beperkingen** (bijvoorbeeld: alleen IOS XE-commando's, verzin niets, zeg het als het niet zeker is);
+       - een **uitvoerformaat** (bijvoorbeeld: oorzaak in één zin, oplossing in een codeblok, daarna de controlecommando's).
+    2. Controleer met `promptcheck ~/prompt.txt` en verbeter tot alles aanwezig is en er niets gevoeligs meer in staat.
+    3. Lees `~/voorbeeld-antwoord.txt`. Zo zou een AI kunnen antwoorden (fictief). Vertaal de plaatshouders terug naar jouw netwerk. Klopt de analyse met wat jij zelf ziet?
+    4. Voer de oplossing uit, maar pas na controle. Test daarna vanaf WERKPLEK: `ping 10.20.20.10`.
+
+    ## Reflectie
+    1. Wat is het verschil tussen een gratis publieke AI-chatbot en een zakelijke AI-dienst met een contract? Denk aan: opslag van je gegevens, gebruik voor training, waar de servers staan.
+    2. Welke gegevens in de config zijn ook **persoonsgegevens** in de zin van de AVG?
+    3. Waarom moet je een wachtwoord of sleutel die per ongeluk toch in een AI terechtkwam, direct veranderen?
+    4. Schrijf voor Kees drie korte regels: "Voordat je iets in een AI plakt, ..."
+  title: Lab 5.2.1 - Wat mag de AI zien
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1

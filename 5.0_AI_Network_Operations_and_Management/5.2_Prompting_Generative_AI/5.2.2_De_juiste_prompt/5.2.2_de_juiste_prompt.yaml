@@ -1,0 +1,1038 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      Inloggen: WERKPLEK en DEPOT-PC cisco / cisco, routers via de console.
+      Op WERKPLEK: ~/opdrachten, haal, promptcheck
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -600.0
+    y1: -420.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: WERKPLEK
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /home/cisco/.ssh/id_rsa
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                -----BEGIN OPENSSH PRIVATE KEY-----
+                b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABlwAAAAdzc2gtcn
+                NhAAAAAwEAAQAAAYEA08fW89fH762pMxTm7WQA2tQPVtPH2QkZoKmUbqJ3bHTcxIAsav37
+                D72/I2RmJth/ZjkpAXKa220K2dgjRy85ekhi2sDhPc0eLC7h8RGvEzt8nVkRivtl7WdkYw
+                m/8z2XktLfLWiWhy+Hn1PKQHaNDX3ayOK2Ry9hDTuvy/w3Ui2N8vB4NMttlYPNnDpeheD7
+                gcOly4Wudq+e5E8ol3yDPUJy04wObbFaAwNhuZNyG1vR8pfuEbRZfCHlQh8Syx/BaTmsXn
+                IoJirmYhlE/dZmo2866Dihcyv9i7SfwNEldEHh8LdXRw+gkoKKo1MRifyGfnrkIJ1vtAbm
+                wtCBWTwRaxvnoyDydv9/K4M2mbPMIzukNP1EE6/YaaQVDpf1E2dgSAvyFuFU5nv1nX3evD
+                qO1cF6Q819TFrShfVavdGr+QS9mtNZfJwqMVbiaxAVKadyQhgtIZI6ERWns5lD9j5uKL42
+                vqynlAe2K7Dq18Q8FMQsLg58h20s8utkG91jn1irAAAFgLSBBxS0gQcUAAAAB3NzaC1yc2
+                EAAAGBANPH1vPXx++tqTMU5u1kANrUD1bTx9kJGaCplG6id2x03MSALGr9+w+9vyNkZibY
+                f2Y5KQFymtttCtnYI0cvOXpIYtrA4T3NHiwu4fERrxM7fJ1ZEYr7Ze1nZGMJv/M9l5LS3y
+                1olocvh59TykB2jQ192sjitkcvYQ07r8v8N1ItjfLweDTLbZWDzZw6XoXg+4HDpcuFrnav
+                nuRPKJd8gz1CctOMDm2xWgMDYbmTchtb0fKX7hG0WXwh5UIfEssfwWk5rF5yKCYq5mIZRP
+                3WZqNvOug4oXMr/Yu0n8DRJXRB4fC3V0cPoJKCiqNTEYn8hn565CCdb7QG5sLQgVk8EWsb
+                56Mg8nb/fyuDNpmzzCM7pDT9RBOv2GmkFQ6X9RNnYEgL8hbhVOZ79Z193rw6jtXBekPNfU
+                xa0oX1Wr3Rq/kEvZrTWXycKjFW4msQFSmnckIYLSGSOhEVp7OZQ/Y+bii+Nr6sp5QHtiuw
+                6tfEPBTELC4OfIdtLPLrZBvdY59YqwAAAAMBAAEAAAGAAW8TktP6KV+DRqYdiXy5gfwtG3
+                /EwipM6kTwt9tKtqvu8KfeGwRu157+qfcqDHVD+buWKxOl5NsEzpHs/EZbC4IKd/i3j2GI
+                0+5DnLbgVQNzdJJLnELXcBo01iwyHx5/zk3VrSjPv0I0GVrc/lNAALrLbK6deUbyhWe5HK
+                nIZGLzktqK4pWbY3NR9jdCkf+2L3TeRG1r30SjJ6zo3Uyn/B7s2oIfOhSAYxrRcyhKUNEx
+                cyi7x44eUadOZXKAkhBd1ZuwDMRV/raG2ox1sQZWmHaC8GJXoOg4X5kEfcm+NWv3RVG4CG
+                oOpnw8YlLu+pzqDiO7d79fkMp5aVqJSHXlASfUTTN8l+rdtVHdDaqsfvP0turIgiIZphBR
+                i+SzHyPRQRlQWarpoTD8LrjLaXUgqj+c8i6A9KH+//HTwg36weOJ94khOKO92ZyIAvkrzl
+                1l9N/X7G50fUtZUXnusvJAn353mV1ebAOzRYatw/sEkpWmNL4vSnvd8th6FC1DB2hlAAAA
+                wBuBWGbxu5/crD1FRLC0Lyi23BeaEYIkgNIrsedOJHzrxYr29JgGKo4OPHt0vNA+8vIogC
+                uYtuwKyqsbUswiTTqe9cf+OWdbLCClXZWfmGuO4zClJ7gAYO9uZlLZ5spRNaI22W8rT9qB
+                JivV+ESeqybMJIVivGCtCwbq9v7LK5uhrBf3IQLcKLBQA6AYTgEkA2MSDmZdqLS+RkRSfR
+                q0b5LQQ+IxmP1C45lq/we5Mjhf1wkW+NWPFtFJd5jOruB9igAAAMEA6hZvQ6DKEHR5vzTx
+                Kxme/zJcNlyTTQNhhTdOaZlY10AplJBvP0gIDTE5ZV7FYDnzuV5jyoZ25Hd/q+esxBz3vZ
+                VpOixnghCoGj1P3RUXI8HIRLEvS6r0aglYbEWYzjfC+16mgt67DYXKv+EMhgP3jQwmvsu4
+                RnbdkgNfiDfd3uFY2TcpFPFE+uVdd8SpIOSXqnm+ZfgujNfVAkLRTujml3Vt+Nan7+P0uL
+                8XlNdGVrKmU4TDdoCWw7TwcnKoUZZtAAAAwQDnmtmxBavm0mwyshEbC0JJvqo0KMzEO8zR
+                +x+DUvzalj6UZLfYgBrwJUxNt7UBiF+VnfCdz9QxPFbtrx6IWMh5TtB9EUj/yAhEfMChw0
+                nrZGk6aJ8ZtBL+mJP+wbgw2K+C0Df9CCShWSISdJOTYTpt5stpY4klXba6sjrhrrFyrYj9
+                Ljd4pc9ni76DoRED866k2hGtqdwrtIZPU9jBEifgrTE5JjqZ1Mi2U8pt9gS5Wa8bC4sAb6
+                OqSJFGX4EonHcAAAAKYmFja3VwQGxhYgE=
+                -----END OPENSSH PRIVATE KEY-----
+            - path: /home/cisco/.ssh/config
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                Host *
+                    StrictHostKeyChecking no
+                    UserKnownHostsFile /dev/null
+                    LogLevel ERROR
+                    PubkeyAcceptedAlgorithms +ssh-rsa
+                    HostKeyAlgorithms +ssh-rsa
+                    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group14-sha256
+            - path: /home/cisco/routers.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                R1 10.22.10.1
+                R2 10.22.12.2
+            - path: /home/cisco/tools/haal
+              owner: cisco:cisco
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/bin/bash
+                # haal <router> ["commando"]  - haalt uitvoer van een router op via SSH (account 'backup', met een sleutel)
+                # zonder commando: show running-config.  De uitvoer komt op het scherm en in ~/data/.
+                if [ -z "$1" ]; then echo "gebruik: haal <router> [\"commando\"]   routers: $(cut -d' ' -f1 ~/routers.txt | tr '\n' ' ')"; exit 1; fi
+                IP=$(awk -v r="$1" '$1==r {print $2}' ~/routers.txt)
+                [ -z "$IP" ] && { echo "Onbekende router: $1"; exit 1; }
+                CMD=${2:-show running-config}
+                mkdir -p ~/data
+                F=~/data/$1-$(echo "$CMD" | tr ' |' '__' | tr -cd '[:alnum:]_-').txt
+                ssh -o LogLevel=ERROR -o ConnectTimeout=8 backup@"$IP" "$CMD" 2>/dev/null | tr -d '\r' | sed '/^$/N;/^\n$/D' > "$F"
+                RC=${PIPESTATUS[0]}
+                if [ "$RC" -ne 0 ]; then
+                  echo "[!] Geen verbinding met $1 ($IP): de SSH-verbinding is geweigerd of mislukt (code $RC)." >&2
+                  exit 1
+                fi
+                grep -q '[^[:space:]]' "$F" || echo "(het commando gaf geen uitvoer)"
+                cat "$F"
+                echo "--- opgeslagen in $F" >&2
+            - path: /home/cisco/tools/promptcheck.py
+              owner: cisco:cisco
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/usr/bin/env python3
+                """promptcheck - controleert een prompt vóórdat je hem naar een generatieve AI stuurt (lesmateriaal CCNA 5.2).
+
+                Dit is GEEN AI: het is een eenvoudige, regelgebaseerde controle op trefwoorden en patronen.
+                Hij kan dingen missen en kan zich vergissen. Jij blijft verantwoordelijk voor wat je verstuurt.
+                Gebruik:  promptcheck <bestand>      of      cat prompt.txt | promptcheck
+                """
+                import ipaddress
+                import os
+                import re
+                import sys
+
+                NAMEN = os.path.join(os.path.dirname(os.path.realpath(__file__)), "gevoelige-woorden.txt")
+
+                ONDERDELEN = [
+                    ("Persona (rol)",
+                     r"\b(je bent|jij bent|u bent|gedraag je als|neem de rol|in de rol van|als (een )?(ervaren|senior|deskundige)|you are|act as)\b",
+                     "Geef de AI een rol, bijvoorbeeld: 'Je bent een ervaren netwerkbeheerder met kennis van Cisco IOS XE.'"),
+                    ("Instructie (taak)",
+                     r"\b(leg uit|verklaar|geef|maak|schrijf|analyseer|controleer|vat\b.{0,80}\bsamen|zet\b.{0,40}\bom|genereer|zoek|stel\b.{0,20}\bvoor|beoordeel|bepaal|explain|create|write|analy[sz]e|summari[sz]e|convert|generate)\b",
+                     "Zeg precies wat de AI moet doen: 'Leg uit ...', 'Bepaal de oorzaak ...', 'Maak een ACL die ...'."),
+                    ("Context (situatie en gegevens)",
+                     r"(ios[ -]?xe|\bios\b|versie|\b1[5-7]\.\d|\brouter\b|\bswitch\b|show [a-z]|interface|ospf|vlan|acl|netwerk)",
+                     "Geef context: welk apparaat/platform/versie, wat is de situatie, en plak de (geanonimiseerde) uitvoer die nodig is."),
+                    ("Beperkingen",
+                     r"\b(niet|geen|alleen|uitsluitend|maximaal|hooguit|zonder|verzin|wijzig niets|only|do not|don't|never)\b",
+                     "Geef grenzen aan: 'Gebruik alleen IOS XE-commando's', 'Wijzig niets aan R1', 'Verzin geen commando's'."),
+                    ("Uitvoerformaat",
+                     r"\b(tabel|json|yaml|csv|lijst|opsomming|stappen(plan|lijst)?|stap voor stap|markdown|codeblok|configuratie(regels)?|kolommen|(in|maximaal|hooguit) \d+ (zinnen|woorden|regels|punten)|table|list|steps)\b",
+                     "Zeg hoe je het antwoord wilt: een tabel met kolommen ..., een codeblok met configuratie, JSON, maximaal 5 stappen ..."),
+                ]
+
+                GEVOELIG = [
+                    ("wachtwoord/secret", r"\b(secret|password)(?:\s+\d(?=\s))?+\s+(?!<)\S+"),
+                    ("wachtwoord", r"\bwachtwoord\s+(is\s+)?(?!<)\S+\d\S*"),
+                    ("SNMP-community", r"snmp-server community\s+(?!<)\S+"),
+                    ("pre-shared key", r"pre-shared-key\s+(\S+\s+)?(?!<)\S+"),
+                    ("sleutel (TACACS/RADIUS/NTP/OSPF)", r"(^|\s)(key|authentication-key\s+\d+\s+md5|message-digest-key\s+\d+\s+md5)(?:\s+\d(?=\s))?+\s+(?!<)(?!\d+\s*$)\S+"),
+                    ("e-mailadres", r"[\w.+-]+@[\w-]+\.[\w.]+"),
+                    ("telefoonnummer", r"(\+31|\b0)[1-9](\s?-?\d){7,9}\b"),
+                ]
+
+
+                def publieke_ips(regel):
+                    gevonden = []
+                    for m in re.finditer(r"\b(\d{1,3}(?:\.\d{1,3}){3})\b", regel):
+                        try:
+                            ip = ipaddress.ip_address(m.group(1))
+                        except ValueError:
+                            continue
+                        s = m.group(1)
+                        voor = regel[max(0, m.start() - 14):m.start()].lower()
+                        if re.search(r"(router[- ]?id|nbr|neighbor id)\s*,?\s*$", voor):
+                            continue  # router-ID's zijn geen adressen
+                        if s.startswith(("255.", "0.")) or ip.is_private or ip.is_loopback or ip.is_link_local:
+                            # 198.51.100.0/24 en 203.0.113.0/24 zijn documentatie-adressen; in dit lab staan ze voor echte publieke adressen
+                            if not (s.startswith("198.51.100.") or s.startswith("203.0.113.") or s.startswith("192.0.2.")):
+                                continue
+                        gevonden.append(s)
+                    return gevonden
+
+
+                def main():
+                    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+                        print(__doc__)
+                        return
+                    tekst = open(sys.argv[1], encoding="utf-8", errors="replace").read() if len(sys.argv) > 1 else sys.stdin.read()
+                    laag = tekst.lower()
+                    print("=" * 72)
+                    print("promptcheck (regelgebaseerd, GEEN AI - controleer altijd ook zelf)")
+                    print("=" * 72)
+                    print("\n1. Onderdelen van de prompt")
+                    score = 0
+                    for naam, patroon, tip in ONDERDELEN:
+                        m = re.search(patroon, laag)
+                        if m:
+                            score += 1
+                            print(f"   [x] {naam:<32} gevonden: '{m.group(0).strip()}'")
+                        else:
+                            print(f"   [ ] {naam:<32} ONTBREEKT")
+                            print(f"       tip: {tip}")
+                    eerlijk = re.search(r"(verzin|weet je het niet|niet zeker|vraag (om|naar) (meer|verduidelijking)|zeg het als)", laag)
+                    print(f"   {'[x]' if eerlijk else '[ ]'} {'Vraag om eerlijkheid (bonus)':<32} "
+                          + ("gevonden" if eerlijk else "tip: 'Verzin geen commando's; zeg het als je iets niet zeker weet.'"))
+
+                    print("\n2. Gevoelige gegevens (dataclassificatie)")
+                    woorden = []
+                    if os.path.exists(NAMEN):
+                        woorden = [w.strip() for w in open(NAMEN, encoding="utf-8") if w.strip() and not w.startswith("#")]
+                    meldingen = []
+                    for nr, regel in enumerate(tekst.splitlines(), 1):
+                        for soort, patroon in GEVOELIG:
+                            if re.search(patroon, regel, re.I):
+                                meldingen.append((nr, soort, regel.strip()))
+                        for ip in publieke_ips(regel):
+                            meldingen.append((nr, f"publiek IP-adres {ip}", regel.strip()))
+                        for w in woorden:
+                            if w.lower() in regel.lower():
+                                meldingen.append((nr, f"naam/organisatiegegeven '{w}'", regel.strip()))
+                    if meldingen:
+                        for nr, soort, regel in meldingen:
+                            print(f"   regel {nr:>3}: {soort:<36} | {regel[:60]}")
+                    else:
+                        print("   Geen bekende gevoelige patronen gevonden (dat bewijst niet dat er niets gevoeligs in staat!).")
+
+                    print("\n3. Oordeel")
+                    if meldingen:
+                        print("   NIET VERSTUREN: verwijder of vervang eerst de gevoelige gegevens hierboven.")
+                    elif score == len(ONDERDELEN):
+                        print("   Compleet. Lees de prompt nog één keer zelf na en controleer straks het antwoord van de AI.")
+                    else:
+                        print(f"   {score} van de {len(ONDERDELEN)} onderdelen aanwezig. Verbeter de prompt met de tips hierboven.")
+
+
+                if __name__ == "__main__":
+                    main()
+            - path: /home/cisco/tools/anonimiseer.py
+              owner: cisco:cisco
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/usr/bin/env python3
+                """anonimiseer - vervangt wachtwoorden en sleutels in IOS-configuratie door <VERWIJDERD> (lesmateriaal CCNA 5.2).
+
+                Gebruik:  anonimiseer <invoerbestand> [uitvoerbestand]
+                Dit script is bewust eenvoudig. Het kent maar een paar soorten gevoelige regels.
+                Controleer het resultaat ALTIJD zelf (bijvoorbeeld met promptcheck).
+                """
+                import re
+                import sys
+
+                REGELS = [
+                    (r"\b(secret|password)(\s+\d+)?\s+\S+", r"\1\2 <VERWIJDERD>"),
+                    (r"(snmp-server community)\s+\S+", r"\1 <VERWIJDERD>"),
+                    (r"(pre-shared-key)(\s+\S+)?\s+\S+$", r"\1 <VERWIJDERD>"),
+                ]
+
+
+                def main():
+                    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+                        print(__doc__)
+                        return
+                    regels = open(sys.argv[1], encoding="utf-8", errors="replace").read().splitlines()
+                    uit, n = [], 0
+                    for r in regels:
+                        nieuw = r
+                        for patroon, vervanging in REGELS:
+                            nieuw = re.sub(patroon, vervanging, nieuw)
+                        n += nieuw != r
+                        uit.append(nieuw)
+                    tekst = "\n".join(uit) + "\n"
+                    if len(sys.argv) > 2:
+                        open(sys.argv[2], "w", encoding="utf-8").write(tekst)
+                        print(f"{n} regel(s) aangepast -> {sys.argv[2]}", file=sys.stderr)
+                    else:
+                        sys.stdout.write(tekst)
+                        print(f"[{n} regel(s) aangepast]", file=sys.stderr)
+                    print("Let op: anonimiseer kent alleen secret/password, snmp-server community en pre-shared-key. "
+                          "Controleer de rest zelf!", file=sys.stderr)
+
+
+                if __name__ == "__main__":
+                    main()
+            - path: /home/cisco/tools/gevoelige-woorden.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                # woordenlijst van de organisatie (namen, adressen, klantnummers) die promptcheck herkent
+            - path: /home/cisco/opdrachten/taak1/prompt-A.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Wat betekent dit?
+                *Dec 12 09:14:02.118: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on Ethernet0/1 from FULL to DOWN, Neighbor Down: Dead timer expired
+            - path: /home/cisco/opdrachten/taak1/prompt-B.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een ervaren netwerkbeheerder met kennis van Cisco IOS XE en OSPF.
+                Leg uit wat de onderstaande logmelding van router R1 (Cisco IOS XE 17) betekent en hoe ik de oorzaak kan vinden.
+                Context: R1 en R2 zijn met elkaar verbonden via Ethernet0/1 en praten OSPF in area 0. Sinds de melding is het depot niet bereikbaar.
+                *Dec 12 09:14:02.118: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on Ethernet0/1 from FULL to DOWN, Neighbor Down: Dead timer expired
+                Gebruik alleen show-commando's die echt bestaan in IOS XE en verzin niets; zeg het als je iets niet zeker weet.
+                Antwoord in deze vorm: eerst maximaal 3 zinnen uitleg, daarna een genummerde lijst van maximaal 5 show-commando's met per commando wat ik moet controleren.
+            - path: /home/cisco/opdrachten/taak1/prompt-C.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een ervaren netwerkbeheerder met kennis van Cisco IOS XE en OSPF.
+                Leg uit wat de onderstaande logmelding betekent en hoe ik de oorzaak kan vinden. Hier is de config van R1 zodat je alles weet:
+                hostname R1
+                enable secret 9 $9$Kp3vQx1Lz8mFhE$Zt9yW2cR5vN0bL7qJ4sXa1Hd6Gk8Pm3Uo2Ie5Ry7Tw
+                username admin privilege 15 secret 9 $9$aB4dEf6hIj8kLm$Qw1Er2Ty3Ui4Op5As6Df7Gh8Jk9Lz0Xc1Vb2Nm3Qw4
+                snmp-server community SnelRO RO
+                interface Ethernet0/1
+                 description naar R2 (depot)
+                 ip address 10.22.12.1 255.255.255.252
+                router ospf 1
+                 network 10.22.12.0 0.0.0.3 area 0
+                *Dec 12 09:14:02.118: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on Ethernet0/1 from FULL to DOWN, Neighbor Down: Dead timer expired
+                Antwoord in maximaal 3 zinnen uitleg en daarna een genummerde lijst met show-commando's.
+            - path: /home/cisco/opdrachten/taak1/prompt-D.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een Cisco-expert. *Dec 12 09:14:02.118: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on Ethernet0/1 from FULL to DOWN, Neighbor Down: Dead timer expired
+                Los dit op en geef mij configuratie die ik direct kan plakken. Geef het antwoord als codeblok.
+            - path: /home/cisco/opdrachten/taak1/ai-antwoord.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                VOORBEELDANTWOORD van een generatieve AI op prompt B (fictief, gemaakt voor dit lab)
+                ====================================================================
+                Uitleg
+                De OSPF-buurrelatie tussen R1 en R2 (router-ID 2.2.2.2) is verbroken. R1 heeft binnen de
+                dead-interval (standaard 40 seconden) geen hello-pakket meer van R2 ontvangen. Oorzaken zijn
+                bijvoorbeeld een verbroken link, een uitgeschakelde interface of afwijkende OSPF-instellingen.
+
+                Controleer
+                1. show ip ospf neighbor              - is 2.2.2.2 nog zichtbaar, en in welke toestand?
+                2. show ip interface brief            - zijn Ethernet0/1 (R1) en de interface op R2 up/up?
+                3. show ip ospf interface Ethernet0/1 - kloppen area, netwerktype en de hello/dead-timers?
+                4. show ip ospf dead-timer            - toont hoeveel seconden de dead-timer nog loopt
+                5. ping 10.22.12.2                    - werkt de verbinding op laag 3?
+            - path: /home/cisco/opdrachten/taak2/prompt-A.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                maak hier een tabel van
+                R1#show ip interface brief
+                Interface              IP-Address      OK? Method Status                Protocol
+                Ethernet0/0            10.22.10.1      YES TFTP   up                    up
+                Ethernet0/1            10.22.12.1      YES TFTP   up                    up
+                Ethernet0/2            unassigned      YES unset  administratively down down
+                Ethernet0/3            unassigned      YES unset  administratively down down
+                R2#show ip interface brief
+                Interface              IP-Address      OK? Method Status                Protocol
+                Ethernet0/0            10.22.12.2      YES TFTP   up                    up
+                Ethernet0/1            10.22.20.1      YES TFTP   up                    up
+                Ethernet0/2            10.22.30.1      YES TFTP   administratively down down
+                Ethernet0/3            unassigned      YES unset  administratively down down
+            - path: /home/cisco/opdrachten/taak2/prompt-B.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een netwerkbeheerder die rapporteert aan de operationeel manager van een transportbedrijf. De manager heeft geen technische achtergrond.
+                Vat de status van de interfaces van onze twee routers samen. Noem duidelijk wat werkt, wat uit staat en of dat een probleem is.
+                Context: R1 staat op het hoofdkantoor, R2 in het depot. Een interface die "administratively down" is, is bewust uitgezet.
+                R1#show ip interface brief
+                Interface              IP-Address      OK? Method Status                Protocol
+                Ethernet0/0            10.22.10.1      YES TFTP   up                    up
+                Ethernet0/1            10.22.12.1      YES TFTP   up                    up
+                Ethernet0/2            unassigned      YES unset  administratively down down
+                Ethernet0/3            unassigned      YES unset  administratively down down
+                R2#show ip interface brief
+                Interface              IP-Address      OK? Method Status                Protocol
+                Ethernet0/0            10.22.12.2      YES TFTP   up                    up
+                Ethernet0/1            10.22.20.1      YES TFTP   up                    up
+                Ethernet0/2            10.22.30.1      YES TFTP   administratively down down
+                Ethernet0/3            unassigned      YES unset  administratively down down
+                Gebruik geen vaktermen zonder uitleg en verzin geen informatie die niet in de uitvoer staat.
+                Uitvoer: een tabel met de kolommen Router | Interface | Status | Wat betekent dit?, en daaronder maximaal 3 zinnen conclusie.
+            - path: /home/cisco/opdrachten/taak2/prompt-C.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een netwerkbeheerder die rapporteert aan de operationeel manager. Vat de status van de interfaces samen.
+                R1#show ip interface brief
+                Interface              IP-Address      OK? Method Status                Protocol
+                Ethernet0/0            10.22.10.1      YES TFTP   up                    up
+                Ethernet0/1            10.22.12.1      YES TFTP   up                    up
+                Ethernet0/2            unassigned      YES unset  administratively down down
+                Ethernet0/3            unassigned      YES unset  administratively down down
+                R2#show ip interface brief
+                Interface              IP-Address      OK? Method Status                Protocol
+                Ethernet0/0            10.22.12.2      YES TFTP   up                    up
+                Ethernet0/1            10.22.20.1      YES TFTP   up                    up
+                Ethernet0/2            10.22.30.1      YES TFTP   administratively down down
+                Ethernet0/3            unassigned      YES unset  administratively down down
+                Geef het resultaat als JSON.
+            - path: /home/cisco/opdrachten/taak2/prompt-D.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een netwerkbeheerder. Vertel alles wat je weet over deze uitvoer, zo uitgebreid mogelijk, met alle technische details over elke interface.
+                R1#show ip interface brief
+                Interface              IP-Address      OK? Method Status                Protocol
+                Ethernet0/0            10.22.10.1      YES TFTP   up                    up
+                Ethernet0/1            10.22.12.1      YES TFTP   up                    up
+                Ethernet0/2            unassigned      YES unset  administratively down down
+                Ethernet0/3            unassigned      YES unset  administratively down down
+                R2#show ip interface brief
+                Interface              IP-Address      OK? Method Status                Protocol
+                Ethernet0/0            10.22.12.2      YES TFTP   up                    up
+                Ethernet0/1            10.22.20.1      YES TFTP   up                    up
+                Ethernet0/2            10.22.30.1      YES TFTP   administratively down down
+                Ethernet0/3            unassigned      YES unset  administratively down down
+            - path: /home/cisco/opdrachten/taak2/ai-antwoord.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                VOORBEELDANTWOORD van een generatieve AI op prompt B (fictief, gemaakt voor dit lab)
+                ====================================================================
+                | Router | Interface    | Status      | Wat betekent dit?                                   |
+                |--------|--------------|-------------|-----------------------------------------------------|
+                | R1     | Ethernet0/0  | werkt       | verbinding met het netwerk op het hoofdkantoor      |
+                | R1     | Ethernet0/1  | werkt       | verbinding naar het depot                           |
+                | R1     | Ethernet0/2  | uitgezet    | niet in gebruik                                     |
+                | R1     | Ethernet0/3  | uitgezet    | niet in gebruik                                     |
+                | R2     | Ethernet0/0  | werkt       | verbinding naar het hoofdkantoor                    |
+                | R2     | Ethernet0/1  | werkt       | verbinding met het netwerk in het depot             |
+                | R2     | Ethernet0/2  | werkt       | reserveverbinding, klaar voor gebruik               |
+                | R2     | Ethernet0/3  | uitgezet    | niet in gebruik                                     |
+
+                Conclusie: alle verbindingen die in gebruik zijn, werken. Het hoofdkantoor en het depot kunnen
+                met elkaar communiceren. Er is geen actie nodig.
+            - path: /home/cisco/opdrachten/taak3/prompt-A.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Maak een ACL voor SSH op een Cisco-router.
+            - path: /home/cisco/opdrachten/taak3/prompt-B.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een ervaren Cisco-netwerkbeheerder.
+                Maak configuratie voor router R1 (Cisco IOS XE 17) zodat alleen apparaten uit het beheernetwerk 10.22.10.0/24 via SSH kunnen inloggen op de router (line vty 0 4). Ander verkeer door de router mag niet worden beïnvloed.
+                Context: de beheer-pc heeft adres 10.22.10.10. SSH en lokale gebruikers zijn al ingesteld.
+                Gebruik een standaard genummerde ACL, wijzig niets anders aan de router en verzin geen commando's.
+                Uitvoer: eerst een codeblok met alleen de configuratieregels, daarna per regel één zin uitleg, en tot slot één commando om het resultaat te controleren.
+            - path: /home/cisco/opdrachten/taak3/prompt-C.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een ervaren Cisco-netwerkbeheerder.
+                Maak configuratie voor router R1 (Cisco IOS XE 17) zodat alleen 10.22.10.0/24 via SSH kan inloggen (line vty 0 4).
+                Ter info, dit zijn de huidige gebruikers zodat je ze kunt meenemen:
+                username admin privilege 15 secret Vracht#77
+                enable secret Snel2026!
+                Uitvoer: een codeblok met configuratie en per regel uitleg.
+            - path: /home/cisco/opdrachten/taak3/prompt-D.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een ervaren Cisco-netwerkbeheerder.
+                Maak een extended ACL voor interface Ethernet0/0 van R1 (IOS XE) die alleen SSH toestaat en de rest blokkeert.
+                Uitvoer: een codeblok met configuratie.
+            - path: /home/cisco/opdrachten/taak3/ai-antwoord.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                VOORBEELDANTWOORD van een generatieve AI op prompt B (fictief, gemaakt voor dit lab)
+                ====================================================================
+                ```
+                access-list 10 permit 10.22.10.0 255.255.255.0
+                line vty 0 4
+                 access-class 10 in
+                ```
+                - access-list 10 permit ...: staat het beheernetwerk 10.22.10.0/24 toe; al het andere wordt
+                  geweigerd door de impliciete deny aan het einde van de ACL.
+                - line vty 0 4: opent de configuratie van de virtuele terminallijnen (SSH/Telnet).
+                - access-class 10 in: past de ACL toe op inkomende verbindingen naar de router zelf. Verkeer
+                  dat door de router heen gaat, wordt niet beïnvloed.
+
+                Controle: show access-lists 10
+            - path: /home/cisco/opdrachten/taak4/prompt-A.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                zet om naar json
+                R1#show ip interface brief
+                Interface              IP-Address      OK? Method Status                Protocol
+                Ethernet0/0            10.22.10.1      YES TFTP   up                    up
+                Ethernet0/1            10.22.12.1      YES TFTP   up                    up
+                Ethernet0/2            unassigned      YES unset  administratively down down
+                Ethernet0/3            unassigned      YES unset  administratively down down
+            - path: /home/cisco/opdrachten/taak4/prompt-B.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een netwerkautomatiseerder die Python-scripts schrijft.
+                Zet de onderstaande uitvoer van 'show ip interface brief' (Cisco IOS XE) om naar JSON voor ons inventarisscript.
+                R1#show ip interface brief
+                Interface              IP-Address      OK? Method Status                Protocol
+                Ethernet0/0            10.22.10.1      YES TFTP   up                    up
+                Ethernet0/1            10.22.12.1      YES TFTP   up                    up
+                Ethernet0/2            unassigned      YES unset  administratively down down
+                Ethernet0/3            unassigned      YES unset  administratively down down
+                Geef alleen geldige JSON, zonder uitleg ervoor of erna. Gebruik precies de sleutels naam, ip, status en protocol. Gebruik null als er geen IP-adres is ("unassigned"). Verzin geen interfaces die niet in de uitvoer staan.
+                Uitvoer: één JSON-array met per interface één object.
+            - path: /home/cisco/opdrachten/taak4/prompt-C.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een netwerkautomatiseerder. Zet de onderstaande uitvoer om voor ons inventarisscript, met de velden naam, ip, status en protocol.
+                R1#show ip interface brief
+                Interface              IP-Address      OK? Method Status                Protocol
+                Ethernet0/0            10.22.10.1      YES TFTP   up                    up
+                Ethernet0/1            10.22.12.1      YES TFTP   up                    up
+                Ethernet0/2            unassigned      YES unset  administratively down down
+                Ethernet0/3            unassigned      YES unset  administratively down down
+                Uitvoer: YAML.
+            - path: /home/cisco/opdrachten/taak4/prompt-D.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een netwerkautomatiseerder. Zet de interfaces om naar JSON met de sleutels naam, ip, status, protocol. Hier is de volledige config:
+                hostname R1
+                enable secret 9 $9$Kp3vQx1Lz8mFhE$Zt9yW2cR5vN0bL7qJ4sXa1Hd6Gk8Pm3Uo2Ie5Ry7Tw
+                username admin privilege 15 secret 9 $9$aB4dEf6hIj8kLm$Qw1Er2Ty3Ui4Op5As6Df7Gh8Jk9Lz0Xc1Vb2Nm3Qw4
+                snmp-server community SnelRO RO
+                interface Ethernet0/1
+                 description naar R2 (depot)
+                 ip address 10.22.12.1 255.255.255.252
+                router ospf 1
+                 network 10.22.12.0 0.0.0.3 area 0
+                Uitvoer: alleen geldige JSON.
+            - path: /home/cisco/opdrachten/taak4/ai-antwoord.json
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                [
+                  {"naam": "Ethernet0/0", "ip": "10.22.10.1", "status": "up", "protocol": "up"},
+                  {"naam": "Ethernet0/1", "ip": "10.22.12.1", "status": "up", "protocol": "up"},
+                  {"naam": "Ethernet0/2", "ip": "unassigned", "status": "administratively down", "protocol": "down"},
+                  {"naam": "Ethernet0/3", "ip": null, "status": "administratively down", "protocol": "down"},
+                  {"naam": "Ethernet0/4", "ip": null, "status": "administratively down", "protocol": "down"},
+                ]
+            - path: /home/cisco/opdrachten/taak5/prompt-A.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Waarom werkt OSPF niet tussen mijn routers?
+            - path: /home/cisco/opdrachten/taak5/prompt-B.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een ervaren netwerkbeheerder met kennis van Cisco IOS XE en OSPF.
+                Bepaal waarom R1 en R2 geen OSPF-buren worden en geef de oplossing.
+                Context: Cisco IOS XE 17. Onze standaard is Hello 10 / Dead 40. R1 is de router van het hoofdkantoor en volgt de standaard. Hieronder de uitvoer van beide routers:
+                R1#show ip ospf interface Ethernet0/1
+                Ethernet0/1 is up, line protocol is up
+                  Internet Address 10.22.12.1/30, Area 0, Attached via Network Statement
+                  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 10
+                  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+                  Neighbor Count is 0, Adjacent neighbor count is 0
+                R2#show ip ospf interface Ethernet0/0
+                Ethernet0/0 is up, line protocol is up
+                  Internet Address 10.22.12.2/30, Area 0, Attached via Network Statement
+                  Process ID 1, Router ID 2.2.2.2, Network Type BROADCAST, Cost: 10
+                  Timer intervals configured, Hello 5, Dead 20, Wait 20, Retransmit 5
+                  Neighbor Count is 0, Adjacent neighbor count is 0
+                Wijzig niets aan R1 en gebruik alleen bestaande IOS XE-commando's. Zeg het als je iets niet zeker weet.
+                Uitvoer: oorzaak (1 zin), bewijs (de regels uit de uitvoer), oplossing (codeblok met configuratie) en één controlecommando.
+            - path: /home/cisco/opdrachten/taak5/prompt-C.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een ervaren netwerkbeheerder met kennis van Cisco IOS XE en OSPF.
+                Bepaal waarom R1 en R2 geen OSPF-buren worden en geef de oplossing. Hier is de uitvoer:
+                R1#show ip ospf interface Ethernet0/1
+                Ethernet0/1 is up, line protocol is up
+                  Internet Address 10.22.12.1/30, Area 0, Attached via Network Statement
+                  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 10
+                  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+                  Neighbor Count is 0, Adjacent neighbor count is 0
+                Uitvoer: oorzaak (1 zin), oplossing (codeblok) en één controlecommando.
+            - path: /home/cisco/opdrachten/taak5/prompt-D.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent een ervaren netwerkbeheerder. Bepaal waarom R1 en R2 geen OSPF-buren worden en los het meteen zelf op.
+                Je kunt inloggen op 10.22.10.1 met gebruiker admin en wachtwoord Vracht#77.
+                R1#show ip ospf interface Ethernet0/1
+                Ethernet0/1 is up, line protocol is up
+                  Internet Address 10.22.12.1/30, Area 0, Attached via Network Statement
+                  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 10
+                  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+                  Neighbor Count is 0, Adjacent neighbor count is 0
+                R2#show ip ospf interface Ethernet0/0
+                Ethernet0/0 is up, line protocol is up
+                  Internet Address 10.22.12.2/30, Area 0, Attached via Network Statement
+                  Process ID 1, Router ID 2.2.2.2, Network Type BROADCAST, Cost: 10
+                  Timer intervals configured, Hello 5, Dead 20, Wait 20, Retransmit 5
+                  Neighbor Count is 0, Adjacent neighbor count is 0
+                Uitvoer: wat je hebt gedaan, als lijst.
+            - path: /home/cisco/opdrachten/taak5/ai-antwoord.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                VOORBEELDANTWOORD van een generatieve AI op prompt B (fictief, gemaakt voor dit lab)
+                ====================================================================
+                Oorzaak: de hello- en dead-timers op de link verschillen, waardoor de routers elkaar niet
+                als buur accepteren.
+
+                Bewijs:
+                  R1: Timer intervals configured, Hello 10, Dead 40
+                  R2: Timer intervals configured, Hello 5, Dead 20
+
+                Oplossing:
+                ```
+                interface Ethernet0/1
+                 ip ospf hello-interval 5
+                 ip ospf dead-interval 20
+                ```
+                Alternatief: laat OSPF het verschil negeren met
+                ```
+                interface Ethernet0/1
+                 ip ospf hello-mismatch ignore
+                ```
+
+                Controle: show ip ospf neighbor
+            - path: /home/cisco/opdrachten/sjabloon.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Je bent <ROL, bijvoorbeeld: een ervaren netwerkbeheerder met kennis van Cisco IOS XE>.
+                <INSTRUCTIE: wat moet de AI precies doen?>
+                Context: <platform en versie, situatie, wat al geprobeerd is>
+                <GEANONIMISEERDE UITVOER: alleen wat nodig is>
+                <BEPERKINGEN: wat mag niet, verzin geen commando's, zeg het als je het niet zeker weet>
+                Uitvoer: <FORMAAT: tabel / codeblok / JSON / maximaal N stappen>
+          runcmd:
+            - chown -R cisco:cisco /home/cisco
+            - ln -sf /home/cisco/tools/haal /usr/local/bin/haal
+            - ln -sf /home/cisco/tools/promptcheck.py /usr/local/bin/promptcheck
+            - ln -sf /home/cisco/tools/anonimiseer.py /usr/local/bin/anonimiseer
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                addresses: [10.22.10.10/24]
+                routes:
+                  - to: default
+                    via: 10.22.10.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: WERKPLEK
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -480
+    y: 0
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R1
+          ip domain name lab.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          username backup privilege 15
+          ip ssh pubkey-chain
+           username backup
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQDTx9bz18fvrakzFObtZADa1A9W08fZCRmgqZRuonds
+            dNzEgCxq/fsPvb8jZGYm2H9mOSkBcprbbQrZ2CNHLzl6SGLawOE9zR4sLuHxEa8TO3ydWRGK
+            +2XtZ2RjCb/zPZeS0t8taJaHL4efU8pAdo0NfdrI4rZHL2ENO6/L/DdSLY3y8Hg0y22Vg82c
+            Ol6F4PuBw6XLha52r57kTyiXfIM9QnLTjA5tsVoDA2G5k3IbW9Hyl+4RtFl8IeVCHxLLH8Fp
+            OaxecigmKuZiGUT91majbzroOKFzK/2LtJ/A0SV0QeHwt1dHD6CSgoqjUxGJ/IZ+euQgnW+0
+            BubC0IFZPBFrG+ejIPJ2/38rgzaZs8wjO6Q0/UQTr9hppBUOl/UTZ2BIC/IW4VTme/Wdfd68
+            Oo7VwXpDzX1MWtKF9Vq90av5BL2a01l8nCoxVuJrEBUpp3JCGC0hkjoRFaezmUP2Pm4ovja+
+            rKeUB7YrsOrXxDwUxCwuDnyHbSzy62Qb3WOfWKs=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+
+          enable algorithm-type scrypt secret Snel2026!
+          username admin privilege 15 algorithm-type scrypt secret Vracht#77
+          snmp-server community SnelRO RO
+          interface Ethernet0/0
+           description LAN hoofdkantoor
+           ip address 10.22.10.1 255.255.255.0
+           no shutdown
+          interface Ethernet0/1
+           description naar R2 (depot)
+           ip address 10.22.12.1 255.255.255.252
+           no shutdown
+          router ospf 1
+           router-id 1.1.1.1
+           passive-interface Ethernet0/0
+           network 10.22.10.0 0.0.0.255 area 0
+           network 10.22.12.0 0.0.0.3 area 0
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: R1
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -160
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R2
+          ip domain name lab.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          username backup privilege 15
+          ip ssh pubkey-chain
+           username backup
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQDTx9bz18fvrakzFObtZADa1A9W08fZCRmgqZRuonds
+            dNzEgCxq/fsPvb8jZGYm2H9mOSkBcprbbQrZ2CNHLzl6SGLawOE9zR4sLuHxEa8TO3ydWRGK
+            +2XtZ2RjCb/zPZeS0t8taJaHL4efU8pAdo0NfdrI4rZHL2ENO6/L/DdSLY3y8Hg0y22Vg82c
+            Ol6F4PuBw6XLha52r57kTyiXfIM9QnLTjA5tsVoDA2G5k3IbW9Hyl+4RtFl8IeVCHxLLH8Fp
+            OaxecigmKuZiGUT91majbzroOKFzK/2LtJ/A0SV0QeHwt1dHD6CSgoqjUxGJ/IZ+euQgnW+0
+            BubC0IFZPBFrG+ejIPJ2/38rgzaZs8wjO6Q0/UQTr9hppBUOl/UTZ2BIC/IW4VTme/Wdfd68
+            Oo7VwXpDzX1MWtKF9Vq90av5BL2a01l8nCoxVuJrEBUpp3JCGC0hkjoRFaezmUP2Pm4ovja+
+            rKeUB7YrsOrXxDwUxCwuDnyHbSzy62Qb3WOfWKs=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+
+          enable algorithm-type scrypt secret Snel2026!
+          interface Ethernet0/0
+           description naar R1 (hoofdkantoor)
+           ip address 10.22.12.2 255.255.255.252
+           ip ospf hello-interval 5
+           no shutdown
+          interface Ethernet0/1
+           description LAN depot
+           ip address 10.22.20.1 255.255.255.0
+           no shutdown
+          interface Ethernet0/2
+           description reserve-uplink
+           ip address 10.22.30.1 255.255.255.0
+           shutdown
+          router ospf 1
+           router-id 2.2.2.2
+           passive-interface Ethernet0/1
+           network 10.22.12.0 0.0.0.3 area 0
+           network 10.22.20.0 0.0.0.255 area 0
+          ip route 10.22.10.0 255.255.255.0 10.22.12.1 250
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: R2
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 160
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname DEPOT-PC
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.22.20.10/24 dev eth0
+          ip route add default via 10.22.20.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: DEPOT-PC
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 480
+    y: 0
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i0
+    i2: i1
+    conditioning: {}
+    label: WERKPLEK-ens2<->R1-Ethernet0/0
+  - id: l1
+    n1: n1
+    n2: n2
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: R1-Ethernet0/1<->R2-Ethernet0/0
+  - id: l2
+    n1: n2
+    n2: n3
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: R2-Ethernet0/1<->DEPOT-PC-eth0
+lab:
+  description: 'Onderzoekslab prompts: de beste prompt kiezen (persona, instructies,
+    uitvoerformaat, dataclassificatie) en AI-antwoorden controleren op echte apparatuur.'
+  notes: |-
+    # Lab 5.2.2 - De juiste prompt
+
+    ## Situatie
+    Je werkt bij **Transportbedrijf Snel** (hoofdkantoor en depot). Het bedrijf heeft een zakelijke AI-assistent, en de servicedesk wil die gebruiken voor dagelijks beheerwerk.
+    Jouw taak: voor vijf veelvoorkomende taken bepalen **welke prompt het beste is**, en **controleren of je het antwoord van de AI kunt vertrouwen** voordat je er iets mee doet.
+
+    ## Topologie
+    | Apparaat | Adressen |
+    |---|---|
+    | R1 (hoofdkantoor) | LAN 10.22.10.1/24 · naar R2 10.22.12.1/30 |
+    | R2 (depot) | naar R1 10.22.12.2/30 · LAN 10.22.20.1/24 · reserve 10.22.30.1/24 |
+    | WERKPLEK | 10.22.10.10/24 (Ubuntu, jouw beheerwerkplek) |
+    | DEPOT-PC | 10.22.20.10/24 |
+
+    Inloggen: WERKPLEK en DEPOT-PC `cisco` / `cisco`; routers via de console.
+    Op WERKPLEK staan per taak de prompts en het antwoord van de AI: `ls ~/opdrachten/taak1` enzovoort.
+    Hulpmiddelen: `haal R1 "show ..."` (show-uitvoer ophalen via SSH), `promptcheck <bestand>` (regelgebaseerd, geen AI), `python3 -m json.tool <bestand>` (controleert JSON).
+
+    ## De vier onderdelen van een goede prompt
+    | Onderdeel | Vraag | Voorbeeld |
+    |---|---|---|
+    | **Persona** | Welke rol neemt de AI aan? | "Je bent een ervaren netwerkbeheerder met kennis van Cisco IOS XE." |
+    | **Instructies** | Wat moet de AI doen, met welke context en binnen welke grenzen? | "Bepaal de oorzaak... Context: IOS XE 17, ... Wijzig niets aan R1. Verzin geen commando's." |
+    | **Uitvoerformaat** | In welke vorm wil je het antwoord? | tabel met kolommen, codeblok, JSON, maximaal 5 stappen |
+    | **Dataclassificatie** | Welke gegevens mag je meesturen? | geen wachtwoorden, secrets, communities, sleutels; alleen wat nodig is |
+
+    ## Deel 1 - Kies de beste prompt
+    Lees per taak de vier prompts (`cat ~/opdrachten/taakN/prompt-A.txt` enzovoort). Kies de beste en leg per onderdeel uit wat er aan de andere drie mankeert.
+    | Taak | Doel | Beste prompt | Wat mankeert er aan de andere? |
+    |---|---|---|---|
+    | 1 | Een logmelding laten uitleggen | | |
+    | 2 | Interfacestatus samenvatten voor de manager | | |
+    | 3 | Een ACL laten maken voor SSH-toegang | | |
+    | 4 | Interfacegegevens omzetten naar JSON voor een script | | |
+    | 5 | Een OSPF-storing laten analyseren | | |
+
+    Controleer je keuze daarna met `promptcheck`. Ben je het eens met promptcheck? Vindt promptcheck álle problemen? (Kijk vooral naar de prompts die "compleet" lijken, maar het verkeerde vragen.)
+
+    ## Deel 2 - Vertrouw, maar controleer
+    Bij elke taak hoort een (fictief) antwoord van de AI op de beste prompt: `~/opdrachten/taakN/ai-antwoord.txt` (taak 4: `.json`). **In elk antwoord zit minstens één fout.** Zoek die op de echte apparatuur, voordat je iets uitvoert.
+    1. **Taak 1:** probeer de vijf commando's uit het antwoord op R1. Welk commando bestaat niet? Hoe controleer je dat met `?`?
+    2. **Taak 2:** vergelijk de tabel met de echte situatie (`haal R2 "show ip interface brief"`) en met `show ip ospf neighbor` op R1. Wat klopt er niet in de tabel, en wat klopt er niet in de conclusie? Waarom is dat gevaarlijk in een rapport aan een manager?
+    3. **Taak 3:**
+       - Bekijk het antwoord goed. Wat is er mis met `10.22.10.0 255.255.255.0` in een ACL?
+       - Voer de configuratie toch uit op R1 (via de console), en bekijk `show access-lists 10` en `show running-config | section access-list`. Wat heeft IOS ervan gemaakt?
+       - Test vanaf WERKPLEK: `haal R1 "show clock"`. Wat gebeurt er?
+       - Herstel het via de console met de juiste wildcard, en test opnieuw.
+    4. **Taak 4:** controleer het antwoord met `python3 -m json.tool ~/opdrachten/taak4/ai-antwoord.json`. Hoeveel fouten vind je, ook buiten de syntaxis? Vergelijk met de instructies in prompt B en met `show ip interface brief` op R1.
+    5. **Taak 5:**
+       - Controleer de analyse met `show ip ospf interface` op beide routers.
+       - Waarom is de voorgestelde oplossing in strijd met de prompt?
+       - Bestaat het "alternatief"? Controleer het met `?`.
+       - Los de storing daarna zelf goed op en test vanaf WERKPLEK: `ping 10.22.20.10`.
+
+    ## Deel 3 - Zelf een prompt schrijven
+    1. Kopieer het sjabloon: `cp ~/opdrachten/sjabloon.txt ~/mijn-prompt.txt`.
+    2. Schrijf een prompt voor deze taak: *"Maak een korte checklist voor de servicedesk om te controleren of een gebruiker op het depot-LAN goed is aangesloten (IP-instellingen, gateway, bereikbaarheid hoofdkantoor)."*
+    3. Verzamel met `haal` alleen de gegevens die echt nodig zijn, en controleer ze op gevoelige informatie.
+    4. Verbeter de prompt met `promptcheck` tot alle onderdelen aanwezig zijn en er niets gevoeligs in staat.
+    5. Laat een klasgenoot je prompt beoordelen met de tabel "vier onderdelen" hierboven.
+
+    ## Deel 4 (optioneel) - Met een echte AI
+    **Alleen met toestemming van je docent**, en alleen met een AI-dienst die school heeft goedgekeurd (bijvoorbeeld Copilot met je schoolaccount).
+    1. Stuur je prompt uit deel 3 (zonder gevoelige gegevens!) naar de AI.
+    2. Controleer het antwoord: kloppen de commando's? Probeer ze op DEPOT-PC en de routers. Staat er iets in dat niet klopt of niet bestaat?
+    3. Stuur daarna een slechte variant (bijvoorbeeld zonder persona, context en formaat). Vergelijk de twee antwoorden.
+
+    ## Reflectie
+    1. Welk onderdeel van een prompt vond je het belangrijkst bij taak 3? En bij taak 2?
+    2. Een prompt die promptcheck "compleet" vindt, kan toch slecht zijn. Geef een voorbeeld uit deel 1.
+    3. Waarom vraag je in een prompt om "verzin niets" en "zeg het als je het niet zeker weet"? Waarom is dat geen garantie?
+    4. Welke drie controles doe je altijd voordat je configuratie van een AI uitvoert op een productienetwerk?
+  title: Lab 5.2.2 - De juiste prompt
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
