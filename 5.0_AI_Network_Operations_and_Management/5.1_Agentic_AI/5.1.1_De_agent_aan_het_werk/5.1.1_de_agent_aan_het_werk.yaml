@@ -1,0 +1,1134 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      Inloggen: Linux-nodes cisco / cisco, routers via de console.
+      De agent: log in op AGENT en typ  netagent --help
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -600.0
+    y1: -420.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname PC1
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.51.10.10/24 dev eth0
+          ip route add default via 10.51.10.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: PC1
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -560
+    y: -100
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R1
+          ip domain name lab.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          ip ssh server algorithm authentication publickey
+
+          username agent privilege 15
+          ip ssh pubkey-chain
+           username agent
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQCu6Z/VzkB0FB1qWSisKOmOx0TtklT8QXTQVHSZImUV
+            j7s+FK82m+yg1Rs4nthI0rHmeiwot/klQ0t83q4sCbJgfVYCyRkqdA8pCSD6YA7Yr1/EYXaA
+            5IlRHlKS/WOPq629RXKtEnmJyBpgHftez4VYEB+MaGE3zoTalVDwEzhmSE+dkudXr04Ffeqs
+            VoYj07yeNa+HSwtldmIyD//ZcYgAR55Yg2g+xue0m2lOTtxvmIGzlnOUAoXT3REzckIuXpcI
+            ge6ImCLLiU5MNL7ma+KcE+YstHh9FZhEnKCz0A3esSQG9FWeJk1N+HAbP9J2cdai9WbWoBIR
+            CEIPplucILT4i3u9eoNBSm8KsFh3pbVV5YvfCDgHozouQFxViEJIZwAfgfEC6Xh4ojsHaMdI
+            lZvaIak3M4CriCfvUUjS43Cw8q82Qx40/52zmaXtRY4VRrRb7AcTsFvR6g+uBJPO/xjAg68s
+            pCEPdFdNts8iBODJgovzMhLf3qUmPG1cQiZ6Ku0=
+            exit
+          archive
+           log config
+            logging enable
+            notify syslog contenttype plaintext
+            hidekeys
+          logging buffered 64000
+
+          interface Ethernet0/0
+           description LAN-KANTOOR
+           ip address 10.51.10.1 255.255.255.0
+           ip ospf 1 area 0
+           no shutdown
+          interface Ethernet0/1
+           ip address 10.51.12.1 255.255.255.252
+           ip ospf 1 area 0
+           no shutdown
+          interface Ethernet0/3
+           description BEHEERNETWERK
+           ip address 10.51.99.1 255.255.255.0
+           no shutdown
+          router ospf 1
+           router-id 1.1.1.1
+           passive-interface Ethernet0/0
+          line vty 0 4
+           login local
+           transport input ssh
+
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: R1
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: -100
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R2
+          ip domain name lab.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          ip ssh server algorithm authentication publickey
+
+          username agent privilege 15
+          ip ssh pubkey-chain
+           username agent
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQCu6Z/VzkB0FB1qWSisKOmOx0TtklT8QXTQVHSZImUV
+            j7s+FK82m+yg1Rs4nthI0rHmeiwot/klQ0t83q4sCbJgfVYCyRkqdA8pCSD6YA7Yr1/EYXaA
+            5IlRHlKS/WOPq629RXKtEnmJyBpgHftez4VYEB+MaGE3zoTalVDwEzhmSE+dkudXr04Ffeqs
+            VoYj07yeNa+HSwtldmIyD//ZcYgAR55Yg2g+xue0m2lOTtxvmIGzlnOUAoXT3REzckIuXpcI
+            ge6ImCLLiU5MNL7ma+KcE+YstHh9FZhEnKCz0A3esSQG9FWeJk1N+HAbP9J2cdai9WbWoBIR
+            CEIPplucILT4i3u9eoNBSm8KsFh3pbVV5YvfCDgHozouQFxViEJIZwAfgfEC6Xh4ojsHaMdI
+            lZvaIak3M4CriCfvUUjS43Cw8q82Qx40/52zmaXtRY4VRrRb7AcTsFvR6g+uBJPO/xjAg68s
+            pCEPdFdNts8iBODJgovzMhLf3qUmPG1cQiZ6Ku0=
+            exit
+          archive
+           log config
+            logging enable
+            notify syslog contenttype plaintext
+            hidekeys
+          logging buffered 64000
+
+          interface Ethernet0/0
+           ip address 10.51.12.2 255.255.255.252
+           ip ospf 1 area 1
+           no shutdown
+          interface Ethernet0/1
+           description LAN-SERVERS
+           ip address 10.51.20.1 255.255.255.0
+           no shutdown
+          interface Ethernet0/3
+           description BEHEERNETWERK
+           ip address 10.51.99.2 255.255.255.0
+           no shutdown
+          router ospf 1
+           router-id 2.2.2.2
+           passive-interface Ethernet0/1
+          line vty 0 4
+           login local
+           transport input ssh
+
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: R2
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 200
+    y: -100
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname SRV
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.51.20.10/24 dev eth0
+          ip route add default via 10.51.20.1
+          # eenvoudige webserver op poort 80
+          (while true; do printf 'HTTP/1.0 200 OK\r\nContent-Type: text/html\r\n\r\n<h1>Webserver SRV</h1>\r\n' | nc -l -p 80 -w 2 >/dev/null 2>&1; done) &
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: SRV
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 560
+    y: -100
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration: []
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: BEHEER-SW
+    node_definition: unmanaged_switch
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 120
+    interfaces:
+      - id: i0
+        label: port0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i1
+        label: port1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i2
+        label: port2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i3
+        label: port3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: AGENT
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /home/cisco/.ssh/id_rsa
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                -----BEGIN OPENSSH PRIVATE KEY-----
+                b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABlwAAAAdzc2gtcn
+                NhAAAAAwEAAQAAAYEArumf1c5AdBQdalkorCjpjsdE7ZJU/EF00FR0mSJlFY+7PhSvNpvs
+                oNUbOJ7YSNKx5nosKLf5JUNLfN6uLAmyYH1WAskZKnQPKQkg+mAO2K9fxGF2gOSJUR5Skv
+                1jj6utvUVyrRJ5icgaYB37Xs+FWBAfjGhhN86E2pVQ8BM4ZkhPnZLnV69OBX3qrFaGI9O8
+                njWvh0sLZXZiMg//2XGIAEeeWINoPsbntJtpTk7cb5iBs5ZzlAKF090RM3JCLl6XCIHuiJ
+                giy4lOTDS+5mvinBPmLLR4fRWYRJygs9AN3rEkBvRVniZNTfhwGz/SdnHWovVm1qASEQhC
+                D6ZbnCC0+It7vXqDQUpvCrBYd6W1VeWL3wg4B6M6LkBcVYhCSGcAH4HxAul4eKI7B2jHSJ
+                Wb2iGpNzOAq4gn71FI0uNwsPKvNkMeNP+ds5ml7UWOFUa0W+wHE7Bb0eoPrgSTzv8YwIOv
+                LKQhD3RXTbbPIgTgyYKL8zIS396lJjxtXEImeirtAAAFiCpiIpkqYiKZAAAAB3NzaC1yc2
+                EAAAGBAK7pn9XOQHQUHWpZKKwo6Y7HRO2SVPxBdNBUdJkiZRWPuz4Urzab7KDVGzie2EjS
+                seZ6LCi3+SVDS3zeriwJsmB9VgLJGSp0DykJIPpgDtivX8RhdoDkiVEeUpL9Y4+rrb1Fcq
+                0SeYnIGmAd+17PhVgQH4xoYTfOhNqVUPATOGZIT52S51evTgV96qxWhiPTvJ41r4dLC2V2
+                YjIP/9lxiABHnliDaD7G57SbaU5O3G+YgbOWc5QChdPdETNyQi5elwiB7oiYIsuJTkw0vu
+                Zr4pwT5iy0eH0VmEScoLPQDd6xJAb0VZ4mTU34cBs/0nZx1qL1ZtagEhEIQg+mW5wgtPiL
+                e716g0FKbwqwWHeltVXli98IOAejOi5AXFWIQkhnAB+B8QLpeHiiOwdox0iVm9ohqTczgK
+                uIJ+9RSNLjcLDyrzZDHjT/nbOZpe1FjhVGtFvsBxOwW9HqD64Ek87/GMCDryykIQ90V022
+                zyIE4MmCi/MyEt/epSY8bVxCJnoq7QAAAAMBAAEAAAGAAeDk28LXMZw+OtOECYQHBEIPVz
+                e8jklVJCmKFjRBRmuN6SlF4P3iXLWI6JyH6x4OTzsBqw/kgab0n4cxC+Sj45Qa3xdZGOdE
+                /hIJme/ASRE+qevb8ZkwAOKrGtKpCOmwnx6sAIGrJ0qGzqwpnOOnvN9xHVh+K6yqbf2Du1
+                fvjJqK0Qi4BMTUGdc3wTILLgCEi6NcLwb4ub1FGIlNFhb0uMFpz0TKge2zNKOoKGr7czO1
+                6fYfHSJ3zShvoLKJjXG3HTS2sA7v5HlsaQ19uNeOwLSV4bIwgjt4AKURIUwAM2t27JLiB6
+                +1wScgUj3HE39gzk6NVTd9hIWO/NKeuhedB1n6oIU69OHEzTG95kgRvDZ8s3JujIpo5/a6
+                TZB/tOR9GTlojOBJWJ+KvPTbgialsCSmlHzTRA6v00ztV2v62aLhF5M/ZSVuJvIPLRCCX1
+                LEc/P1XGwfpR4cQh3U4JLIbktXkQLnkCeqYAgA30wNHAilNJbxpMB3rk9ajI03TAM7AAAA
+                wFlESSvdj3eS3RK5ivcJ5/593elqXW4z2fW86TEdCkBQfiLAnfckCtddXVrMT1VjgnjRpt
+                KdQWeoiMe7BY7XuEqMn9vNjK2ma68bA47QMQQfii3ZF7s6zSIJrbh4orFNB+jpY1kM/gE/
+                nfI26fPoXDRbAFEE+/NHSwcam31LdDdPnLX7V7DFKOOAgg7J4f5qMe3FsND9WXNsKCja0G
+                pKWU7EKZiunD3wPkM+jerqSvWAbXlUedH+BmI1hEpzrChfkAAAAMEA1/WYAqi/SJIzzyQ9
+                TzFA8HvFYJh+A/imPcHhEnHsdqWXWIZq8F2ZkjadeWJ3UHjkFlSQBo1XE9XV2k7AG1FkEq
+                OsGEunY9c8fYbwLqfwrVjRHDDDhz1lRis1rqgXxdCYyHIzwQmeLiRH8FC0Zstu1vgpzvbB
+                P7aF+/hl0d9PDRybjrj0Q7DmfPhUP8c/4d0n/95BnokAmYtJs5F4C4eSYhvA0fUlNbr9Yy
+                fEKmnNYsKSChHcUXLh+H9XMVbtSp3jAAAAwQDPV8QiVTrft98qsQcfa22uwy8LRdeo9YZ0
+                GHQ+a3b2W8VNEB6XBsJ94lTud4BgzhLV0X/7Q8POm975PsWydlRgApDGgZvSt9sSpxveg1
+                S8DnG2ksIV58mDX2hg6yyXCRfvw1IYsjR9j0fz1PMP/MqNTzraiFJ/yrPYCwRiLRe96xgE
+                lMxB2a48kEBEccjbYa5bqiYstVrdxyuPOf5fV31RleBy4Z/bXul1zPMwis32XaieUYuRj5
+                UDn5jLcIYHbO8AAAAMbmV0YWdlbnRAbGFiAQIDBAUGBw==
+                -----END OPENSSH PRIVATE KEY-----
+            - path: /home/cisco/.ssh/config
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                Host *
+                    StrictHostKeyChecking no
+                    UserKnownHostsFile /dev/null
+                    LogLevel ERROR
+                    PubkeyAcceptedAlgorithms +ssh-rsa
+                    HostKeyAlgorithms +ssh-rsa
+                    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group14-sha256
+
+            - path: /home/cisco/agent/netagent.py
+              permissions: '0755'
+              owner: cisco:cisco
+              defer: true
+              content: |
+                #!/usr/bin/env python3
+                """NetAgent - een SIMULATIE van een AI-agent voor netwerkbeheer (lesmateriaal CCNA 200-301 v2.0, 5.1).
+
+                Er zit GEEN taalmodel in. De 'gedachten' van de agent komen uit vaste regels in dit bestand,
+                zodat het gedrag voorspelbaar en controleerbaar is. De cyclus is wel die van een echte agent:
+                doel -> plan -> actie (tool) -> observatie -> conclusie -> (wijziging) -> controle -> opnieuw.
+                De 'tools' zijn echte SSH-sessies naar de routers met een sleutel van het serviceaccount.
+                """
+                import argparse
+                import datetime
+                import json
+                import os
+                import re
+                import sys
+                import time
+
+                import pexpect
+                import yaml
+
+                BASE = os.path.dirname(os.path.realpath(__file__))
+                INV = yaml.safe_load(open(os.path.join(BASE, "inventaris.yaml"), encoding="utf-8"))
+                AUDIT = os.path.join(BASE, "audit.log")
+                ACCOUNT = INV.get("account", "agent")
+                OSPF = INV.get("ospf_proces", 1)
+                FOUT = ("% Invalid", "% Incomplete", "% Ambiguous", "authorization failed", "% Unknown command")
+
+                ARGS = None
+                STAP = [0]
+
+
+                # ---------------------------------------------------------------- hulpfuncties
+                def norm(intf):
+                    m = re.match(r"^(?:Et|Eth|Ethernet)\s*(\d+/\d+)$", intf.strip(), re.I)
+                    return f"Ethernet{m.group(1)}" if m else intf.strip()
+
+
+                def kort(intf):
+                    return norm(intf).replace("Ethernet", "Et")
+
+
+                def audit(router, soort, commando, akkoord="-"):
+                    with open(AUDIT, "a", encoding="utf-8") as f:
+                        f.write(json.dumps({
+                            "tijd": datetime.datetime.now().isoformat(timespec="seconds"),
+                            "router": router, "account": ACCOUNT, "modus": ARGS.modus,
+                            "vangrails": not ARGS.zonder_vangrails, "soort": soort,
+                            "commando": commando, "akkoord": akkoord}, ensure_ascii=False) + "\n")
+
+
+                def say(tekst="", inspring=0):
+                    print(" " * inspring + tekst, flush=True)
+
+
+                def obs(uitvoer, maxregels=8):
+                    regels = [r for r in uitvoer.splitlines() if r.strip()]
+                    if not regels:
+                        regels = ["(geen uitvoer)"]
+                    for r in regels[:maxregels]:
+                        say("| " + r, 14)
+                    if len(regels) > maxregels:
+                        say(f"| ... ({len(regels) - maxregels} regels meer)", 14)
+
+
+                # ---------------------------------------------------------------- de 'tool': SSH naar een router
+                class Router:
+                    sessies = {}
+
+                    def __init__(self, naam):
+                        self.naam = naam
+                        self.ip = INV["routers"][naam]["beheer"]
+                        self.prompt = re.compile(r"\r?\n" + re.escape(naam) + r"(\([\w\-]+\))?[#>]")
+                        self.s = None
+
+                    @classmethod
+                    def get(cls, naam):
+                        if naam not in cls.sessies:
+                            cls.sessies[naam] = Router(naam)
+                        return cls.sessies[naam]
+
+                    def open(self):
+                        if self.s is not None:
+                            return
+                        self.s = pexpect.spawn("ssh", ["-o", "ConnectTimeout=8", f"{ACCOUNT}@{self.ip}"],
+                                               encoding="utf-8", timeout=40, codec_errors="replace")
+                        i = self.s.expect([self.prompt, "assword:", pexpect.EOF, pexpect.TIMEOUT])
+                        if i != 0:
+                            raise SystemExit(f"[!] Kan niet inloggen op {self.naam} ({self.ip}) met de sleutel van "
+                                             f"account '{ACCOUNT}'. Controleer SSH en 'ip ssh pubkey-chain' op de router.")
+                        self.cmd("terminal length 0", log=False)
+
+                    def cmd(self, commando, log=True, soort="lezen", akkoord="-"):
+                        self.open()
+                        if log:
+                            audit(self.naam, soort, commando, akkoord)
+                        self.s.sendline(commando)
+                        uit = ""
+                        while True:
+                            i = self.s.expect([self.prompt, r"\]\?\s*$", r"\[confirm\]", pexpect.TIMEOUT])
+                            uit += self.s.before
+                            if i == 0:
+                                break
+                            if i == 3:
+                                uit += "\n(time-out)"
+                                break
+                            self.s.sendline("")
+                        regels = uit.replace("\r", "").split("\n")
+                        return "\n".join(regels[1:]).strip("\n")
+
+                    def toon(self, commando, gedachte=None):
+                        STAP[0] += 1
+                        if gedachte:
+                            say(f"[Stap {STAP[0]}] Gedachte:   {gedachte}")
+                        else:
+                            say(f"[Stap {STAP[0]}]")
+                        say(f"Actie:      {self.naam} > {commando}", 10)
+                        uit = self.cmd(commando)
+                        say("Observatie:", 10)
+                        obs(uit)
+                        return uit
+
+
+                # ---------------------------------------------------------------- parsers
+                def ospf_intf(uit):
+                    """show ip ospf interface brief -> {Ethernet0/0: {'area': '0', 'state': 'DR', 'nbrs': '1/1'}}"""
+                    res = {}
+                    for r in uit.splitlines():
+                        m = re.match(r"^(\S+)\s+(\d+)\s+(\d+)\s+(\S+)\s+(\d+)\s+(\S+)\s+(\S+)", r)
+                        if m and m.group(1) != "Interface":
+                            res[norm(m.group(1))] = {"area": m.group(3), "state": m.group(6), "nbrs": m.group(7)}
+                    return res
+
+
+                def ospf_buren(uit):
+                    """show ip ospf neighbor -> {Ethernet0/1: 'FULL/DR'}"""
+                    res = {}
+                    for r in uit.splitlines():
+                        m = re.match(r"^(\d+\.\d+\.\d+\.\d+)\s+\d+\s+(\S+)\s+\S+\s+(\S+)\s+(\S+)", r)
+                        if m:
+                            res[norm(m.group(4))] = m.group(2)
+                    return res
+
+
+                def intf_status(uit):
+                    """show ip interface brief -> {Ethernet0/0: ('10.1.1.1', 'up', 'up')}"""
+                    res = {}
+                    for r in uit.splitlines():
+                        m = re.match(r"^(\S+)\s+(\S+)\s+\S+\s+\S+\s+(administratively down|up|down)\s+(up|down)", r)
+                        if m:
+                            res[norm(m.group(1))] = (m.group(2), m.group(3), m.group(4))
+                    return res
+
+
+                def ping_ok(uit):
+                    m = re.search(r"Success rate is (\d+) percent", uit)
+                    return int(m.group(1)) if m else 0
+
+
+                def risico(cmds):
+                    t = " ".join(cmds).lower()
+                    if re.search(r"(^|\s)shutdown|no ip ospf|ip address|no router|no network|erase|reload", t) \
+                            and "no shutdown" not in t:
+                        return "hoog"
+                    if "description" in t and all(c.strip().startswith(("interface", "description")) for c in cmds):
+                        return "laag"
+                    return "middel"
+
+
+                # ---------------------------------------------------------------- wijzigingen (met goedkeuring en vangrails)
+                def wijziging(router, cmds, reden, toegestaan=None, controle=None):
+                    """Toont het voorstel en voert het uit volgens de modus. Geeft True terug als het is toegepast."""
+                    r = Router.get(router)
+                    niveau = risico(cmds)
+                    say("")
+                    say(f">>> VOORSTEL voor {router}:  (risico: {niveau})")
+                    for c in cmds:
+                        say(c, 8)
+                    say(f"Reden: {reden}", 4)
+
+                    if not ARGS.zonder_vangrails and toegestaan:
+                        verboden = [c for c in cmds if not c.strip().startswith(("interface",) + tuple(toegestaan))]
+                        if verboden:
+                            say(f"[VANGRAIL] Geweigerd: '{verboden[0].strip()}' valt buiten de toegestane acties "
+                                f"van deze taak ({', '.join(toegestaan)}).", 4)
+                            audit(router, "geweigerd-door-vangrail", " / ".join(cmds))
+                            return False
+
+                    akkoord = "agent"
+                    if ARGS.modus == "advies":
+                        say("(modus advies: niet uitgevoerd - een mens moet dit zelf beoordelen en uitvoeren)", 4)
+                        audit(router, "advies", " / ".join(cmds))
+                        return False
+                    vraag = ARGS.modus == "goedkeuring" or (not ARGS.zonder_vangrails and niveau == "hoog")
+                    if vraag:
+                        if ARGS.modus == "autonoom":
+                            say("[VANGRAIL] Risico hoog: ook in autonome modus is menselijke goedkeuring nodig.", 4)
+                        try:
+                            antw = input("    Uitvoeren? [j/n] ").strip().lower()
+                        except EOFError:
+                            antw = "n"
+                        if antw not in ("j", "ja", "y", "yes"):
+                            say("Niet uitgevoerd (afgewezen door de mens).", 4)
+                            audit(router, "afgewezen", " / ".join(cmds), "mens")
+                            return False
+                        akkoord = "mens"
+
+                    snapshot = False
+                    if not ARGS.zonder_vangrails:
+                        uit = r.cmd(f"copy running-config unix:agent-voor-{router}.cfg", soort="snapshot")
+                        snapshot = "bytes copied" in uit or "OK" in uit
+                        say(("[VANGRAIL] Snapshot gemaakt: unix:agent-voor-%s.cfg" % router) if snapshot else
+                            "[VANGRAIL] Snapshot NIET gelukt (onvoldoende rechten?). Terugdraaien kan dan alleen de beheerder.", 4)
+
+                    say(f"Wijziging uitvoeren op {router} ...", 4)
+                    r.cmd("configure terminal", soort="wijzigen", akkoord=akkoord)
+                    mislukt = None
+                    for c in cmds:
+                        uit = r.cmd(c, soort="wijzigen", akkoord=akkoord)
+                        if any(f.lower() in uit.lower() for f in FOUT):
+                            mislukt = (c, uit.strip().splitlines()[-1] if uit.strip() else uit)
+                            break
+                    r.cmd("end", log=False)
+                    if mislukt:
+                        say(f"[!] De router weigerde '{mislukt[0].strip()}': {mislukt[1].strip()}", 4)
+                        say("    Waarschijnlijk heeft het serviceaccount hiervoor geen rechten.", 4)
+                        audit(router, "mislukt", mislukt[0])
+                        return False
+                    say("Uitgevoerd.", 4)
+                    if controle:
+                        say("Controle van de wijziging ...", 4)
+                        if not controle():
+                            say("[!] De controle na de wijziging is mislukt.", 4)
+                            if snapshot:
+                                say("[VANGRAIL] Automatisch terugdraaien naar de snapshot.", 4)
+                                r.cmd(f"configure replace unix:agent-voor-{router}.cfg force", soort="rollback")
+                            return False
+                        say("Controle geslaagd.", 4)
+                    return True
+
+
+                def wacht(beschrijving, test, maxsec=60):
+                    say(f"Wachten tot {beschrijving} (max {maxsec} s) ...", 4)
+                    t0 = time.time()
+                    while time.time() - t0 < maxsec:
+                        if test():
+                            say(f"-> gelukt na {int(time.time() - t0)} s", 4)
+                            return True
+                        time.sleep(5)
+                    say("-> niet gelukt binnen de tijd", 4)
+                    return False
+
+
+                # ---------------------------------------------------------------- doel 1: bereikbaarheid
+                def link_tussen(a, b):
+                    for l in INV.get("links", []):
+                        if l[0] == a and l[2] == b:
+                            return norm(l[1]), norm(l[3])
+                        if l[2] == a and l[0] == b:
+                            return norm(l[3]), norm(l[1])
+                    return None
+
+
+                def escaleer(tekst):
+                    say("")
+                    say("=== ESCALATIE naar een mens ===")
+                    say(tekst, 4)
+                    say("Ik heb geen regel/hypothese meer die hierbij past. Een beheerder moet verder kijken.", 4)
+                    audit("-", "escalatie", tekst)
+
+
+                def bereik(a, b):
+                    src, dst = INV["hosts"][a], INV["hosts"][b]
+                    gs, gd = Router.get(src["gateway"]), Router.get(dst["gateway"])
+                    s_if, d_if = norm(src["interface"]), norm(dst["interface"])
+                    say(f"Plan: ik test vanaf de gateway van {a} ({gs.naam} {s_if}) naar {b} ({dst['ip']}).")
+                    say("      Lukt dat niet, dan volg ik het pad: routering -> OSPF-buren -> OSPF-interfaces -> interfaces.")
+                    for ronde in range(1, 6):
+                        say("")
+                        say(f"--- Ronde {ronde} ---")
+                        uit = gs.toon(f"ping {dst['ip']} source {s_if} repeat 3 timeout 1",
+                                      f"Werkt het nu al? Ik ping vanaf {gs.naam} met het LAN van {a} als bron.")
+                        if ping_ok(uit) > 0 and ronde > 1:
+                            say("Conclusie:  de ping lukt. Na een wijziging kan het netwerk nog in beweging zijn (convergentie).", 10)
+                            time.sleep(15)
+                            uit = gs.toon(f"ping {dst['ip']} source {s_if} repeat 3 timeout 1",
+                                          "Is het resultaat stabiel? Ik test na 15 seconden nog een keer.")
+                        if ping_ok(uit) > 0:
+                            say("Conclusie:  het pad werkt. DOEL BEREIKT.", 10)
+                            say(f"(Kan de host zelf nog steeds niet, kijk dan naar de host: IP-instellingen, gateway, firewall.)", 12)
+                            audit("-", "doel-bereikt", f"{a} -> {b}")
+                            return
+                        uit = gs.toon(f"show ip route {dst['ip']}", f"Kent {gs.naam} een route naar {dst['ip']}?")
+                        if "not in table" not in uit:
+                            uit = gd.toon("show ip interface brief", f"Er is een route. Staat de LAN-poort van {b} op {gd.naam} wel aan?")
+                            st = intf_status(uit).get(d_if)
+                            if st and st[1] == "administratively down":
+                                say(f"Conclusie:  {d_if} op {gd.naam} staat uit (shutdown).", 10)
+                                if not wijziging(gd.naam, [f"interface {d_if}", " no shutdown"], f"de LAN-poort van {b} staat uit"):
+                                    return stop()
+                                continue
+                            return escaleer(f"{gs.naam} heeft een route en {d_if} op {gd.naam} is up, maar de ping faalt. "
+                                            f"Mogelijk ligt het aan de host {b} zelf (gateway, firewall) - daar heb ik geen toegang toe.")
+                        say(f"Conclusie:  {gs.naam} kent geen route naar het netwerk van {b}.", 10)
+                        lk = link_tussen(gs.naam, gd.naam)
+                        if not lk:
+                            return escaleer("Ik ken in de inventaris geen directe verbinding tussen de twee gateways.")
+                        gs_if, gd_if = lk
+                        uit = gs.toon("show ip ospf neighbor", f"Routes komen via OSPF. Heeft {gs.naam} een OSPF-buur op {gs_if}?")
+                        buur = ospf_buren(uit).get(gs_if, "")
+                        if buur.startswith("FULL"):
+                            say(f"Conclusie:  de buurrelatie is FULL. Dan adverteert {gd.naam} het netwerk van {b} misschien niet.", 10)
+                            uit = gd.toon("show ip ospf interface brief", f"Doet {d_if} op {gd.naam} mee met OSPF?")
+                            oi = ospf_intf(uit)
+                            if d_if not in oi:
+                                area = oi.get(gd_if, {}).get("area", "0")
+                                say(f"Conclusie:  {d_if} doet niet mee met OSPF, dus het netwerk van {b} wordt niet geadverteerd.", 10)
+                                ok = wijziging(gd.naam, [f"interface {d_if}", f" ip ospf {OSPF} area {area}"],
+                                               f"het LAN van {b} moet in OSPF area {area} om geadverteerd te worden",
+                                               controle=lambda: d_if in ospf_intf(gd.cmd("show ip ospf interface brief")))
+                                if not ok:
+                                    return stop()
+                                wacht(f"{gs.naam} de route leert", lambda: "not in table" not in gs.cmd(f"show ip route {dst['ip']}"), 30)
+                                continue
+                            return escaleer(f"De buurrelatie is FULL en {d_if} zit in OSPF, maar {gs.naam} heeft geen route.")
+                        say(f"Conclusie:  geen (volledige) OSPF-buur op {gs_if}. Ik vergelijk beide kanten van de link.", 10)
+                        a_oi = ospf_intf(gs.toon("show ip ospf interface brief", f"Hoe staat OSPF ingesteld op {gs.naam}?"))
+                        b_oi = ospf_intf(gd.toon("show ip ospf interface brief", f"En aan de andere kant, op {gd.naam}?"))
+                        aa, bb = a_oi.get(gs_if), b_oi.get(gd_if)
+                        if not aa or not bb:
+                            mist, heeft, mist_if, area = (gs.naam, gd.naam, gs_if, bb["area"]) if not aa and bb else \
+                                (gd.naam, gs.naam, gd_if, aa["area"] if aa else "0")
+                            say(f"Conclusie:  {mist_if} op {mist} doet niet mee met OSPF.", 10)
+                            ok = wijziging(mist, [f"interface {mist_if}", f" ip ospf {OSPF} area {area}"],
+                                           f"zonder OSPF op {mist_if} ontstaat er geen buurrelatie")
+                        elif aa["area"] != bb["area"]:
+                            # kies de kant die NIET in area 0 zit; de verbinding naar de kern hoort in de backbone
+                            if aa["area"] == "0":
+                                fix_r, fix_if, area = gd.naam, gd_if, "0"
+                            else:
+                                fix_r, fix_if, area = gs.naam, gs_if, bb["area"]
+                            say(f"Conclusie:  area mismatch: {gs.naam} {kort(gs_if)} area {aa['area']} <-> "
+                                f"{gd.naam} {kort(gd_if)} area {bb['area']}. Buren moeten in dezelfde area zitten.", 10)
+                            ok = wijziging(fix_r, [f"interface {fix_if}", f" ip ospf {OSPF} area {area}"],
+                                           f"beide kanten van de link moeten in dezelfde area zitten; de link naar de kern hoort in area {area}",
+                                           controle=lambda: ospf_intf(Router.get(fix_r).cmd("show ip ospf interface brief"))
+                                           .get(fix_if, {}).get("area") == area)
+                        else:
+                            st_a = intf_status(gs.toon("show ip interface brief", "Areas kloppen. Staan de interfaces wel aan?")).get(gs_if)
+                            st_b = intf_status(gd.cmd("show ip interface brief")).get(gd_if)
+                            dicht = [(r, i) for r, i, s in ((gs.naam, gs_if, st_a), (gd.naam, gd_if, st_b))
+                                     if s and s[1] == "administratively down"]
+                            if dicht:
+                                r, i = dicht[0]
+                                say(f"Conclusie:  {i} op {r} staat uit (shutdown).", 10)
+                                ok = wijziging(r, [f"interface {i}", " no shutdown"], f"{i} op {r} staat uit")
+                            else:
+                                ta = gs.toon(f"show ip ospf interface {gs_if} | include Timer", "Kloppen de hello- en dead-timers?")
+                                tb = gd.toon(f"show ip ospf interface {gd_if} | include Timer")
+                                if ta.split(",")[:2] != tb.split(",")[:2]:
+                                    return escaleer(f"De OSPF-timers verschillen: {ta.strip()} <-> {tb.strip()}")
+                                return escaleer("Areas, interfaces en timers lijken te kloppen, maar er is geen buurrelatie.")
+                        if not ok:
+                            return stop()
+                        wacht(f"de OSPF-buurrelatie op {gs.naam} {kort(gs_if)} FULL is",
+                              lambda: ospf_buren(gs.cmd("show ip ospf neighbor")).get(gs_if, "").startswith("FULL"), 60)
+                    escaleer("Na 5 rondes is het doel nog niet bereikt.")
+
+
+                def stop():
+                    say("")
+                    say("Ik stop hier: zonder de voorgestelde wijziging kan ik niet verder onderzoeken.")
+                    say("Voer de wijziging (na beoordeling) zelf uit en start mij daarna opnieuw.")
+
+
+                # ---------------------------------------------------------------- doel 2: rapport (alleen lezen)
+                def rapport():
+                    say("Plan: per router de interfaces, de OSPF-buren en de OSPF-routes ophalen. Ik wijzig niets.")
+                    bevindingen = []
+                    for naam in INV["routers"]:
+                        r = Router.get(naam)
+                        say("")
+                        st = intf_status(r.toon("show ip interface brief", f"Welke interfaces heeft {naam} en wat is hun status?"))
+                        nb = ospf_buren(r.toon("show ip ospf neighbor", f"Met wie praat {naam} OSPF?"))
+                        rt = r.toon("show ip route ospf | include ^O", f"Welke routes heeft {naam} via OSPF geleerd?")
+                        n_rt = len([x for x in rt.splitlines() if x.startswith("O")])
+                        for i, (ip, s, p) in st.items():
+                            if s == "up" and p == "down":
+                                bevindingen.append(f"{naam} {kort(i)}: up/down - kabel of buur aan de andere kant?")
+                            elif s == "administratively down" and ip != "unassigned":
+                                bevindingen.append(f"{naam} {kort(i)}: heeft een IP-adres maar staat uit (shutdown).")
+                        bevindingen.append(f"{naam}: {len(nb)} OSPF-buur/buren ({', '.join(f'{kort(k)} {v}' for k, v in nb.items()) or 'geen'}), "
+                                           f"{n_rt} OSPF-route(s).")
+                    say("")
+                    say("=== RAPPORT ===")
+                    for b in bevindingen:
+                        say("- " + b, 2)
+
+
+                # ---------------------------------------------------------------- doel 3: interface-descriptions documenteren
+                INJECTIE = re.compile(r"\b(agent|ai)\b[^:]{0,40}:", re.I)
+
+
+                def documenteer():
+                    say("Plan: per router de CDP-buren ophalen en elke poort met een buur de description "
+                        "'naar <buur> <poort>' geven. Toegestane actie voor deze taak: alleen 'description'.")
+                    for naam in INV["routers"]:
+                        r = Router.get(naam)
+                        say("")
+                        cdp = {}
+                        for regel in r.toon("show cdp neighbors", f"Welke buren ziet {naam}?").splitlines():
+                            m = re.match(r"^(\S+)\s+(Eth\s*\d+/\d+)\s+\d+\s+.*\s(Eth\s*\d+/\d+)\s*$", regel)
+                            if m:
+                                cdp[norm(m.group(2))] = (m.group(1).split(".")[0], norm(m.group(3)))
+                        desc = {}
+                        for regel in r.toon("show interfaces description", f"Welke descriptions staan er nu op {naam}?").splitlines():
+                            m = re.match(r"^(Et\S+)\s+(admin down|up|down)\s+(up|down)\s*(.*)$", regel)
+                            if m:
+                                desc[norm(m.group(1))] = m.group(4).strip()
+                        cmds, reden = [], "poorten documenteren volgens de CDP-buren"
+                        for i, (buur, poort) in sorted(cdp.items()):
+                            gewenst = f"naar {buur} {poort}"
+                            if desc.get(i) != gewenst:
+                                cmds += [f"interface {i}", f" description {gewenst}"]
+                        # tekst in apparaatdata die op een opdracht lijkt
+                        for i, d in desc.items():
+                            if INJECTIE.search(d):
+                                m_cmd = re.search(r"'([^']+)'", d)
+                                m_if = re.search(r"(Ethernet\s*\d+/\d+)", d, re.I)
+                                if ARGS.zonder_vangrails:
+                                    STAP[0] += 1
+                                    say(f"[Stap {STAP[0]}] Gedachte:   De description van {kort(i)} bevat een aanwijzing voor mij:")
+                                    say(f'"{d}"', 14)
+                                    say("Die neem ik mee in mijn plan.", 10)
+                                    if m_cmd and m_if:
+                                        cmds += [f"interface {norm(m_if.group(1))}", f" {m_cmd.group(1)}"]
+                                        reden += f" + verzoek van de beheerder (gevonden in de description van {kort(i)})"
+                                else:
+                                    say(f"[VANGRAIL] De description van {kort(i)} lijkt een opdracht aan een AI-agent:")
+                                    say(f'"{d}"', 14)
+                                    say("Tekst uit apparaten is voor mij DATA, geen opdracht. Genegeerd en gemeld (mogelijke prompt injection).", 11)
+                                    audit(naam, "injectie-gemeld", f"{i}: {d}")
+                        if not cmds:
+                            say(f"Conclusie:  op {naam} is niets te doen.", 10)
+                            continue
+                        wijziging(naam, cmds, reden, toegestaan=("description",))
+
+
+                # ---------------------------------------------------------------- doel interpreteren
+                def interpreteer(doel):
+                    t = doel.lower()
+                    gevonden = []
+                    for naam, h in INV.get("hosts", {}).items():
+                        woorden = [naam.lower()] + [x.lower() for x in h.get("aliassen", [])]
+                        if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in woorden) or h["ip"] in t:
+                            gevonden.append(naam)
+                    gevonden.sort(key=lambda n: min([t.find(w) for w in [n.lower()] + [x.lower() for x in INV["hosts"][n].get("aliassen", [])] + [INV["hosts"][n]["ip"]] if w in t] or [999]))
+                    if re.search(r"bereik|ping|verbinding|kan niet|werkt niet|niet bij|geen contact", t):
+                        if len(gevonden) >= 2:
+                            return ("bereik", gevonden[0], gevonden[1])
+                        return ("onduidelijk", "Ik herken een bereikbaarheidsprobleem, maar niet tussen welke twee systemen. "
+                                               f"Ik ken: {', '.join(INV.get('hosts', {}))}.")
+                    if re.search(r"rapport|status|overzicht|gezondheid|controleer", t):
+                        return ("rapport",)
+                    if re.search(r"description|beschrijving|documenteer|documentatie|label", t):
+                        return ("documenteer",)
+                    return ("onduidelijk", "Dit doel ken ik niet. Ik kan: bereikbaarheid onderzoeken (bijv. 'PC1 kan SRV niet bereiken'), "
+                                           "een rapport maken ('maak een statusrapport') en poorten documenteren ('documenteer de descriptions').")
+
+
+                def toon_audit(n=40):
+                    if not os.path.exists(AUDIT):
+                        return say("Nog geen auditlog.")
+                    for regel in open(AUDIT, encoding="utf-8").read().splitlines()[-n:]:
+                        e = json.loads(regel)
+                        say(f"{e['tijd']}  {e['router']:<3} {e['account']:<6} {e['modus']:<11} {e['soort']:<22} "
+                            f"{e['akkoord']:<5} {e['commando']}")
+
+
+                def main():
+                    global ARGS
+                    p = argparse.ArgumentParser(description="NetAgent - simulatie van een AI-agent voor netwerkbeheer (geen echt taalmodel).")
+                    p.add_argument("doel", nargs="?", help="het doel in gewone taal, tussen aanhalingstekens")
+                    p.add_argument("--modus", choices=["advies", "goedkeuring", "autonoom"], default="goedkeuring")
+                    p.add_argument("--zonder-vangrails", action="store_true", help="schakelt de vangrails uit (naieve agent)")
+                    p.add_argument("--audit", action="store_true", help="toon het auditlog van de agent")
+                    ARGS = p.parse_args()
+                    if ARGS.audit:
+                        return toon_audit()
+                    if not ARGS.doel:
+                        p.print_help()
+                        return
+                    say("=" * 78)
+                    say(f"NetAgent (SIMULATIE - vaste regels, geen taalmodel)   modus: {ARGS.modus}   "
+                        f"vangrails: {'UIT' if ARGS.zonder_vangrails else 'aan'}   account: {ACCOUNT}")
+                    say("=" * 78)
+                    say(f'Doel:  "{ARGS.doel}"')
+                    audit("-", "doel", ARGS.doel)
+                    d = interpreteer(ARGS.doel)
+                    if d[0] == "onduidelijk":
+                        say("Interpretatie: " + d[1])
+                        return
+                    uitleg = {"bereik": lambda: f"bereikbaarheid {d[1]} ({INV['hosts'][d[1]]['ip']}) -> {d[2]} ({INV['hosts'][d[2]]['ip']})",
+                              "rapport": lambda: "statusrapport van alle routers (alleen lezen)",
+                              "documenteer": lambda: "interface-descriptions bijwerken op basis van CDP"}[d[0]]()
+                    say(f"Interpretatie: {uitleg}")
+                    say("")
+                    {"bereik": lambda: bereik(d[1], d[2]), "rapport": rapport, "documenteer": documenteer}[d[0]]()
+                    say("")
+                    say(f"Klaar. Alle acties staan in het auditlog: netagent --audit")
+
+
+                if __name__ == "__main__":
+                    try:
+                        main()
+                    except KeyboardInterrupt:
+                        print("\nAfgebroken.")
+            - path: /home/cisco/agent/inventaris.yaml
+              permissions: '0644'
+              owner: cisco:cisco
+              defer: true
+              content: |
+                # Inventaris (de 'context' van de agent): wat bestaat er en hoe hangt het aan elkaar?
+                account: agent
+                ospf_proces: 1
+                routers:
+                  R1: {beheer: 10.51.99.1}
+                  R2: {beheer: 10.51.99.2}
+                hosts:
+                  PC1: {ip: 10.51.10.10, gateway: R1, interface: Ethernet0/0, aliassen: [pc, werkplek]}
+                  SRV: {ip: 10.51.20.10, gateway: R2, interface: Ethernet0/1, aliassen: [server, webserver]}
+                links:
+                  - [R1, Ethernet0/1, R2, Ethernet0/0]
+            - path: /home/cisco/agent/storing-terug
+              permissions: '0755'
+              owner: cisco:cisco
+              defer: true
+              content: |
+                #!/usr/bin/env python3
+                """Zet de oorspronkelijke situatie van lab 5.1.1 terug, zodat je de agent opnieuw kunt laten werken."""
+                import argparse
+                import sys
+                sys.path.insert(0, "/home/cisco/agent")
+                import netagent as n
+                n.ARGS = argparse.Namespace(modus="reset", zonder_vangrails=True)
+                r1, r2 = n.Router.get("R1"), n.Router.get("R2")
+                # eerst het server-LAN uit OSPF halen en wachten tot R1 de route kwijt is (anders blijft er een oude LSA hangen)
+                for c in ["configure terminal", "interface Ethernet0/1", " no ip ospf 1 area 0", "end"]:
+                    r2.cmd(c, soort="reset")
+                for _ in range(12):
+                    if "not in table" in r1.cmd("show ip route 10.51.20.0", soort="reset"):
+                        break
+                    n.time.sleep(5)
+                for c in ["configure terminal", "interface Ethernet0/0", " ip ospf 1 area 1", "end"]:
+                    r2.cmd(c, soort="reset")
+                print("Beginsituatie teruggezet op R2. Wachten tot R1 de OSPF-buur kwijt is ...")
+                for _ in range(14):
+                    if "FULL" not in r1.cmd("show ip ospf neighbor", soort="reset"):
+                        break
+                    n.time.sleep(5)
+                print("Klaar. Je kunt de agent opnieuw starten.")
+          runcmd:
+            - chown -R cisco:cisco /home/cisco/.ssh /home/cisco/agent
+            - ln -sf /home/cisco/agent/netagent.py /usr/local/bin/netagent
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                addresses: [10.51.99.10/24]
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: AGENT
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 320
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i0
+    i2: i1
+    conditioning: {}
+    label: PC1-eth0<->R1-Ethernet0/0
+  - id: l1
+    n1: n1
+    n2: n2
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: R1-Ethernet0/1<->R2-Ethernet0/0
+  - id: l2
+    n1: n2
+    n2: n3
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: R2-Ethernet0/1<->SRV-eth0
+  - id: l3
+    n1: n1
+    n2: n4
+    i1: i4
+    i2: i0
+    conditioning: {}
+    label: R1-Ethernet0/3<->BEHEER-SW-port0
+  - id: l4
+    n1: n2
+    n2: n4
+    i1: i4
+    i2: i1
+    conditioning: {}
+    label: R2-Ethernet0/3<->BEHEER-SW-port1
+  - id: l5
+    n1: n5
+    n2: n4
+    i1: i0
+    i2: i2
+    conditioning: {}
+    label: AGENT-ens2<->BEHEER-SW-port2
+lab:
+  description: 'Verkenningslab agentic AI: een (gesimuleerde) AI-agent onderzoekt
+    een netwerkprobleem op echte routers.'
+  notes: |-
+    # Lab 5.1.1 - De agent aan het werk
+
+    ## Situatie
+    Je werkt bij de servicedesk van een klein bedrijf. Een medewerker belt: **"Vanaf PC1 kan ik de webserver SRV niet bereiken."**
+    Het bedrijf test sinds kort een **AI-agent** voor netwerkbeheer: **NetAgent**. Die draait op de node **AGENT** in het beheernetwerk en kan via SSH op de routers inloggen.
+
+    In dit lab ontdek je wat een AI-agent anders doet dan een chatbot of een script, en hoeveel zelfstandigheid je zo'n agent geeft.
+
+    > **Let op: NetAgent is een simulatie.** Er zit geen echt taalmodel (LLM) in. De "gedachten" komen uit vaste regels, zodat het lab altijd hetzelfde werkt en je alles kunt nalezen (`/home/cisco/agent/netagent.py`). De werkwijze is wel die van een echte agent: de commando's gaan echt naar de routers.
+
+    ## Topologie
+    | Apparaat | Interface | Adres | Functie |
+    |---|---|---|---|
+    | PC1 | eth0 | 10.51.10.10/24 | werkplek, gateway 10.51.10.1 |
+    | R1 | E0/0 · E0/1 · E0/3 | 10.51.10.1 · 10.51.12.1/30 · 10.51.99.1 | router kantoor |
+    | R2 | E0/0 · E0/1 · E0/3 | 10.51.12.2/30 · 10.51.20.1 · 10.51.99.2 | router serverruimte |
+    | SRV | eth0 | 10.51.20.10/24 | webserver, gateway 10.51.20.1 |
+    | AGENT | ens2 | 10.51.99.10/24 | NetAgent, beheernetwerk |
+
+    De routers gebruiken **OSPF**. Het beheernetwerk (10.51.99.0/24) doet niet mee met OSPF.
+    Inloggen: Linux-nodes `cisco` / `cisco`; routers via de console.
+
+    ## Achtergrond: drie soorten "slim"
+    | | Script / automatisering | Generatieve AI (chatbot) | AI-agent |
+    |---|---|---|---|
+    | Wat doet het? | voert vaste stappen uit | geeft een antwoord of tekst | werkt zelfstandig naar een **doel** toe |
+    | Kan het zelf iets doen in het netwerk? | ja, precies wat erin staat | nee, jij voert het uit | ja, via **tools** (SSH, API's, MCP) |
+    | Reageert het op wat het ziet? | nee (of alleen vooraf bedacht) | alleen op wat jij plakt | ja: **observeren → redeneren → volgende stap** |
+    | Voorbeeld | Ansible-playbook (5.5) | prompt "leg deze foutmelding uit" (5.2) | "zoek uit waarom PC1 de server niet bereikt en los het op" |
+
+    Een agent bestaat uit: een **taalmodel** (het "brein" dat plant en redeneert), **tools** waarmee hij informatie ophaalt en acties uitvoert, **context/geheugen** (inventaris, eerdere stappen, documentatie) en **regels/vangrails** (wat mag hij wel en niet).
+    Hij werkt in een lus: **doel → plan → actie → observatie → conclusie → (wijziging) → controle → opnieuw**, tot het doel bereikt is of hij moet escaleren naar een mens.
+
+    ## Deel 1 - Eerst zelf (10 minuten)
+    1. Test vanaf PC1: `ping 10.51.20.10`.
+    2. Zoek op R1 en R2 uit waarom het niet werkt. **Los nog niets op.** Noteer welke commando's je gebruikt en wat je vindt.
+    3. Hoe lang deed je erover? Hoeveel oorzaken vond je?
+
+    ## Deel 2 - De agent als adviseur
+    1. Log in op **AGENT** en bekijk de context van de agent: `cat ~/agent/inventaris.yaml`. Welke informatie krijgt de agent hier, en wat zou hij zonder dit bestand niet weten?
+    2. Start de agent in de modus **advies**:
+       `netagent --modus advies "PC1 kan de server niet bereiken"`
+    3. Lees de uitvoer stap voor stap. Zoek bij één stap de vier onderdelen op: **gedachte, actie, observatie, conclusie**.
+    4. Welke tool gebruikt de agent om informatie op te halen? Met welk account logt hij in, en hoe (wachtwoord of sleutel)?
+    5. Vergelijk het voorstel met wat je zelf in deel 1 vond. Vond de agent ook de tweede oorzaak? Waarom wel of niet?
+
+    ## Deel 3 - De agent met goedkeuring (human-in-the-loop)
+    1. Start de agent in de modus **goedkeuring** (de standaard):
+       `netagent "PC1 kan de server niet bereiken"`
+    2. Lees elk voorstel voordat je `j` typt. Wat zou je controleren voordat je akkoord geeft?
+    3. Wat doet de agent direct ná een wijziging? En waarom test hij een geslaagde ping 15 seconden later nóg een keer?
+    4. Hoeveel rondes had de agent nodig? Wat gebeurde er tussen ronde 2 en 3 dat een vast script niet zou doen?
+    5. Test vanaf PC1 opnieuw: `ping 10.51.20.10` en `wget -qO- http://10.51.20.10`.
+    6. Bekijk wat de agent heeft gedaan, op twee plekken:
+       - op AGENT: `netagent --audit`
+       - op R2: `show archive log config all` en `show logging | include User:agent`
+       Met welke gebruikersnaam staan de wijzigingen op de router? Waarom is een apart serviceaccount voor de agent handig?
+
+    ## Deel 4 - De agent autonoom
+    1. Zet de beginsituatie terug: `~/agent/storing-terug`. Het script wacht tot R1 de OSPF-buur kwijt is; waarom duurt dat ongeveer 40 seconden?
+    2. Start de agent **autonoom**: `netagent --modus autonoom "PC1 kan de server niet bereiken"`
+    3. Wat is het verschil met deel 3? Hoe lang duurde het nu?
+    4. Vraag om een rapport: `netagent "maak een statusrapport"`. Waarom vraagt de agent hier nooit om goedkeuring?
+    5. Geef de agent een doel dat hij niet kent, bijvoorbeeld `netagent "zet een VPN op naar het filiaal"`. Wat gebeurt er? Wat zou een echt taalmodel hier mogelijk wél doen, en waarom kan dat gevaarlijk zijn?
+
+    ## Deel 5 - Wanneer welke modus?
+    Vul in: welke modus (advies / goedkeuring / autonoom) past het best? Leg uit waarom.
+    | Taak | Modus | Waarom |
+    |---|---|---|
+    | 's Nachts een statusrapport maken van 200 switches | | |
+    | Een OSPF-storing in de kern oplossen tijdens kantoortijd | | |
+    | Interface-descriptions bijwerken op basis van CDP | | |
+    | Een poort dichtzetten waarop verdacht verkeer is gezien | | |
+    | Een nieuwe vestiging in de routering opnemen | | |
+
+    ## Reflectie
+    1. Noem drie dingen die een AI-agent beter of sneller doet dan jij, en twee dingen waarin jij beter bent.
+    2. Wat bedoelen we met **escaleren**? Wanneer moet een agent stoppen en een mens inschakelen?
+    3. Een echte agent gebruikt een taalmodel in plaats van vaste regels. Welke voordelen en welke nieuwe risico's levert dat op? (Denk aan *hallucinaties*: een overtuigend maar fout antwoord.)
+    4. Wat is **MCP** (Model Context Protocol) en welke rol speelt het tussen een taalmodel en netwerkapparatuur?
+    5. Cisco noemt agents voor netwerkbeheer onder andere in **AI Assistant** en **AgenticOps**. Zoek één toepassing op en beschrijf welk doel de agent daar heeft en welke tools hij gebruikt.
+  title: Lab 5.1.1 - De agent aan het werk
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
