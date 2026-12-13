@@ -1,0 +1,857 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      Inloggen: WERKPLEK/PC2/PC3 cisco / cisco, routers via de console.
+      Op WERKPLEK: cd ~/netwerk  |  iac  |  git log
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -560.0
+    y1: -340.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: "#cloud-config\nhostname: WERKPLEK\nmanage_etc_hosts: True\nsystem_info:\n\
+          \  default_user:\n    name: cisco\npassword: cisco\nchpasswd: { expire:\
+          \ False }\nssh_pwauth: True\nwrite_files:\n  - path: /home/cisco/.ssh/beheer_key\n\
+          \    owner: cisco:cisco\n    permissions: '0600'\n    defer: true\n    content:\
+          \ |\n      -----BEGIN OPENSSH PRIVATE KEY-----\n      b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABlwAAAAdzc2gtcn\n\
+          \      NhAAAAAwEAAQAAAYEAr5IA4ils/Ar3JZ4I9RsjSHtYckcSeHjPfeWFqv1up+zhxUCP5WCs\n\
+          \      DpsbPJ62kUieuY67O5WpdrmyOoQ+RgOIeiyDU7AHbpLMDj9JmUk0kjLaYU+0pyTupXDEZL\n\
+          \      md1Red30esbNl/cKrlbbJjZmi3LBpFBsNivytsNd3+Xc2siczGQ/ff3KLNwnJqPQGFp4bu\n\
+          \      Ac1A14uzykX3D1xkLidoRXPaoKsdoWvA3jHWkwDBNCK/mm6X+VNI/XRVMQFzZath6oev/r\n\
+          \      dcvroLnCnISQM7ZnqlE2N8AUa69gUKGE3dIylP+l5Q5TEj4zpEc02TAdn40VfMNe58Z7Zi\n\
+          \      JPPOzOMrTnU9OB16JYCZe0Bxh8q5pfHTcnlhutIPSV0UlVkYTRBnUy6NxPf1oO+gl4GQvB\n\
+          \      Ndb3a/3EfmxnEQuUqZIcVpUOydK11F4rC3ptQRSRf/9pOpknqsJD2nJkI3I1d/yzTiYsmT\n\
+          \      lYXJJNh+h8rZXYRyUsy3gtebpXXXvRvyXMcywi9XAAAFiNaWkETWlpBEAAAAB3NzaC1yc2\n\
+          \      EAAAGBAK+SAOIpbPwK9yWeCPUbI0h7WHJHEnh4z33lhar9bqfs4cVAj+VgrA6bGzyetpFI\n\
+          \      nrmOuzuVqXa5sjqEPkYDiHosg1OwB26SzA4/SZlJNJIy2mFPtKck7qVwxGS5ndUXnd9HrG\n\
+          \      zZf3Cq5W2yY2ZotywaRQbDYr8rbDXd/l3NrInMxkP339yizcJyaj0BhaeG7gHNQNeLs8pF\n\
+          \      9w9cZC4naEVz2qCrHaFrwN4x1pMAwTQiv5pul/lTSP10VTEBc2WrYeqHr/63XL66C5wpyE\n\
+          \      kDO2Z6pRNjfAFGuvYFChhN3SMpT/peUOUxI+M6RHNNkwHZ+NFXzDXufGe2YiTzzszjK051\n\
+          \      PTgdeiWAmXtAcYfKuaXx03J5YbrSD0ldFJVZGE0QZ1MujcT39aDvoJeBkLwTXW92v9xH5s\n\
+          \      ZxELlKmSHFaVDsnStdReKwt6bUEUkX//aTqZJ6rCQ9pyZCNyNXf8s04mLJk5WFySTYfofK\n\
+          \      2V2EclLMt4LXm6V1170b8lzHMsIvVwAAAAMBAAEAAAGAF8AO+Yk0EoZjN4YA3TNeGwSAiv\n\
+          \      j9USm6m+PMKLze1r2PLxFURenFbLZjwVgRB2dE/YIG5wEQaxyktRDFodABitFxtIT4BGe8\n\
+          \      TeMW0DMcdviFHSvcms2+sMen8Z5AcR6gPx+hfhoQCMw9fBDpLGXW/ZLSKp+MwKKdoU3WBp\n\
+          \      d3ky6N1Yz3DhBB+F9k6rrFe0uf78N11ZKy8BZ13PCZJrsy+k45UYnEWN1MOmKQjdNIz4Yx\n\
+          \      2DDEwzgWhB7UFWyGUUcVHoC+jIcuTC5pF9O+Q7Laap6AgrcDCR9PwzDhoPV6URzBJ91B+E\n\
+          \      s0K+Cwu18yzQMrTRyTBgZRJmv7GMTKBeYN0ySwFB22u1Nycqlbvwtk/7zf9SV0mvyuoXQW\n\
+          \      4G47JLGscJkzN52BNPCzLeli6694u5NBXevQK4SSFIsOSUmjdOrE9ht4wPOJMxhFO0LZzw\n\
+          \      6Xionw36B8PDnmBuMzofmWp1M9j/WOyeAg4SShF8ztBgDbV5Td8WitJRn+W0mSXAitAAAA\n\
+          \      wQCAx+CyHe0ZuNytnUphStBjfew4xAws8tfKuVaC7+V1ufMZCRWCRDSicfsHfYv3LVGj0R\n\
+          \      rgVrbHVKfe1f9B1pgB6mTPaHDPOqc5nG8YHjbycg6DbvVCUkE9cVNxLDHpASAFjNgoU84K\n\
+          \      aCfCDHL1mm1jlfoCwrG9URpCtFUi35szZ9l4ciFdWxAGNBIhIXHxL8lPlh5fA0hEfu8Vmp\n\
+          \      VuVx4mS0UXxnHF8IK4chrxyNAkYUJVpqE6pzn4uRrdteIZmFsAAADBAPEgXbqSn+6Sn9oK\n\
+          \      0towAR/9fGMCehc+0ffiBhSTGmsb036ewh+o/sCwRqUxXvlsfYd1If6+KjA3qtdelwvAZx\n\
+          \      Txx/UM4uXjYGcRy4yXlis7mv2Zq57KvtqkhXtC9XbSOfUxH9TjZ6VIxIDpmrPhz0WGwYdF\n\
+          \      44eTrE+Adfh7PeCVeBvFM4KGx44GDpb58XEzeA8aawl+TYh/0azwbFPACQvLG6/MMRBftp\n\
+          \      ZBx82OZf5oTnHQ5QH2mjmaGu4Uz3qIdQAAAMEAumZwa1YE+mhxFDwIwKuxbtEKN/N1jwD4\n\
+          \      Ahaw2zpXV0045U6SHqcLGdKNuKDiJiRUZiTnCjvD885P58iuSO/z6FtxqHu17ZY2bv0DYi\n\
+          \      crEeVIYYs96jWOQIcG83nmhGJ/1D9bzxyo0yfq3pnmjWqASZ1hh8f0c5XdFSoj9bvcnsfo\n\
+          \      swFQdhKD3a6ZNf3bpOlDzWZr/29TAxEekE/ubZbClonmNlfe3xFtMWFFS7KgubFPxd7Vwk\n\
+          \      3jwlZbAxtkHT8bAAAADGJlaGVlci1sYWI1MwECAwQFBg==\n      -----END OPENSSH\
+          \ PRIVATE KEY-----\n  - path: /home/cisco/.ssh/config\n    owner: cisco:cisco\n\
+          \    permissions: '0600'\n    defer: true\n    content: |\n      Host *\n\
+          \          StrictHostKeyChecking no\n          UserKnownHostsFile /dev/null\n\
+          \          LogLevel ERROR\n          ConnectTimeout 8\n          PubkeyAcceptedAlgorithms\
+          \ +ssh-rsa\n          HostKeyAlgorithms +ssh-rsa\n          KexAlgorithms\
+          \ +diffie-hellman-group14-sha1,diffie-hellman-group14-sha256\n         \
+          \ IdentityFile ~/.ssh/beheer_key\n  - path: /home/cisco/.beheeraccount\n\
+          \    owner: cisco:cisco\n    permissions: '0644'\n    defer: true\n    content:\
+          \ |\n      iac\n  - path: /home/cisco/routers.txt\n    owner: cisco:cisco\n\
+          \    permissions: '0644'\n    defer: true\n    content: |\n      R1 10.53.39.1\n\
+          \      R2 10.53.39.2\n      R3 10.53.39.3\n  - path: /opt/iac/iac.py\n \
+          \   owner: root:root\n    permissions: '0755'\n    defer: true\n    content:\
+          \ |\n      #!/usr/bin/env python3\n      \"\"\"iac - netwerk als code (Infrastructure\
+          \ as Code) voor lab 5.3.3.\n\n      De GEWENSTE toestand van elke router\
+          \ staat in de git-repository ~/netwerk:\n          groep.yaml          \
+          \    instellingen voor alle routers\n          apparaten/<R>.yaml      instellingen\
+          \ per router\n          sjablonen/router.j2     sjabloon dat daar een volledige\
+          \ configuratie van maakt\n\n      Gebruik:\n          iac render <router>\
+          \        toon de volledige gewenste configuratie\n          iac plan  [router\
+          \ ...]     toon wat er zou veranderen (er verandert nog niets)\n       \
+          \   iac apply [router ...]     voer de gewenste toestand door (na bevestiging)\n\
+          \          iac drift                  controleer alle routers op afwijkingen\n\
+          \          iac log                    toon eerdere apply-acties\n      Zonder\
+          \ router: alle routers.\n\n      Werkwijze van plan/apply:\n        1. maak\
+          \ uit YAML + sjabloon de volledige configuratie\n        2. de router haalt\
+          \ die op via HTTP (copy http://... unix:iac-gewenst.cfg)\n        3. plan\
+          \ : show archive config differences system:running-config unix:iac-gewenst.cfg\n\
+          \           apply: configure replace unix:iac-gewenst.cfg force\n      \"\
+          \"\"\n      import functools\n      import http.server\n      import ipaddress\n\
+          \      import socket\n      import subprocess\n      import sys\n      import\
+          \ threading\n      import time\n      from pathlib import Path\n\n     \
+          \ import jinja2\n      import yaml\n\n      REPO = Path.home() / \"netwerk\"\
+          \n      WWW = Path.home() / \".iac\" / \"www\"\n      LOGF = Path.home()\
+          \ / \".iac\" / \"apply.log\"\n      POORT = 8000\n      ETX = \"\\x03\"\n\
+          \n\n      # -----------------------------------------------------------------\
+          \ gewenste toestand\n      def adres(cidr):\n          return str(ipaddress.ip_interface(cidr).ip)\n\
+          \n\n      def masker(cidr):\n          return str(ipaddress.ip_interface(cidr).netmask)\n\
+          \n\n      def wildcard(cidr):\n          return str(ipaddress.ip_interface(cidr).network.hostmask)\n\
+          \n\n      def groep():\n          return yaml.safe_load((REPO / \"groep.yaml\"\
+          ).read_text())\n\n\n      def apparaten():\n          return sorted(p.stem\
+          \ for p in (REPO / \"apparaten\").glob(\"*.yaml\"))\n\n\n      def gegevens(naam):\n\
+          \          pad = REPO / \"apparaten\" / f\"{naam}.yaml\"\n          if not\
+          \ pad.exists():\n              sys.exit(f\"Onbekende router: {naam}  (bekend:\
+          \ {' '.join(apparaten())})\")\n          d = yaml.safe_load(pad.read_text())\n\
+          \          d.setdefault(\"interfaces\", {})\n          d.setdefault(\"statische_routes\"\
+          , [])\n          for k, v in list(d[\"interfaces\"].items()):\n        \
+          \      d[\"interfaces\"][k] = v or {}\n          return d\n\n\n      def\
+          \ render(naam):\n          env = jinja2.Environment(loader=jinja2.FileSystemLoader(str(REPO\
+          \ / \"sjablonen\")),\n                                   trim_blocks=True,\
+          \ lstrip_blocks=True, undefined=jinja2.StrictUndefined)\n          env.filters.update(adres=adres,\
+          \ masker=masker, wildcard=wildcard)\n          d = gegevens(naam)\n    \
+          \      try:\n              return env.get_template(\"router.j2\").render(groep=groep(),\
+          \ etx=ETX, **d)\n          except jinja2.UndefinedError as e:\n        \
+          \      sys.exit(f\"[!] Fout in de gegevens voor {naam}: {e}\")\n\n\n   \
+          \   # -----------------------------------------------------------------\
+          \ router\n      def eigen_ip(doel):\n          s = socket.socket(socket.AF_INET,\
+          \ socket.SOCK_DGRAM)\n          try:\n              s.connect((doel, 22))\n\
+          \              return s.getsockname()[0]\n          finally:\n         \
+          \     s.close()\n\n\n      def ssh(ip, commando, timeout=60):\n        \
+          \  acc = (Path.home() / \".beheeraccount\").read_text().strip()\n      \
+          \    try:\n              p = subprocess.run([\"ssh\", \"-o\", \"ConnectTimeout=8\"\
+          , \"-o\", \"BatchMode=yes\", f\"{acc}@{ip}\", commando],\n             \
+          \                    capture_output=True, text=True, timeout=timeout)\n\
+          \          except subprocess.TimeoutExpired:\n              return None\n\
+          \          uit = p.stdout.replace(\"\\r\", \"\")\n          return uit if\
+          \ (p.returncode == 0 or uit.strip()) else None\n\n\n      def start_webserver():\n\
+          \          WWW.mkdir(parents=True, exist_ok=True)\n          class Stil(http.server.SimpleHTTPRequestHandler):\n\
+          \              def log_message(self, *a):\n                  pass\n    \
+          \      handler = functools.partial(Stil, directory=str(WWW))\n         \
+          \ try:\n              srv = http.server.ThreadingHTTPServer((\"0.0.0.0\"\
+          , POORT), handler)\n          except OSError:\n              sys.exit(f\"\
+          [!] Poort {POORT} is bezet. Draait er nog een andere 'iac'?\")\n       \
+          \   threading.Thread(target=srv.serve_forever, daemon=True).start()\n\n\n\
+          \      def plan_router(naam, stil=False):\n          \"\"\"Geeft (ip, lijst\
+          \ met diff-regels) of (ip, None) als de router onbereikbaar is.\"\"\"\n\
+          \          ip = gegevens(naam)[\"loopback\"]\n          bestand = WWW /\
+          \ f\"{naam}.cfg\"\n          bestand.write_text(render(naam))\n        \
+          \  if ssh(ip, \"show clock\", timeout=15) is None:\n              return\
+          \ ip, None\n          uit = ssh(ip, f\"copy http://{eigen_ip(ip)}:{POORT}/{naam}.cfg\
+          \ unix:iac-gewenst.cfg\")\n          if uit is None or \"copied\" not in\
+          \ uit:\n              if not stil:\n                  print(f\"[!] {naam}\
+          \ kon de gewenste configuratie niet ophalen:\\n{uit}\")\n              return\
+          \ ip, None\n          diff = ssh(ip, \"show archive config differences system:running-config\
+          \ unix:iac-gewenst.cfg\") or \"\"\n          regels = [r for r in diff.splitlines()\
+          \ if r.strip() and not r.startswith(\"!\")]\n          return ip, regels\n\
+          \n\n      def toon_plan(naam, regels):\n          print(f\"\\n=== {naam}:\
+          \ \", end=\"\")\n          if regels is None:\n              print(\"NIET\
+          \ BEREIKBAAR (SSH geweigerd of geen route)\")\n              return\n  \
+          \        if not regels:\n              print(\"geen wijzigingen - de router\
+          \ is gelijk aan de code\")\n              return\n          plus = sum(1\
+          \ for r in regels if r.lstrip().startswith(\"+\"))\n          min_ = sum(1\
+          \ for r in regels if r.lstrip().startswith(\"-\"))\n          print(f\"\
+          {plus} regel(s) toevoegen (+), {min_} regel(s) verwijderen (-)\")\n    \
+          \      for r in regels:\n              print(\"   \" + r.replace(ETX, \"\
+          ^C\"))\n\n\n      def git_schoon():\n          p = subprocess.run([\"git\"\
+          , \"-C\", str(REPO), \"status\", \"--porcelain\"], capture_output=True,\
+          \ text=True)\n          return p.stdout.strip() == \"\"\n\n\n      def commit():\n\
+          \          p = subprocess.run([\"git\", \"-C\", str(REPO), \"log\", \"-1\"\
+          , \"--format=%h %s\"], capture_output=True, text=True)\n          return\
+          \ p.stdout.strip()\n\n\n      # -----------------------------------------------------------------\
+          \ commando's\n      def cmd_render(args):\n          if len(args) != 1:\n\
+          \              sys.exit(\"gebruik: iac render <router>\")\n          print(render(args[0]).replace(ETX,\
+          \ \"^C\"), end=\"\")\n\n\n      def cmd_plan(args):\n          start_webserver()\n\
+          \          print(\"Legenda: + staat in de code maar niet op de router (wordt\
+          \ toegevoegd)\")\n          print(\"         - staat op de router maar niet\
+          \ in de code (wordt verwijderd)\")\n          for naam in args or apparaten():\n\
+          \              toon_plan(naam, plan_router(naam)[1])\n\n\n      def cmd_apply(args):\n\
+          \          if not git_schoon():\n              subprocess.run([\"git\",\
+          \ \"-C\", str(REPO), \"status\", \"--short\"])\n              sys.exit(\"\
+          \\n[!] Er zijn wijzigingen in ~/netwerk die nog niet zijn gecommit.\\n\"\
+          \n                       \"    iac voert alleen gecommitte code door. Gebruik\
+          \ eerst: git add ... && git commit -m \\\"...\\\"\")\n          start_webserver()\n\
+          \          print(f\"Code-versie: {commit()}\")\n          for naam in args\
+          \ or apparaten():\n              ip, regels = plan_router(naam)\n      \
+          \        toon_plan(naam, regels)\n              if not regels:\n       \
+          \           continue\n              antwoord = input(f\"Deze wijzigingen\
+          \ doorvoeren op {naam}? Typ 'ja': \").strip().lower()\n              if\
+          \ antwoord != \"ja\":\n                  print(\"   overgeslagen\")\n  \
+          \                continue\n              uit = ssh(ip, \"configure replace\
+          \ unix:iac-gewenst.cfg force\", timeout=120)\n              if uit is None:\n\
+          \                  print(f\"   [!] Geen antwoord meer van {naam}. Misschien\
+          \ heeft de wijziging de beheerverbinding verbroken?\")\n               \
+          \   resultaat = \"GEEN ANTWOORD\"\n              elif \"Rollback Done\"\
+          \ in uit or \"No changes\" in uit:\n                  na = plan_router(naam,\
+          \ stil=True)[1]\n                  resultaat = \"OK\" if na == [] else \"\
+          OK, maar er blijven verschillen\"\n                  print(f\"   {resultaat}\"\
+          )\n              else:\n                  print(f\"   [!] De router meldde\
+          \ een probleem:\\n{uit}\")\n                  resultaat = \"FOUT\"\n   \
+          \           LOGF.parent.mkdir(parents=True, exist_ok=True)\n           \
+          \   with open(LOGF, \"a\") as f:\n                  f.write(f\"{time.strftime('%Y-%m-%d\
+          \ %H:%M:%S')}  {naam:4} {resultaat:12} code: {commit()}\\n\")\n\n\n    \
+          \  def cmd_drift(args):\n          start_webserver()\n          print(f\"\
+          {'router':8}{'status'}\")\n          for naam in apparaten():\n        \
+          \      regels = plan_router(naam, stil=True)[1]\n              if regels\
+          \ is None:\n                  print(f\"{naam:8}NIET BEREIKBAAR\")\n    \
+          \          elif not regels:\n                  print(f\"{naam:8}gelijk aan\
+          \ de code\")\n              else:\n                  print(f\"{naam:8}WIJKT\
+          \ AF ({len([r for r in regels if r.lstrip()[:1] in '+-'])} regels) - zie\
+          \ 'iac plan {naam}'\")\n\n\n      def cmd_log(args):\n          print(LOGF.read_text()\
+          \ if LOGF.exists() else \"Nog geen apply-acties.\")\n\n\n      if __name__\
+          \ == \"__main__\":\n          acties = {\"render\": cmd_render, \"plan\"\
+          : cmd_plan, \"apply\": cmd_apply, \"drift\": cmd_drift, \"log\": cmd_log}\n\
+          \          if len(sys.argv) < 2 or sys.argv[1] not in acties:\n        \
+          \      print(__doc__)\n              sys.exit(1)\n          acties[sys.argv[1]](sys.argv[2:])\n\
+          \  - path: /opt/iac/maak-repo.sh\n    owner: root:root\n    permissions:\
+          \ '0755'\n    defer: true\n    content: |\n      #!/bin/bash\n      # bouwt\
+          \ de repository ~/netwerk met geschiedenis (eenmalig bij het opstarten)\n\
+          \      set -e\n      rm -rf ~/netwerk\n      mkdir -p ~/netwerk/apparaten\
+          \ ~/netwerk/sjablonen\n      cd ~/netwerk\n      git init -q -b main\n \
+          \     git config user.name 'Leerling'\n      git config user.email 'leerling@rijnvallei.local'\n\
+          \      echo IyBOZXR3ZXJrIFdhdGVyc2NoYXAgUmlqbnZhbGxlaSAtIGFscyBjb2RlCgpEaXQgaXMgZGUgKiplbmlnZSBicm9uIHZhbiB3YWFyaGVpZCoqIHZvb3IgZGUgY29uZmlndXJhdGllIHZhbiBSMSwgUjIgZW4gUjMuCldpanppZ2luZ2VuIGdhYW4gYWx0aWpkIHpvOgoKMS4gUGFzIGRlIFlBTUwtYmVzdGFuZGVuIGFhbiAobm9vaXQgbWV0IGRlIGhhbmQgb3AgZGUgcm91dGVyISkuCjIuIGBnaXQgYWRkYCArIGBnaXQgY29tbWl0IC1tICJkdWlkZWxpamtlIG9tc2NocmlqdmluZyJgCjMuIGBpYWMgcGxhbmAgLSBjb250cm9sZWVyIHdhdCBlciBnYWF0IHZlcmFuZGVyZW4KNC4gYGlhYyBhcHBseWAgLSB2b2VyIGhldCBkb29yCgp8IEJlc3RhbmQgfCBJbmhvdWQgfAp8LS0tfC0tLXwKfCBncm9lcC55YW1sIHwgaW5zdGVsbGluZ2VuIHZvb3IgYWxsZSByb3V0ZXJzIHwKfCBhcHBhcmF0ZW4vUjEueWFtbCAuLi4gfCBpbnN0ZWxsaW5nZW4gcGVyIHJvdXRlciB8Cnwgc2phYmxvbmVuL3JvdXRlci5qMiB8IHNqYWJsb29uIHZvb3IgZGUgdm9sbGVkaWdlIGNvbmZpZ3VyYXRpZSB8CgpWZWxkZW4gcGVyIGludGVyZmFjZTogYGJlc2NocmlqdmluZ2AsIGBpcGAgKGFkcmVzL3ByZWZpeCksIGBvc3BmYCAodHJ1ZSwgcGFzc2llZiBvZiB3ZWdsYXRlbiksIGBvc3BmX2Nvc3RgIChvcHRpb25lZWwpLgpTdGF0aXNjaGUgcm91dGU6IGBzdGF0aXNjaGVfcm91dGVzOiBbe25hYXI6IDEwLjAuMC4wLzgsIHZpYTogMTAuNTMuMzEuMX1dYC4KRWVuIGludGVyZmFjZSBkaWUgbmlldCBpbiBoZXQgYmVzdGFuZCBzdGFhdCwgd29yZHQgdWl0Z2VzY2hha2VsZC4K\
+          \ | base64 -d > README.md\n      echo IyBJbnN0ZWxsaW5nZW4gZGllIHZvb3IgQUxMRSByb3V0ZXJzIHZhbiBXYXRlcnNjaGFwIFJpam52YWxsZWkgZ2VsZGVuCmRvbWVpbjogcmlqbnZhbGxlaS5sb2NhbApiYW5uZXI6IEFsbGVlbiBiZXZvZWdkIHBlcnNvbmVlbCB2YW4gV2F0ZXJzY2hhcCBSaWpudmFsbGVpIC0gYmVoZWVyZCBtZXQgSWFDCm50cF9zZXJ2ZXI6IDEwLjUzLjMwLjUKYmVoZWVyYWNjb3VudDogaWFjCmJlaGVlcm5ldHdlcms6IDEwLjUzLjMwLjAvMjQgICAgICAgICMgYWxsZWVuIHZhbmFmIGhpZXIgbWFnIGplIGlubG9nZ2VuIChBQ0wgQkVIRUVSIG9wIHZ0eSkKc3NoX3NsZXV0ZWxfaGFzaDogREFCQTg5RTMzNThCREQ4RERDRTI5MkY0OEVEMkVFNEUgICAjIHNsZXV0ZWwgdmFuIGhldCBiZWhlZXJhY2NvdW50Cg==\
+          \ | base64 -d > groep.yaml\n      echo aG9zdG5hbWU6IFIxCmxvb3BiYWNrOiAxMC41My4zOS4xICAgICAgICAgICMgYmVoZWVyYWRyZXMKaW50ZXJmYWNlczoKICBFdGhlcm5ldDAvMDoKICAgIGJlc2NocmlqdmluZzogYmVoZWVybmV0d2VyawogICAgaXA6IDEwLjUzLjMwLjEvMjQKICAgIG9zcGY6IHBhc3NpZWYKICBFdGhlcm5ldDAvMToKICAgIGJlc2NocmlqdmluZzogbmFhciBSMgogICAgaXA6IDEwLjUzLjMxLjEvMzAKICAgIG9zcGY6IHRydWUKc3RhdGlzY2hlX3JvdXRlczogW10K\
+          \ | base64 -d > apparaten/R1.yaml\n      echo aG9zdG5hbWU6IFIyCmxvb3BiYWNrOiAxMC41My4zOS4yCmludGVyZmFjZXM6CiAgRXRoZXJuZXQwLzA6CiAgICBiZXNjaHJpanZpbmc6IG5hYXIgUjEKICAgIGlwOiAxMC41My4zMS4yLzMwCiAgICBvc3BmOiB0cnVlCiAgRXRoZXJuZXQwLzE6CiAgICBiZXNjaHJpanZpbmc6IG5hYXIgUjMKICAgIGlwOiAxMC41My4zMS41LzMwCiAgICBvc3BmOiB0cnVlCiAgRXRoZXJuZXQwLzI6CiAgICBiZXNjaHJpanZpbmc6IExBTiB6dWl2ZXJpbmdzaW5zdGFsbGF0aWUKICAgIGlwOiAxMC41My4zMi4xLzI0CiAgICBvc3BmOiBwYXNzaWVmCnN0YXRpc2NoZV9yb3V0ZXM6IFtdCg==\
+          \ | base64 -d > apparaten/R2.yaml\n      echo aG9zdG5hbWU6IFIzCmxvb3BiYWNrOiAxMC41My4zOS4zCmludGVyZmFjZXM6CiAgRXRoZXJuZXQwLzA6CiAgICBiZXNjaHJpanZpbmc6IG5hYXIgUjIKICAgIGlwOiAxMC41My4zMS42LzMwCiAgICBvc3BmOiB0cnVlCnN0YXRpc2NoZV9yb3V0ZXM6IFtdCg==\
+          \ | base64 -d > apparaten/R3.yaml\n      echo eyMgU2phYmxvb24gdm9vciBlZW4gVk9MTEVESUdFIHJvdXRlcmNvbmZpZ3VyYXRpZSAoQ2lzY28gSU9MLCBJT1MgWEUgMTcpLgogICBBbGxlcyB3YXQgaGllciBuaWV0IGluIHN0YWF0LCB2ZXJkd2lqbnQgYmlqICdpYWMgYXBwbHknIHZhbiBkZSByb3V0ZXIgKGRlY2xhcmF0aWVmKS4KICAgVmFyaWFiZWxlbjogZ3JvZXAuKiB1aXQgZ3JvZXAueWFtbCwgZGUgcmVzdCB1aXQgYXBwYXJhdGVuLzxyb3V0ZXI+LnlhbWwgI30KdmVyc2lvbiAxNy4xOApzZXJ2aWNlIHRpbWVzdGFtcHMgZGVidWcgZGF0ZXRpbWUgbXNlYwpzZXJ2aWNlIHRpbWVzdGFtcHMgbG9nIGRhdGV0aW1lIG1zZWMKaG9zdG5hbWUge3sgaG9zdG5hbWUgfX0KYm9vdC1zdGFydC1tYXJrZXIKYm9vdC1lbmQtbWFya2VyCm5vIGFhYSBuZXctbW9kZWwKaXAgZG9tYWluIG5hbWUge3sgZ3JvZXAuZG9tZWluIH19CmlwIGNlZgpsb2dpbiBvbi1zdWNjZXNzIGxvZwpubyBpcHY2IGNlZgptZW1vcnkgZnJlZSBsb3ctd2F0ZXJtYXJrIHByb2Nlc3NvciA3OTg2NgpmaWxlIHByb21wdCBxdWlldApzcGFubmluZy10cmVlIG1vZGUgcmFwaWQtcHZzdAp1c2VybmFtZSB7eyBncm9lcC5iZWhlZXJhY2NvdW50IH19IHByaXZpbGVnZSAxNQppbnRlcmZhY2UgTG9vcGJhY2swCiBkZXNjcmlwdGlvbiBiZWhlZXJhZHJlcwogaXAgYWRkcmVzcyB7eyBsb29wYmFjayB9fSAyNTUuMjU1LjI1NS4yNTUKIGlwIG9zcGYgMSBhcmVhIDAKeyUgZm9yIG5hYW0gaW4gWyJFdGhlcm5ldDAvMCIsICJFdGhlcm5ldDAvMSIsICJFdGhlcm5ldDAvMiIsICJFdGhlcm5ldDAvMyJdICV9CnslIHNldCBpID0gaW50ZXJmYWNlcy5nZXQobmFhbSkgJX0KaW50ZXJmYWNlIHt7IG5hYW0gfX0KeyUgaWYgaSAlfQp7JSBpZiBpLmdldCgnYmVzY2hyaWp2aW5nJykgJX0KIGRlc2NyaXB0aW9uIHt7IGkuYmVzY2hyaWp2aW5nIH19CnslIGVuZGlmICV9CiBpcCBhZGRyZXNzIHt7IGkuaXAgfCBhZHJlcyB9fSB7eyBpLmlwIHwgbWFza2VyIH19CnslIGlmIGkuZ2V0KCdvc3BmJykgJX0KIGlwIG9zcGYgMSBhcmVhIDAKeyUgZW5kaWYgJX0KeyUgaWYgaS5nZXQoJ29zcGZfY29zdCcpICV9CiBpcCBvc3BmIGNvc3Qge3sgaS5vc3BmX2Nvc3QgfX0KeyUgZW5kaWYgJX0KeyUgZWxzZSAlfQogbm8gaXAgYWRkcmVzcwogc2h1dGRvd24KeyUgZW5kaWYgJX0KeyUgZW5kZm9yICV9CnJvdXRlciBvc3BmIDEKIHJvdXRlci1pZCB7eyBsb29wYmFjayB9fQp7JSBmb3IgbmFhbSwgaSBpbiBpbnRlcmZhY2VzLml0ZW1zKCkgaWYgaS5nZXQoJ29zcGYnKSA9PSAicGFzc2llZiIgJX0KIHBhc3NpdmUtaW50ZXJmYWNlIHt7IG5hYW0gfX0KeyUgZW5kZm9yICV9CmlwIGZvcndhcmQtcHJvdG9jb2wgbmQKbm8gaXAgaHR0cCBzZXJ2ZXIKbm8gaXAgaHR0cCBzZWN1cmUtc2VydmVyCnslIGZvciByIGluIHN0YXRpc2NoZV9yb3V0ZXMgJX0KaXAgcm91dGUge3sgci5uYWFyIHwgYWRyZXMgfX0ge3sgci5uYWFyIHwgbWFza2VyIH19IHt7IHIudmlhIH19CnslIGVuZGZvciAlfQppcCBzc2ggYnVsay1tb2RlIDEzMTA3MgppcCBzc2ggcHVia2V5LWNoYWluCiB1c2VybmFtZSB7eyBncm9lcC5iZWhlZXJhY2NvdW50IH19CiAga2V5LWhhc2ggc3NoLXJzYSB7eyBncm9lcC5zc2hfc2xldXRlbF9oYXNoIH19CmlwIGFjY2Vzcy1saXN0IHN0YW5kYXJkIEJFSEVFUgogMTAgcGVybWl0IHt7IGdyb2VwLmJlaGVlcm5ldHdlcmsgfCBhZHJlcyB9fSB7eyBncm9lcC5iZWhlZXJuZXR3ZXJrIHwgd2lsZGNhcmQgfX0Kbm8gbG9nZ2luZyBidHJhY2UKY29udHJvbC1wbGFuZQpiYW5uZXIgbG9naW4ge3sgZXR4IH19e3sgZ3JvZXAuYmFubmVyIH19e3sgZXR4IH19CmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIHByaXZpbGVnZSBsZXZlbCAxNQogYWN0aXZhdGlvbi1jaGFyYWN0ZXIgMTMKIGxvZ2dpbmcgc3luY2hyb25vdXMKbGluZSBhdXggMAogYWN0aXZhdGlvbi1jaGFyYWN0ZXIgMTMKbGluZSB2dHkgMCA0CiBhY2Nlc3MtY2xhc3MgQkVIRUVSIGluCiBhY3RpdmF0aW9uLWNoYXJhY3RlciAxMwogbG9naW4gbG9jYWwKIHRyYW5zcG9ydCBpbnB1dCBzc2gKbnRwIHNlcnZlciB7eyBncm9lcC5udHBfc2VydmVyIH19CmVuZAo=\
+          \ | base64 -d > sjablonen/router.j2\n      git add -A\n      GIT_AUTHOR_NAME='Sanne\
+          \ de Vries' GIT_AUTHOR_EMAIL='sanne@rijnvallei.local' GIT_AUTHOR_DATE='2026-11-02T10:15:00'\
+          \ GIT_COMMITTER_NAME='Sanne de Vries' GIT_COMMITTER_EMAIL='sanne@rijnvallei.local'\
+          \ GIT_COMMITTER_DATE='2026-11-02T10:15:00' git commit -q -m 'Eerste versie:\
+          \ R1, R2 en R3 als code'\n      echo IyBOZXR3ZXJrIFdhdGVyc2NoYXAgUmlqbnZhbGxlaSAtIGFscyBjb2RlCgpEaXQgaXMgZGUgKiplbmlnZSBicm9uIHZhbiB3YWFyaGVpZCoqIHZvb3IgZGUgY29uZmlndXJhdGllIHZhbiBSMSwgUjIgZW4gUjMuCldpanppZ2luZ2VuIGdhYW4gYWx0aWpkIHpvOgoKMS4gUGFzIGRlIFlBTUwtYmVzdGFuZGVuIGFhbiAobm9vaXQgbWV0IGRlIGhhbmQgb3AgZGUgcm91dGVyISkuCjIuIGBnaXQgYWRkYCArIGBnaXQgY29tbWl0IC1tICJkdWlkZWxpamtlIG9tc2NocmlqdmluZyJgCjMuIGBpYWMgcGxhbmAgLSBjb250cm9sZWVyIHdhdCBlciBnYWF0IHZlcmFuZGVyZW4KNC4gYGlhYyBhcHBseWAgLSB2b2VyIGhldCBkb29yCgp8IEJlc3RhbmQgfCBJbmhvdWQgfAp8LS0tfC0tLXwKfCBncm9lcC55YW1sIHwgaW5zdGVsbGluZ2VuIHZvb3IgYWxsZSByb3V0ZXJzIHwKfCBhcHBhcmF0ZW4vUjEueWFtbCAuLi4gfCBpbnN0ZWxsaW5nZW4gcGVyIHJvdXRlciB8Cnwgc2phYmxvbmVuL3JvdXRlci5qMiB8IHNqYWJsb29uIHZvb3IgZGUgdm9sbGVkaWdlIGNvbmZpZ3VyYXRpZSB8CgpWZWxkZW4gcGVyIGludGVyZmFjZTogYGJlc2NocmlqdmluZ2AsIGBpcGAgKGFkcmVzL3ByZWZpeCksIGBvc3BmYCAodHJ1ZSwgcGFzc2llZiBvZiB3ZWdsYXRlbiksIGBvc3BmX2Nvc3RgIChvcHRpb25lZWwpLgpTdGF0aXNjaGUgcm91dGU6IGBzdGF0aXNjaGVfcm91dGVzOiBbe25hYXI6IDEwLjAuMC4wLzgsIHZpYTogMTAuNTMuMzEuMX1dYC4KRWVuIGludGVyZmFjZSBkaWUgbmlldCBpbiBoZXQgYmVzdGFuZCBzdGFhdCwgd29yZHQgdWl0Z2VzY2hha2VsZC4K\
+          \ | base64 -d > README.md\n      echo IyBJbnN0ZWxsaW5nZW4gZGllIHZvb3IgQUxMRSByb3V0ZXJzIHZhbiBXYXRlcnNjaGFwIFJpam52YWxsZWkgZ2VsZGVuCmRvbWVpbjogcmlqbnZhbGxlaS5sb2NhbApiYW5uZXI6IEFsbGVlbiBiZXZvZWdkIHBlcnNvbmVlbCB2YW4gV2F0ZXJzY2hhcCBSaWpudmFsbGVpIC0gYmVoZWVyZCBtZXQgSWFDCm50cF9zZXJ2ZXI6IDEwLjUzLjMwLjUKYmVoZWVyYWNjb3VudDogaWFjCmJlaGVlcm5ldHdlcms6IDEwLjUzLjMwLjAvMjQgICAgICAgICMgYWxsZWVuIHZhbmFmIGhpZXIgbWFnIGplIGlubG9nZ2VuIChBQ0wgQkVIRUVSIG9wIHZ0eSkKc3NoX3NsZXV0ZWxfaGFzaDogREFCQTg5RTMzNThCREQ4RERDRTI5MkY0OEVEMkVFNEUgICAjIHNsZXV0ZWwgdmFuIGhldCBiZWhlZXJhY2NvdW50Cg==\
+          \ | base64 -d > groep.yaml\n      echo aG9zdG5hbWU6IFIxCmxvb3BiYWNrOiAxMC41My4zOS4xICAgICAgICAgICMgYmVoZWVyYWRyZXMKaW50ZXJmYWNlczoKICBFdGhlcm5ldDAvMDoKICAgIGJlc2NocmlqdmluZzogYmVoZWVybmV0d2VyawogICAgaXA6IDEwLjUzLjMwLjEvMjQKICAgIG9zcGY6IHBhc3NpZWYKICBFdGhlcm5ldDAvMToKICAgIGJlc2NocmlqdmluZzogbmFhciBSMgogICAgaXA6IDEwLjUzLjMxLjEvMzAKICAgIG9zcGY6IHRydWUKc3RhdGlzY2hlX3JvdXRlczogW10K\
+          \ | base64 -d > apparaten/R1.yaml\n      echo aG9zdG5hbWU6IFIyCmxvb3BiYWNrOiAxMC41My4zOS4yCmludGVyZmFjZXM6CiAgRXRoZXJuZXQwLzA6CiAgICBiZXNjaHJpanZpbmc6IG5hYXIgUjEKICAgIGlwOiAxMC41My4zMS4yLzMwCiAgICBvc3BmOiB0cnVlCiAgRXRoZXJuZXQwLzE6CiAgICBiZXNjaHJpanZpbmc6IG5hYXIgUjMKICAgIGlwOiAxMC41My4zMS41LzMwCiAgICBvc3BmOiB0cnVlCiAgRXRoZXJuZXQwLzI6CiAgICBiZXNjaHJpanZpbmc6IExBTiB6dWl2ZXJpbmdzaW5zdGFsbGF0aWUKICAgIGlwOiAxMC41My4zMi4xLzI0CiAgICBvc3BmOiBwYXNzaWVmCnN0YXRpc2NoZV9yb3V0ZXM6IFtdCg==\
+          \ | base64 -d > apparaten/R2.yaml\n      echo aG9zdG5hbWU6IFIzCmxvb3BiYWNrOiAxMC41My4zOS4zCmludGVyZmFjZXM6CiAgRXRoZXJuZXQwLzA6CiAgICBiZXNjaHJpanZpbmc6IG5hYXIgUjIKICAgIGlwOiAxMC41My4zMS42LzMwCiAgICBvc3BmOiB0cnVlCiAgRXRoZXJuZXQwLzE6CiAgICBiZXNjaHJpanZpbmc6IExBTiBnZW1hYWwgRGUgS29sawogICAgaXA6IDEwLjUzLjMzLjEvMjQKICAgIG9zcGY6IHBhc3NpZWYKc3RhdGlzY2hlX3JvdXRlczogW10K\
+          \ | base64 -d > apparaten/R3.yaml\n      echo eyMgU2phYmxvb24gdm9vciBlZW4gVk9MTEVESUdFIHJvdXRlcmNvbmZpZ3VyYXRpZSAoQ2lzY28gSU9MLCBJT1MgWEUgMTcpLgogICBBbGxlcyB3YXQgaGllciBuaWV0IGluIHN0YWF0LCB2ZXJkd2lqbnQgYmlqICdpYWMgYXBwbHknIHZhbiBkZSByb3V0ZXIgKGRlY2xhcmF0aWVmKS4KICAgVmFyaWFiZWxlbjogZ3JvZXAuKiB1aXQgZ3JvZXAueWFtbCwgZGUgcmVzdCB1aXQgYXBwYXJhdGVuLzxyb3V0ZXI+LnlhbWwgI30KdmVyc2lvbiAxNy4xOApzZXJ2aWNlIHRpbWVzdGFtcHMgZGVidWcgZGF0ZXRpbWUgbXNlYwpzZXJ2aWNlIHRpbWVzdGFtcHMgbG9nIGRhdGV0aW1lIG1zZWMKaG9zdG5hbWUge3sgaG9zdG5hbWUgfX0KYm9vdC1zdGFydC1tYXJrZXIKYm9vdC1lbmQtbWFya2VyCm5vIGFhYSBuZXctbW9kZWwKaXAgZG9tYWluIG5hbWUge3sgZ3JvZXAuZG9tZWluIH19CmlwIGNlZgpsb2dpbiBvbi1zdWNjZXNzIGxvZwpubyBpcHY2IGNlZgptZW1vcnkgZnJlZSBsb3ctd2F0ZXJtYXJrIHByb2Nlc3NvciA3OTg2NgpmaWxlIHByb21wdCBxdWlldApzcGFubmluZy10cmVlIG1vZGUgcmFwaWQtcHZzdAp1c2VybmFtZSB7eyBncm9lcC5iZWhlZXJhY2NvdW50IH19IHByaXZpbGVnZSAxNQppbnRlcmZhY2UgTG9vcGJhY2swCiBkZXNjcmlwdGlvbiBiZWhlZXJhZHJlcwogaXAgYWRkcmVzcyB7eyBsb29wYmFjayB9fSAyNTUuMjU1LjI1NS4yNTUKIGlwIG9zcGYgMSBhcmVhIDAKeyUgZm9yIG5hYW0gaW4gWyJFdGhlcm5ldDAvMCIsICJFdGhlcm5ldDAvMSIsICJFdGhlcm5ldDAvMiIsICJFdGhlcm5ldDAvMyJdICV9CnslIHNldCBpID0gaW50ZXJmYWNlcy5nZXQobmFhbSkgJX0KaW50ZXJmYWNlIHt7IG5hYW0gfX0KeyUgaWYgaSAlfQp7JSBpZiBpLmdldCgnYmVzY2hyaWp2aW5nJykgJX0KIGRlc2NyaXB0aW9uIHt7IGkuYmVzY2hyaWp2aW5nIH19CnslIGVuZGlmICV9CiBpcCBhZGRyZXNzIHt7IGkuaXAgfCBhZHJlcyB9fSB7eyBpLmlwIHwgbWFza2VyIH19CnslIGlmIGkuZ2V0KCdvc3BmJykgJX0KIGlwIG9zcGYgMSBhcmVhIDAKeyUgZW5kaWYgJX0KeyUgaWYgaS5nZXQoJ29zcGZfY29zdCcpICV9CiBpcCBvc3BmIGNvc3Qge3sgaS5vc3BmX2Nvc3QgfX0KeyUgZW5kaWYgJX0KeyUgZWxzZSAlfQogbm8gaXAgYWRkcmVzcwogc2h1dGRvd24KeyUgZW5kaWYgJX0KeyUgZW5kZm9yICV9CnJvdXRlciBvc3BmIDEKIHJvdXRlci1pZCB7eyBsb29wYmFjayB9fQp7JSBmb3IgbmFhbSwgaSBpbiBpbnRlcmZhY2VzLml0ZW1zKCkgaWYgaS5nZXQoJ29zcGYnKSA9PSAicGFzc2llZiIgJX0KIHBhc3NpdmUtaW50ZXJmYWNlIHt7IG5hYW0gfX0KeyUgZW5kZm9yICV9CmlwIGZvcndhcmQtcHJvdG9jb2wgbmQKbm8gaXAgaHR0cCBzZXJ2ZXIKbm8gaXAgaHR0cCBzZWN1cmUtc2VydmVyCnslIGZvciByIGluIHN0YXRpc2NoZV9yb3V0ZXMgJX0KaXAgcm91dGUge3sgci5uYWFyIHwgYWRyZXMgfX0ge3sgci5uYWFyIHwgbWFza2VyIH19IHt7IHIudmlhIH19CnslIGVuZGZvciAlfQppcCBzc2ggYnVsay1tb2RlIDEzMTA3MgppcCBzc2ggcHVia2V5LWNoYWluCiB1c2VybmFtZSB7eyBncm9lcC5iZWhlZXJhY2NvdW50IH19CiAga2V5LWhhc2ggc3NoLXJzYSB7eyBncm9lcC5zc2hfc2xldXRlbF9oYXNoIH19CmlwIGFjY2Vzcy1saXN0IHN0YW5kYXJkIEJFSEVFUgogMTAgcGVybWl0IHt7IGdyb2VwLmJlaGVlcm5ldHdlcmsgfCBhZHJlcyB9fSB7eyBncm9lcC5iZWhlZXJuZXR3ZXJrIHwgd2lsZGNhcmQgfX0Kbm8gbG9nZ2luZyBidHJhY2UKY29udHJvbC1wbGFuZQpiYW5uZXIgbG9naW4ge3sgZXR4IH19e3sgZ3JvZXAuYmFubmVyIH19e3sgZXR4IH19CmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIHByaXZpbGVnZSBsZXZlbCAxNQogYWN0aXZhdGlvbi1jaGFyYWN0ZXIgMTMKIGxvZ2dpbmcgc3luY2hyb25vdXMKbGluZSBhdXggMAogYWN0aXZhdGlvbi1jaGFyYWN0ZXIgMTMKbGluZSB2dHkgMCA0CiBhY2Nlc3MtY2xhc3MgQkVIRUVSIGluCiBhY3RpdmF0aW9uLWNoYXJhY3RlciAxMwogbG9naW4gbG9jYWwKIHRyYW5zcG9ydCBpbnB1dCBzc2gKbnRwIHNlcnZlciB7eyBncm9lcC5udHBfc2VydmVyIH19CmVuZAo=\
+          \ | base64 -d > sjablonen/router.j2\n      git add -A\n      GIT_AUTHOR_NAME='Sanne\
+          \ de Vries' GIT_AUTHOR_EMAIL='sanne@rijnvallei.local' GIT_AUTHOR_DATE='2026-11-20T14:02:00'\
+          \ GIT_COMMITTER_NAME='Sanne de Vries' GIT_COMMITTER_EMAIL='sanne@rijnvallei.local'\
+          \ GIT_COMMITTER_DATE='2026-11-20T14:02:00' git commit -q -m 'R3: LAN gemaal\
+          \ De Kolk toegevoegd'\n      echo IyBOZXR3ZXJrIFdhdGVyc2NoYXAgUmlqbnZhbGxlaSAtIGFscyBjb2RlCgpEaXQgaXMgZGUgKiplbmlnZSBicm9uIHZhbiB3YWFyaGVpZCoqIHZvb3IgZGUgY29uZmlndXJhdGllIHZhbiBSMSwgUjIgZW4gUjMuCldpanppZ2luZ2VuIGdhYW4gYWx0aWpkIHpvOgoKMS4gUGFzIGRlIFlBTUwtYmVzdGFuZGVuIGFhbiAobm9vaXQgbWV0IGRlIGhhbmQgb3AgZGUgcm91dGVyISkuCjIuIGBnaXQgYWRkYCArIGBnaXQgY29tbWl0IC1tICJkdWlkZWxpamtlIG9tc2NocmlqdmluZyJgCjMuIGBpYWMgcGxhbmAgLSBjb250cm9sZWVyIHdhdCBlciBnYWF0IHZlcmFuZGVyZW4KNC4gYGlhYyBhcHBseWAgLSB2b2VyIGhldCBkb29yCgp8IEJlc3RhbmQgfCBJbmhvdWQgfAp8LS0tfC0tLXwKfCBncm9lcC55YW1sIHwgaW5zdGVsbGluZ2VuIHZvb3IgYWxsZSByb3V0ZXJzIHwKfCBhcHBhcmF0ZW4vUjEueWFtbCAuLi4gfCBpbnN0ZWxsaW5nZW4gcGVyIHJvdXRlciB8Cnwgc2phYmxvbmVuL3JvdXRlci5qMiB8IHNqYWJsb29uIHZvb3IgZGUgdm9sbGVkaWdlIGNvbmZpZ3VyYXRpZSB8CgpWZWxkZW4gcGVyIGludGVyZmFjZTogYGJlc2NocmlqdmluZ2AsIGBpcGAgKGFkcmVzL3ByZWZpeCksIGBvc3BmYCAodHJ1ZSwgcGFzc2llZiBvZiB3ZWdsYXRlbiksIGBvc3BmX2Nvc3RgIChvcHRpb25lZWwpLgpTdGF0aXNjaGUgcm91dGU6IGBzdGF0aXNjaGVfcm91dGVzOiBbe25hYXI6IDEwLjAuMC4wLzgsIHZpYTogMTAuNTMuMzEuMX1dYC4KRWVuIGludGVyZmFjZSBkaWUgbmlldCBpbiBoZXQgYmVzdGFuZCBzdGFhdCwgd29yZHQgdWl0Z2VzY2hha2VsZC4K\
+          \ | base64 -d > README.md\n      echo IyBJbnN0ZWxsaW5nZW4gZGllIHZvb3IgQUxMRSByb3V0ZXJzIHZhbiBXYXRlcnNjaGFwIFJpam52YWxsZWkgZ2VsZGVuCmRvbWVpbjogcmlqbnZhbGxlaS5sb2NhbApiYW5uZXI6IEFsbGVlbiBiZXZvZWdkIHBlcnNvbmVlbCB2YW4gV2F0ZXJzY2hhcCBSaWpudmFsbGVpIC0gYmVoZWVyZCBtZXQgSWFDCm50cF9zZXJ2ZXI6IDEwLjUzLjMwLjEwCmJlaGVlcmFjY291bnQ6IGlhYwpiZWhlZXJuZXR3ZXJrOiAxMC41My4zMC4wLzI0ICAgICAgICAjIGFsbGVlbiB2YW5hZiBoaWVyIG1hZyBqZSBpbmxvZ2dlbiAoQUNMIEJFSEVFUiBvcCB2dHkpCnNzaF9zbGV1dGVsX2hhc2g6IERBQkE4OUUzMzU4QkREOEREQ0UyOTJGNDhFRDJFRTRFICAgIyBzbGV1dGVsIHZhbiBoZXQgYmVoZWVyYWNjb3VudAo=\
+          \ | base64 -d > groep.yaml\n      echo aG9zdG5hbWU6IFIxCmxvb3BiYWNrOiAxMC41My4zOS4xICAgICAgICAgICMgYmVoZWVyYWRyZXMKaW50ZXJmYWNlczoKICBFdGhlcm5ldDAvMDoKICAgIGJlc2NocmlqdmluZzogYmVoZWVybmV0d2VyawogICAgaXA6IDEwLjUzLjMwLjEvMjQKICAgIG9zcGY6IHBhc3NpZWYKICBFdGhlcm5ldDAvMToKICAgIGJlc2NocmlqdmluZzogbmFhciBSMgogICAgaXA6IDEwLjUzLjMxLjEvMzAKICAgIG9zcGY6IHRydWUKc3RhdGlzY2hlX3JvdXRlczogW10K\
+          \ | base64 -d > apparaten/R1.yaml\n      echo aG9zdG5hbWU6IFIyCmxvb3BiYWNrOiAxMC41My4zOS4yCmludGVyZmFjZXM6CiAgRXRoZXJuZXQwLzA6CiAgICBiZXNjaHJpanZpbmc6IG5hYXIgUjEKICAgIGlwOiAxMC41My4zMS4yLzMwCiAgICBvc3BmOiB0cnVlCiAgRXRoZXJuZXQwLzE6CiAgICBiZXNjaHJpanZpbmc6IG5hYXIgUjMKICAgIGlwOiAxMC41My4zMS41LzMwCiAgICBvc3BmOiB0cnVlCiAgRXRoZXJuZXQwLzI6CiAgICBiZXNjaHJpanZpbmc6IExBTiB6dWl2ZXJpbmdzaW5zdGFsbGF0aWUKICAgIGlwOiAxMC41My4zMi4xLzI0CiAgICBvc3BmOiBwYXNzaWVmCnN0YXRpc2NoZV9yb3V0ZXM6IFtdCg==\
+          \ | base64 -d > apparaten/R2.yaml\n      echo aG9zdG5hbWU6IFIzCmxvb3BiYWNrOiAxMC41My4zOS4zCmludGVyZmFjZXM6CiAgRXRoZXJuZXQwLzA6CiAgICBiZXNjaHJpanZpbmc6IG5hYXIgUjIKICAgIGlwOiAxMC41My4zMS42LzMwCiAgICBvc3BmOiB0cnVlCiAgRXRoZXJuZXQwLzE6CiAgICBiZXNjaHJpanZpbmc6IExBTiBnZW1hYWwgRGUgS29sawogICAgaXA6IDEwLjUzLjMzLjEvMjQKICAgIG9zcGY6IHBhc3NpZWYKc3RhdGlzY2hlX3JvdXRlczogW10K\
+          \ | base64 -d > apparaten/R3.yaml\n      echo eyMgU2phYmxvb24gdm9vciBlZW4gVk9MTEVESUdFIHJvdXRlcmNvbmZpZ3VyYXRpZSAoQ2lzY28gSU9MLCBJT1MgWEUgMTcpLgogICBBbGxlcyB3YXQgaGllciBuaWV0IGluIHN0YWF0LCB2ZXJkd2lqbnQgYmlqICdpYWMgYXBwbHknIHZhbiBkZSByb3V0ZXIgKGRlY2xhcmF0aWVmKS4KICAgVmFyaWFiZWxlbjogZ3JvZXAuKiB1aXQgZ3JvZXAueWFtbCwgZGUgcmVzdCB1aXQgYXBwYXJhdGVuLzxyb3V0ZXI+LnlhbWwgI30KdmVyc2lvbiAxNy4xOApzZXJ2aWNlIHRpbWVzdGFtcHMgZGVidWcgZGF0ZXRpbWUgbXNlYwpzZXJ2aWNlIHRpbWVzdGFtcHMgbG9nIGRhdGV0aW1lIG1zZWMKaG9zdG5hbWUge3sgaG9zdG5hbWUgfX0KYm9vdC1zdGFydC1tYXJrZXIKYm9vdC1lbmQtbWFya2VyCm5vIGFhYSBuZXctbW9kZWwKaXAgZG9tYWluIG5hbWUge3sgZ3JvZXAuZG9tZWluIH19CmlwIGNlZgpsb2dpbiBvbi1zdWNjZXNzIGxvZwpubyBpcHY2IGNlZgptZW1vcnkgZnJlZSBsb3ctd2F0ZXJtYXJrIHByb2Nlc3NvciA3OTg2NgpmaWxlIHByb21wdCBxdWlldApzcGFubmluZy10cmVlIG1vZGUgcmFwaWQtcHZzdAp1c2VybmFtZSB7eyBncm9lcC5iZWhlZXJhY2NvdW50IH19IHByaXZpbGVnZSAxNQppbnRlcmZhY2UgTG9vcGJhY2swCiBkZXNjcmlwdGlvbiBiZWhlZXJhZHJlcwogaXAgYWRkcmVzcyB7eyBsb29wYmFjayB9fSAyNTUuMjU1LjI1NS4yNTUKIGlwIG9zcGYgMSBhcmVhIDAKeyUgZm9yIG5hYW0gaW4gWyJFdGhlcm5ldDAvMCIsICJFdGhlcm5ldDAvMSIsICJFdGhlcm5ldDAvMiIsICJFdGhlcm5ldDAvMyJdICV9CnslIHNldCBpID0gaW50ZXJmYWNlcy5nZXQobmFhbSkgJX0KaW50ZXJmYWNlIHt7IG5hYW0gfX0KeyUgaWYgaSAlfQp7JSBpZiBpLmdldCgnYmVzY2hyaWp2aW5nJykgJX0KIGRlc2NyaXB0aW9uIHt7IGkuYmVzY2hyaWp2aW5nIH19CnslIGVuZGlmICV9CiBpcCBhZGRyZXNzIHt7IGkuaXAgfCBhZHJlcyB9fSB7eyBpLmlwIHwgbWFza2VyIH19CnslIGlmIGkuZ2V0KCdvc3BmJykgJX0KIGlwIG9zcGYgMSBhcmVhIDAKeyUgZW5kaWYgJX0KeyUgaWYgaS5nZXQoJ29zcGZfY29zdCcpICV9CiBpcCBvc3BmIGNvc3Qge3sgaS5vc3BmX2Nvc3QgfX0KeyUgZW5kaWYgJX0KeyUgZWxzZSAlfQogbm8gaXAgYWRkcmVzcwogc2h1dGRvd24KeyUgZW5kaWYgJX0KeyUgZW5kZm9yICV9CnJvdXRlciBvc3BmIDEKIHJvdXRlci1pZCB7eyBsb29wYmFjayB9fQp7JSBmb3IgbmFhbSwgaSBpbiBpbnRlcmZhY2VzLml0ZW1zKCkgaWYgaS5nZXQoJ29zcGYnKSA9PSAicGFzc2llZiIgJX0KIHBhc3NpdmUtaW50ZXJmYWNlIHt7IG5hYW0gfX0KeyUgZW5kZm9yICV9CmlwIGZvcndhcmQtcHJvdG9jb2wgbmQKbm8gaXAgaHR0cCBzZXJ2ZXIKbm8gaXAgaHR0cCBzZWN1cmUtc2VydmVyCnslIGZvciByIGluIHN0YXRpc2NoZV9yb3V0ZXMgJX0KaXAgcm91dGUge3sgci5uYWFyIHwgYWRyZXMgfX0ge3sgci5uYWFyIHwgbWFza2VyIH19IHt7IHIudmlhIH19CnslIGVuZGZvciAlfQppcCBzc2ggYnVsay1tb2RlIDEzMTA3MgppcCBzc2ggcHVia2V5LWNoYWluCiB1c2VybmFtZSB7eyBncm9lcC5iZWhlZXJhY2NvdW50IH19CiAga2V5LWhhc2ggc3NoLXJzYSB7eyBncm9lcC5zc2hfc2xldXRlbF9oYXNoIH19CmlwIGFjY2Vzcy1saXN0IHN0YW5kYXJkIEJFSEVFUgogMTAgcGVybWl0IHt7IGdyb2VwLmJlaGVlcm5ldHdlcmsgfCBhZHJlcyB9fSB7eyBncm9lcC5iZWhlZXJuZXR3ZXJrIHwgd2lsZGNhcmQgfX0Kbm8gbG9nZ2luZyBidHJhY2UKY29udHJvbC1wbGFuZQpiYW5uZXIgbG9naW4ge3sgZXR4IH19e3sgZ3JvZXAuYmFubmVyIH19e3sgZXR4IH19CmxpbmUgY29uIDAKIGV4ZWMtdGltZW91dCAwIDAKIHByaXZpbGVnZSBsZXZlbCAxNQogYWN0aXZhdGlvbi1jaGFyYWN0ZXIgMTMKIGxvZ2dpbmcgc3luY2hyb25vdXMKbGluZSBhdXggMAogYWN0aXZhdGlvbi1jaGFyYWN0ZXIgMTMKbGluZSB2dHkgMCA0CiBhY2Nlc3MtY2xhc3MgQkVIRUVSIGluCiBhY3RpdmF0aW9uLWNoYXJhY3RlciAxMwogbG9naW4gbG9jYWwKIHRyYW5zcG9ydCBpbnB1dCBzc2gKbnRwIHNlcnZlciB7eyBncm9lcC5udHBfc2VydmVyIH19CmVuZAo=\
+          \ | base64 -d > sjablonen/router.j2\n      git add -A\n      GIT_AUTHOR_NAME='Mehmet\
+          \ Kaya' GIT_AUTHOR_EMAIL='mehmet@rijnvallei.local' GIT_AUTHOR_DATE='2026-12-11T16:45:00'\
+          \ GIT_COMMITTER_NAME='Mehmet Kaya' GIT_COMMITTER_EMAIL='mehmet@rijnvallei.local'\
+          \ GIT_COMMITTER_DATE='2026-12-11T16:45:00' git commit -q -m 'groep: nieuwe\
+          \ NTP-server 10.53.30.10 (oude server gaat uit)'\n  - path: /usr/local/bin/haal\n\
+          \    owner: root:root\n    permissions: '0755'\n    defer: true\n    content:\
+          \ |\n      #!/bin/bash\n      # haal <router> [\"commando\"]  - toont uitvoer\
+          \ van een router via SSH (met een sleutel, zonder wachtwoord)\n      if\
+          \ [ -z \"$1\" ]; then echo \"gebruik: haal <router> [\\\"commando\\\"] \
+          \  routers: $(cut -d' ' -f1 ~/routers.txt | tr '\\n' ' ')\"; exit 1; fi\n\
+          \      IP=$(awk -v r=\"$1\" '$1==r {print $2}' ~/routers.txt)\n      [ -z\
+          \ \"$IP\" ] && { echo \"Onbekende router: $1\"; exit 1; }\n      CMD=${2:-show\
+          \ running-config}\n      OUT=$(ssh -i ~/.ssh/beheer_key \"$(cat ~/.beheeraccount)\"\
+          @\"$IP\" \"$CMD\" 2>/dev/null | tr -d '\\r')\n      RC=$?\n      [ \"$RC\"\
+          \ -ne 0 ] && [ -z \"$OUT\" ] && { echo \"[!] Geen verbinding met $1 ($IP)\"\
+          \ >&2; exit 1; }\n      echo \"$OUT\"\n  - path: /home/cisco/.gitconfig\n\
+          \    owner: cisco:cisco\n    permissions: '0644'\n    defer: true\n    content:\
+          \ |\n      [user]\n      \tname = Leerling\n      \temail = leerling@rijnvallei.local\n\
+          \      [init]\n      \tdefaultBranch = main\n      [core]\n      \teditor\
+          \ = nano\nruncmd:\n  - chown -R cisco:cisco /home/cisco\n  - ln -sf /opt/iac/iac.py\
+          \ /usr/local/bin/iac\n  - su - cisco -c /opt/iac/maak-repo.sh"
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                addresses: [10.53.30.10/24]
+                routes:
+                  - to: default
+                    via: 10.53.30.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: WERKPLEK
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -440
+    y: 0
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          no ip http secure-server
+          no ip http server
+          version 17.18
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          hostname R1
+          boot-start-marker
+          boot-end-marker
+          no aaa new-model
+          ip domain name rijnvallei.local
+          ip cef
+          login on-success log
+          no ipv6 cef
+          memory free low-watermark processor 79866
+          file prompt quiet
+          spanning-tree mode rapid-pvst
+          username iac privilege 15
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          interface Loopback0
+           description beheeradres
+           ip address 10.53.39.1 255.255.255.255
+           no shutdown
+           ip ospf 1 area 0
+          interface Ethernet0/0
+           description beheernetwerk
+           ip address 10.53.30.1 255.255.255.0
+           no shutdown
+           ip ospf 1 area 0
+          interface Ethernet0/1
+           description naar R2
+           ip address 10.53.31.1 255.255.255.252
+           no shutdown
+           ip ospf 1 area 0
+          interface Ethernet0/2
+           no ip address
+           shutdown
+          interface Ethernet0/3
+           no ip address
+           shutdown
+          router ospf 1
+           router-id 10.53.39.1
+           passive-interface Ethernet0/0
+          ip forward-protocol nd
+          no ip http server
+          no ip http secure-server
+          ip ssh bulk-mode 131072
+          ip ssh pubkey-chain
+           username iac
+            key-hash ssh-rsa DABA89E3358BDD8DDCE292F48ED2EE4E
+          ip access-list standard BEHEER
+           10 permit 10.53.30.0 0.0.0.255
+          no logging btrace
+          control-plane
+          banner login #Alleen bevoegd personeel van Waterschap Rijnvallei - beheerd met IaC#
+          line con 0
+           exec-timeout 0 0
+           privilege level 15
+           activation-character 13
+           logging synchronous
+          line aux 0
+           activation-character 13
+          line vty 0 4
+           access-class BEHEER in
+           activation-character 13
+           login local
+           transport input ssh
+          ntp server 10.53.30.5
+
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: R1
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -160
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          no ip http secure-server
+          no ip http server
+          version 17.18
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          hostname R2
+          boot-start-marker
+          boot-end-marker
+          no aaa new-model
+          ip domain name rijnvallei.local
+          ip cef
+          login on-success log
+          no ipv6 cef
+          memory free low-watermark processor 79866
+          file prompt quiet
+          spanning-tree mode rapid-pvst
+          username iac privilege 15
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          interface Loopback0
+           description beheeradres
+           ip address 10.53.39.2 255.255.255.255
+           no shutdown
+           ip ospf 1 area 0
+          interface Ethernet0/0
+           description naar R1
+           ip address 10.53.31.2 255.255.255.252
+           no shutdown
+           ip ospf 1 area 0
+          interface Ethernet0/1
+           description naar R3
+           ip address 10.53.31.5 255.255.255.252
+           no shutdown
+           ip ospf 1 area 0
+          interface Ethernet0/2
+           description LAN zuiveringsinstallatie
+           ip address 10.53.32.1 255.255.255.0
+           no shutdown
+           ip ospf 1 area 0
+          interface Ethernet0/3
+           no ip address
+           shutdown
+          router ospf 1
+           router-id 10.53.39.2
+           passive-interface Ethernet0/2
+          ip forward-protocol nd
+          no ip http server
+          no ip http secure-server
+          ip ssh bulk-mode 131072
+          ip ssh pubkey-chain
+           username iac
+            key-hash ssh-rsa DABA89E3358BDD8DDCE292F48ED2EE4E
+          ip access-list standard BEHEER
+           10 permit 10.53.30.0 0.0.0.255
+          no logging btrace
+          control-plane
+          banner login #Alleen bevoegd personeel van Waterschap Rijnvallei - beheerd met IaC#
+          line con 0
+           exec-timeout 0 0
+           privilege level 15
+           activation-character 13
+           logging synchronous
+          line aux 0
+           activation-character 13
+          line vty 0 4
+           access-class BEHEER in
+           activation-character 13
+           login local
+           transport input ssh
+          ntp server 10.53.30.5
+          interface Ethernet0/2
+           description LAN zuivering - TIJDELIJK testopstelling
+          ip route 0.0.0.0 0.0.0.0 10.53.32.254
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: R2
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 120
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          no ip http secure-server
+          no ip http server
+          version 17.18
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          hostname R3
+          boot-start-marker
+          boot-end-marker
+          no aaa new-model
+          ip domain name rijnvallei.local
+          ip cef
+          login on-success log
+          no ipv6 cef
+          memory free low-watermark processor 79866
+          file prompt quiet
+          spanning-tree mode rapid-pvst
+          username iac privilege 15
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          interface Loopback0
+           description beheeradres
+           ip address 10.53.39.3 255.255.255.255
+           no shutdown
+           ip ospf 1 area 0
+          interface Ethernet0/0
+           description naar R2
+           ip address 10.53.31.6 255.255.255.252
+           no shutdown
+           ip ospf 1 area 0
+          interface Ethernet0/1
+           description LAN gemaal De Kolk
+           ip address 10.53.33.1 255.255.255.0
+           no shutdown
+           ip ospf 1 area 0
+          interface Ethernet0/2
+           no ip address
+           shutdown
+          interface Ethernet0/3
+           no ip address
+           shutdown
+          router ospf 1
+           router-id 10.53.39.3
+           passive-interface Ethernet0/1
+          ip forward-protocol nd
+          no ip http server
+          no ip http secure-server
+          ip ssh bulk-mode 131072
+          ip ssh pubkey-chain
+           username iac
+            key-hash ssh-rsa DABA89E3358BDD8DDCE292F48ED2EE4E
+          ip access-list standard BEHEER
+           10 permit 10.53.30.0 0.0.0.255
+          no logging btrace
+          control-plane
+          banner login #Alleen bevoegd personeel van Waterschap Rijnvallei - beheerd met IaC#
+          line con 0
+           exec-timeout 0 0
+           privilege level 15
+           activation-character 13
+           logging synchronous
+          line aux 0
+           activation-character 13
+          line vty 0 4
+           access-class BEHEER in
+           activation-character 13
+           login local
+           transport input ssh
+          ntp server 10.53.30.5
+
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: R3
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 400
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname PC2
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.53.32.10/24 dev eth0
+          ip route add default via 10.53.32.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: PC2
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 120
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname PC3
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.53.33.10/24 dev eth0
+          ip route add default via 10.53.33.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: PC3
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 400
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i0
+    i2: i1
+    conditioning: {}
+    label: WERKPLEK-ens2<->R1-Ethernet0/0
+  - id: l1
+    n1: n1
+    n2: n2
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: R1-Ethernet0/1<->R2-Ethernet0/0
+  - id: l2
+    n1: n2
+    n2: n3
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: R2-Ethernet0/1<->R3-Ethernet0/0
+  - id: l3
+    n1: n2
+    n2: n4
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: R2-Ethernet0/2<->PC2-eth0
+  - id: l4
+    n1: n3
+    n2: n5
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: R3-Ethernet0/1<->PC3-eth0
+lab:
+  description: 'Onderzoekslab Infrastructure as Code: gewenste toestand in een git-repository
+    (YAML + sjabloon), plan/apply met configure replace, drift, idempotentie, revert
+    en review; vergelijking van alle vijf beheeraanpakken.'
+  notes: |-
+    # Lab 5.3.3 - Het netwerk als code
+
+    ## Situatie
+    **Waterschap Rijnvallei** beheert zijn routers met **Infrastructure as Code (IaC)**. De gewenste configuratie van R1, R2 en R3 staat niet op de routers, maar in **tekstbestanden in een git-repository** (`~/netwerk` op WERKPLEK). Een hulpmiddel (`iac`) maakt daar een volledige configuratie van en zorgt dat de routers daaraan gelijk worden.
+    Dit lijkt op hoe Terraform, Ansible of Nornir in het echt worden gebruikt, maar dan klein en doorzichtig.
+
+    ## Topologie
+    | Apparaat | Beheeradres (Loopback0) | Overig |
+    |---|---|---|
+    | WERKPLEK (Ubuntu) | 10.53.30.10/24 | git-repository ~/netwerk, `iac`, `haal` |
+    | R1 | 10.53.39.1 | beheernetwerk 10.53.30.1/24, naar R2 10.53.31.1/30 |
+    | R2 | 10.53.39.2 | naar R3 10.53.31.5/30, LAN zuivering 10.53.32.1/24 (PC2 .10) |
+    | R3 | 10.53.39.3 | LAN gemaal De Kolk 10.53.33.1/24 (PC3 .10) |
+
+    Inloggen: WERKPLEK, PC2, PC3 `cisco` / `cisco`; routers via de console.
+    `iac` zonder argumenten toont de uitleg.
+
+    ## Begrippen
+    - **Declaratief:** je beschrijft de eindtoestand ("zo moet het zijn"), niet de stappen. Het hulpmiddel bepaalt zelf wat er moet gebeuren.
+    - **Idempotent:** iets twee keer uitvoeren geeft hetzelfde resultaat als één keer.
+    - **Drift:** de echte configuratie is afgeweken van de code.
+    - **Versiebeheer:** elke wijziging is een commit met een auteur, een datum en een reden.
+
+    ## Deel 1 - De repository verkennen
+    1. `cd ~/netwerk` en bekijk de bestanden: `cat README.md groep.yaml apparaten/R2.yaml`.
+    2. Bekijk het sjabloon: `cat sjablonen/router.j2`. Zoek op waar `beschrijving` en `ntp_server` worden gebruikt.
+    3. Maak de configuratie van R3: `iac render R3`. Vergelijk die met `apparaten/R3.yaml`. Waar komen de overige regels vandaan?
+    4. Bekijk de geschiedenis: `git log --stat` en `git show HEAD`. Wie heeft wat wanneer veranderd, en waarom?
+
+    ## Deel 2 - Plan: wat gaat er veranderen?
+    1. Voer `iac plan` uit. Er verandert nog niets op de routers.
+    2. Verklaar **elke** regel met `+` of `-`. Welke regels komen door een commit die nog niet is uitgerold (zie `git log`)? Welke komen door **drift** (iemand heeft met de hand iets op een router veranderd)?
+    3. Bekijk de drift op R2 met `haal R2 "show running-config"`. Is die drift gewenst? Overleg met je docent of klasgenoot en beslis:
+       - **Ongewenst:** dan verwijdert `iac apply` het vanzelf.
+       - **Gewenst:** dan moet het eerst in de code komen.
+
+    ## Deel 3 - Apply en idempotentie
+    1. Voer de wijzigingen door: `iac apply`. Lees per router het plan en typ `ja`.
+    2. Voer daarna meteen opnieuw `iac plan` uit. Wat zie je? En wat doet `iac apply` nu?
+    3. Controleer op R1 met `show running-config | include ntp`, en bekijk `iac log`.
+    4. Verander nu met de hand op de console van R3 de description van Ethernet0/1. Voer `iac drift` uit. Wat meldt `iac`? Herstel met `iac apply R3`.
+
+    ## Deel 4 - Een wijziging via code
+    Het waterschap wil dat verkeer tussen R2 en R3 de voorkeur krijgt via een duurdere OSPF-cost. Dat hoeft niet echt, maar het is een goede oefening:
+    1. Zet in `apparaten/R2.yaml` bij Ethernet0/1 een regel `ospf_cost: 50` (met dezelfde inspringing als `ospf`).
+    2. Voer `iac apply R2` uit **zonder** te committen. Wat gebeurt er, en waarom is die regel nuttig?
+    3. Commit de wijziging (`git add -A` en `git commit -m "R2: ospf cost naar R3 op 50"`) en voer `iac plan R2` en daarna `iac apply R2` uit.
+    4. Bekijk `git log --oneline` en `iac log`. Welke informatie heb je nu die je bij beheer met de hand niet had?
+
+    ## Deel 5 - Fout? Terugdraaien!
+    1. Een collega maakt een fout. Zet in `apparaten/R2.yaml` het adres van Ethernet0/1 op `10.53.31.9/30`. Commit dit met de melding "R2: nieuw adres naar R3".
+    2. Voer `iac plan` uit (dus voor alle routers). Had je de fout hier al kunnen zien? Voer daarna `iac apply R2` uit.
+    3. Test vanaf WERKPLEK `ping 10.53.33.10` (PC3) en `iac plan R3`. Wat is er kapot, en waarom kan `iac` R3 niet meer bereiken?
+    4. Draai de fout terug **met versiebeheer**: `git revert --no-edit HEAD`, en daarna `iac apply R2`. Wacht een halve minuut (OSPF) en test opnieuw.
+    5. Bekijk `git log --oneline`. Is de fout uit de geschiedenis verdwenen? Waarom is dat juist goed?
+
+    ## Deel 6 - Review met een branch
+    In een echt team gaat een wijziging eerst langs een collega (een *pull request* in GitHub of GitLab).
+    1. Maak een branch: `git switch -c nieuwe-banner`.
+    2. Pas de banner in `groep.yaml` aan en commit.
+    3. Laat een klasgenoot de wijziging beoordelen: `git diff main..nieuwe-banner` (afsluiten met `q`). Wat moet een reviewer controleren?
+    4. Voeg de wijziging samen: `git switch main` en daarna `git merge nieuwe-banner`. Voer dan `iac plan` en `iac apply` uit. Op hoeveel routers verandert er iets door één regel code?
+
+    ## Deel 7 - Alle vijf de aanpakken
+    Vul de tabel in. Gebruik ook wat je in lab 5.3.1 en 5.3.2 hebt gezien.
+
+    | Aanpak | Waar staat de "waarheid"? | Hoe kom je een wijziging door? | Grootste voordeel | Grootste nadeel |
+    |---|---|---|---|---|
+    | Device-based | | | | |
+    | Automation-based (script) | | | | |
+    | Controller-based | | | | |
+    | Cloud-based | | | | |
+    | Infrastructure as Code | | | | |
+
+    Welke aanpak past het best? Leg uit waarom.
+    - a. Een bakkerij met één router en één switch, beheerd door een externe IT'er.
+    - b. Een winkelketen met 300 filialen zonder IT-personeel ter plaatse.
+    - c. Een ziekenhuis dat geen beheerverkeer naar het internet wil, met 2000 switches.
+    - d. Een hostingbedrijf dat elke week tientallen nieuwe klantnetwerken uitrolt, met een team van netwerkengineers.
+    - e. Een school die één keer per jaar een nieuwe VLAN op 20 switches nodig heeft.
+
+    ## Reflectie
+    1. Wat is het verschil tussen het push-script uit lab 5.3.1 (imperatief) en `iac` (declaratief)? Denk aan FIL3 en FIL4.
+    2. Waarom mag je bij IaC eigenlijk nooit meer met de hand op een router werken? Wat doe je in een noodgeval?
+    3. Wat zijn de risico's van IaC? (Denk aan deel 5: één fout gaat in één keer naar alle routers.)
+  title: Lab 5.3.3 - Het netwerk als code
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1

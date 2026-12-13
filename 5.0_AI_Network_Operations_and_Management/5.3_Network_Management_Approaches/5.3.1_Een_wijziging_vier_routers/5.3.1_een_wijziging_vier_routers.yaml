@@ -1,0 +1,959 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      Inloggen: WERKPLEK cisco / cisco, routers via de console.
+      Op WERKPLEK: standaard-beleid.txt, haal, vergelijk, controleer, push
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -520.0
+    y1: -340.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: WERKPLEK
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /home/cisco/.ssh/beheer_key
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                -----BEGIN OPENSSH PRIVATE KEY-----
+                b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABlwAAAAdzc2gtcn
+                NhAAAAAwEAAQAAAYEAr5IA4ils/Ar3JZ4I9RsjSHtYckcSeHjPfeWFqv1up+zhxUCP5WCs
+                DpsbPJ62kUieuY67O5WpdrmyOoQ+RgOIeiyDU7AHbpLMDj9JmUk0kjLaYU+0pyTupXDEZL
+                md1Red30esbNl/cKrlbbJjZmi3LBpFBsNivytsNd3+Xc2siczGQ/ff3KLNwnJqPQGFp4bu
+                Ac1A14uzykX3D1xkLidoRXPaoKsdoWvA3jHWkwDBNCK/mm6X+VNI/XRVMQFzZath6oev/r
+                dcvroLnCnISQM7ZnqlE2N8AUa69gUKGE3dIylP+l5Q5TEj4zpEc02TAdn40VfMNe58Z7Zi
+                JPPOzOMrTnU9OB16JYCZe0Bxh8q5pfHTcnlhutIPSV0UlVkYTRBnUy6NxPf1oO+gl4GQvB
+                Ndb3a/3EfmxnEQuUqZIcVpUOydK11F4rC3ptQRSRf/9pOpknqsJD2nJkI3I1d/yzTiYsmT
+                lYXJJNh+h8rZXYRyUsy3gtebpXXXvRvyXMcywi9XAAAFiNaWkETWlpBEAAAAB3NzaC1yc2
+                EAAAGBAK+SAOIpbPwK9yWeCPUbI0h7WHJHEnh4z33lhar9bqfs4cVAj+VgrA6bGzyetpFI
+                nrmOuzuVqXa5sjqEPkYDiHosg1OwB26SzA4/SZlJNJIy2mFPtKck7qVwxGS5ndUXnd9HrG
+                zZf3Cq5W2yY2ZotywaRQbDYr8rbDXd/l3NrInMxkP339yizcJyaj0BhaeG7gHNQNeLs8pF
+                9w9cZC4naEVz2qCrHaFrwN4x1pMAwTQiv5pul/lTSP10VTEBc2WrYeqHr/63XL66C5wpyE
+                kDO2Z6pRNjfAFGuvYFChhN3SMpT/peUOUxI+M6RHNNkwHZ+NFXzDXufGe2YiTzzszjK051
+                PTgdeiWAmXtAcYfKuaXx03J5YbrSD0ldFJVZGE0QZ1MujcT39aDvoJeBkLwTXW92v9xH5s
+                ZxELlKmSHFaVDsnStdReKwt6bUEUkX//aTqZJ6rCQ9pyZCNyNXf8s04mLJk5WFySTYfofK
+                2V2EclLMt4LXm6V1170b8lzHMsIvVwAAAAMBAAEAAAGAF8AO+Yk0EoZjN4YA3TNeGwSAiv
+                j9USm6m+PMKLze1r2PLxFURenFbLZjwVgRB2dE/YIG5wEQaxyktRDFodABitFxtIT4BGe8
+                TeMW0DMcdviFHSvcms2+sMen8Z5AcR6gPx+hfhoQCMw9fBDpLGXW/ZLSKp+MwKKdoU3WBp
+                d3ky6N1Yz3DhBB+F9k6rrFe0uf78N11ZKy8BZ13PCZJrsy+k45UYnEWN1MOmKQjdNIz4Yx
+                2DDEwzgWhB7UFWyGUUcVHoC+jIcuTC5pF9O+Q7Laap6AgrcDCR9PwzDhoPV6URzBJ91B+E
+                s0K+Cwu18yzQMrTRyTBgZRJmv7GMTKBeYN0ySwFB22u1Nycqlbvwtk/7zf9SV0mvyuoXQW
+                4G47JLGscJkzN52BNPCzLeli6694u5NBXevQK4SSFIsOSUmjdOrE9ht4wPOJMxhFO0LZzw
+                6Xionw36B8PDnmBuMzofmWp1M9j/WOyeAg4SShF8ztBgDbV5Td8WitJRn+W0mSXAitAAAA
+                wQCAx+CyHe0ZuNytnUphStBjfew4xAws8tfKuVaC7+V1ufMZCRWCRDSicfsHfYv3LVGj0R
+                rgVrbHVKfe1f9B1pgB6mTPaHDPOqc5nG8YHjbycg6DbvVCUkE9cVNxLDHpASAFjNgoU84K
+                aCfCDHL1mm1jlfoCwrG9URpCtFUi35szZ9l4ciFdWxAGNBIhIXHxL8lPlh5fA0hEfu8Vmp
+                VuVx4mS0UXxnHF8IK4chrxyNAkYUJVpqE6pzn4uRrdteIZmFsAAADBAPEgXbqSn+6Sn9oK
+                0towAR/9fGMCehc+0ffiBhSTGmsb036ewh+o/sCwRqUxXvlsfYd1If6+KjA3qtdelwvAZx
+                Txx/UM4uXjYGcRy4yXlis7mv2Zq57KvtqkhXtC9XbSOfUxH9TjZ6VIxIDpmrPhz0WGwYdF
+                44eTrE+Adfh7PeCVeBvFM4KGx44GDpb58XEzeA8aawl+TYh/0azwbFPACQvLG6/MMRBftp
+                ZBx82OZf5oTnHQ5QH2mjmaGu4Uz3qIdQAAAMEAumZwa1YE+mhxFDwIwKuxbtEKN/N1jwD4
+                Ahaw2zpXV0045U6SHqcLGdKNuKDiJiRUZiTnCjvD885P58iuSO/z6FtxqHu17ZY2bv0DYi
+                crEeVIYYs96jWOQIcG83nmhGJ/1D9bzxyo0yfq3pnmjWqASZ1hh8f0c5XdFSoj9bvcnsfo
+                swFQdhKD3a6ZNf3bpOlDzWZr/29TAxEekE/ubZbClonmNlfe3xFtMWFFS7KgubFPxd7Vwk
+                3jwlZbAxtkHT8bAAAADGJlaGVlci1sYWI1MwECAwQFBg==
+                -----END OPENSSH PRIVATE KEY-----
+            - path: /home/cisco/.ssh/config
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                Host *
+                    StrictHostKeyChecking no
+                    UserKnownHostsFile /dev/null
+                    LogLevel ERROR
+                    ConnectTimeout 8
+                    PubkeyAcceptedAlgorithms +ssh-rsa
+                    HostKeyAlgorithms +ssh-rsa
+                    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group14-sha256
+                    IdentityFile ~/.ssh/beheer_key
+            - path: /home/cisco/.beheeraccount
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                script
+            - path: /home/cisco/routers.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                FIL1 10.53.1.11
+                FIL2 10.53.1.12
+                FIL3 10.53.1.13
+                FIL4 10.53.1.14
+            - path: /home/cisco/standaard-beleid.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                BEHEERSTANDAARD FILIAALROUTERS - Trapper Fietsverhuur          versie 3, december 2026
+                =====================================================================================
+                Elke filiaalrouter moet aan deze vier regels voldoen:
+
+                1. Login-banner    Bij het inloggen verschijnt precies deze tekst:
+                                   Alleen bevoegd personeel van Trapper Fietsverhuur
+                2. Tijd            De router haalt de tijd bij de NTP-server 10.53.1.10 (de beheerserver),
+                                   en bij geen enkele andere NTP-server.
+                3. Beheer-ACL      Er is een standaard named ACL met de naam BEHEER die alleen het
+                                   beheernetwerk 10.53.1.0/24 toestaat.
+                4. Beheertoegang   De ACL BEHEER is als access-class (inkomend) toegepast op line vty 0 4.
+
+                Controle: het commando 'controleer' laat zien welke routers voldoen.
+            - path: /opt/beheer/netlib.py
+              owner: root:root
+              permissions: '0644'
+              defer: true
+              content: |
+                """netlib - kleine SSH-bibliotheek voor de 5.3-labs (pexpect, inloggen met een sleutel)."""
+                import re
+                import subprocess
+                from pathlib import Path
+
+                import pexpect
+
+                ACCOUNT = Path.home().joinpath(".beheeraccount").read_text().strip()
+
+
+                def inventaris(pad=Path.home() / "routers.txt"):
+                    """routers.txt: 'NAAM IP' per regel -> {naam: ip}"""
+                    res = {}
+                    for regel in Path(pad).read_text().splitlines():
+                        delen = regel.split()
+                        if len(delen) >= 2 and not regel.startswith("#"):
+                            res[delen[0]] = delen[1]
+                    return res
+
+
+                def show(ip, commando, timeout=30):
+                    """Eén exec-commando via SSH; geeft (ok, uitvoer)."""
+                    try:
+                        p = subprocess.run(["ssh", "-o", "ConnectTimeout=8", "-o", "BatchMode=yes", f"{ACCOUNT}@{ip}", commando],
+                                           capture_output=True, text=True, timeout=timeout)
+                    except subprocess.TimeoutExpired:
+                        return False, "(time-out)"
+                    uit = p.stdout.replace("\r", "")
+                    return (p.returncode == 0 or bool(uit.strip())), uit
+
+
+                class Router:
+                    """Interactieve sessie voor configuratie (regel voor regel, zoals een mens typt)."""
+
+                    def __init__(self, naam, ip):
+                        self.naam, self.ip, self.s = naam, ip, None
+                        self.prompt = re.compile(r"\r?\n" + re.escape(naam) + r"(\([\w\-]+\))?[#>]")
+
+                    def open(self):
+                        if self.s is not None:
+                            return
+                        self.s = pexpect.spawn("ssh", ["-o", "ConnectTimeout=8", f"{ACCOUNT}@{self.ip}"],
+                                               encoding="utf-8", timeout=30, codec_errors="replace")
+                        i = self.s.expect([self.prompt, "assword:", pexpect.EOF, pexpect.TIMEOUT])
+                        if i != 0:
+                            self.s = None
+                            raise ConnectionError(f"kan niet inloggen op {self.naam} ({self.ip})")
+                        self.cmd("terminal length 0")
+
+                    def cmd(self, commando):
+                        self.s.sendline(commando)
+                        uit = ""
+                        while True:
+                            i = self.s.expect([self.prompt, r"\[confirm\]", pexpect.TIMEOUT, pexpect.EOF])
+                            uit += self.s.before
+                            if i == 0:
+                                break
+                            if i in (2, 3):
+                                uit += "\n(time-out)"
+                                break
+                            self.s.sendline("")
+                        regels = uit.replace("\r", "").split("\n")
+                        return "\n".join(regels[1:]).strip("\n")
+
+                    def configureer(self, regels, stop_bij_fout=True):
+                        """Stuurt configuratieregels. Geeft (aantal_gelukt, fout_of_None)."""
+                        self.open()
+                        self.cmd("configure terminal")
+                        gelukt = 0
+                        try:
+                            for regel in regels:
+                                uit = self.cmd(regel)
+                                if re.search(r"^%|\n%", uit) and "SECURITY WARNING" not in uit:
+                                    fout = (regel, uit.strip().splitlines()[-1] if uit.strip() else uit)
+                                    for l in uit.splitlines():
+                                        if l.startswith("%"):
+                                            fout = (regel, l.strip())
+                                            break
+                                    if stop_bij_fout:
+                                        return gelukt, fout
+                                gelukt += 1
+                            return gelukt, None
+                        finally:
+                            self.cmd("end")
+
+                    def close(self):
+                        if self.s is not None:
+                            self.s.sendline("exit")
+                            self.s.close()
+                            self.s = None
+            - path: /opt/beheer/push.py
+              owner: root:root
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/usr/bin/env python3
+                """push - voert een lijst configuratiecommando's uit op een of meer routers.
+
+                Gebruik:  push <bestand> <router> [router ...]
+                          push <bestand> alle
+
+                Werkwijze (imperatief, net als een eenvoudig beheerscript):
+                  - log in op de router (SSH met een sleutel)
+                  - configure terminal
+                  - stuur de regels uit het bestand één voor één, in volgorde
+                  - stop op deze router bij de eerste foutmelding (%) en ga door met de volgende router
+                Regels die met '!' beginnen en lege regels worden overgeslagen.
+                """
+                import sys
+                import time
+                from pathlib import Path
+
+                sys.path.insert(0, str(Path(__file__).parent))
+                from netlib import Router, inventaris  # noqa: E402
+
+
+                def main():
+                    if len(sys.argv) < 3:
+                        print(__doc__)
+                        sys.exit(1)
+                    bestand = Path(sys.argv[1]).expanduser()
+                    if not bestand.exists():
+                        sys.exit(f"Bestand niet gevonden: {bestand}")
+                    regels = [r.rstrip() for r in bestand.read_text().splitlines() if r.strip() and not r.strip().startswith("!")]
+                    inv = inventaris()
+                    doelen = list(inv) if sys.argv[2] == "alle" else sys.argv[2:]
+                    onbekend = [d for d in doelen if d not in inv]
+                    if onbekend:
+                        sys.exit(f"Onbekende router(s): {' '.join(onbekend)}   (bekend: {' '.join(inv)})")
+
+                    print(f"push: {len(regels)} regels uit {bestand.name} naar {len(doelen)} router(s)\n")
+                    t0 = time.time()
+                    resultaat = {}
+                    for naam in doelen:
+                        r = Router(naam, inv[naam])
+                        t1 = time.time()
+                        print(f"== {naam} ({inv[naam]})")
+                        try:
+                            gelukt, fout = r.configureer(regels)
+                            r.close()
+                        except ConnectionError as e:
+                            print(f"   [!] {e}")
+                            resultaat[naam] = "GEEN VERBINDING"
+                            continue
+                        if fout:
+                            print(f"   [!] FOUT op regel {gelukt + 1}: {fout[0]}")
+                            print(f"       router zegt: {fout[1]}")
+                            if gelukt:
+                                print(f"   [!] Let op: de eerste {gelukt} regel(s) zijn WEL uitgevoerd. {naam} is nu half geconfigureerd.")
+                            resultaat[naam] = f"FOUT na {gelukt}/{len(regels)} regels"
+                        else:
+                            print(f"   OK: {gelukt}/{len(regels)} regels uitgevoerd ({time.time() - t1:.1f} s)")
+                            resultaat[naam] = "OK"
+                        with open(Path.home() / "push.log", "a") as log:
+                            log.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {naam} {bestand.name} {resultaat[naam]}\n")
+
+                    print(f"\nSamenvatting ({time.time() - t0:.1f} s):")
+                    for naam, res in resultaat.items():
+                        print(f"   {naam:8} {res}")
+                    print("\nLet op: push controleert alleen of IOS een foutmelding gaf, niet of het resultaat klopt.")
+                    print("Gebruik 'controleer' om te zien of de routers aan de standaard voldoen.")
+
+
+                if __name__ == "__main__":
+                    main()
+            - path: /opt/beheer/controleer.py
+              owner: root:root
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/usr/bin/env python3
+                """controleer - kijkt of routers voldoen aan de beheerstandaard van Trapper Fietsverhuur.
+
+                Gebruik:  controleer            (alle routers)
+                          controleer FIL1 FIL3  (alleen deze routers)
+                controleer wijzigt niets: het leest alleen 'show running-config'.
+                """
+                import re
+                import sys
+                from pathlib import Path
+
+                sys.path.insert(0, str(Path(__file__).parent))
+                from netlib import inventaris, show  # noqa: E402
+
+                BANNER = "Alleen bevoegd personeel van Trapper Fietsverhuur"
+                NTP = "10.53.1.10"
+                ACL = ["permit 10.53.1.0 0.0.0.255"]
+
+
+                def blok(cfg, kop):
+                    """Regels onder een configuratiekop (tot de volgende regel zonder inspringing)."""
+                    res, binnen = [], False
+                    for regel in cfg.splitlines():
+                        if regel.startswith(kop):
+                            binnen = True
+                            continue
+                        if binnen:
+                            if regel.startswith(" "):
+                                res.append(regel.strip())
+                            else:
+                                break
+                    return res
+
+
+                def keur(cfg):
+                    uitkomst = {}
+                    m = re.search(r"^banner login \^C(.*?)\^C", cfg, re.M | re.S)
+                    if not m:
+                        uitkomst["banner"] = (False, "geen login-banner")
+                    elif m.group(1).strip() != BANNER:
+                        uitkomst["banner"] = (False, f"tekst wijkt af: '{m.group(1).strip()}'")
+                    else:
+                        uitkomst["banner"] = (True, "")
+
+                    servers = re.findall(r"^ntp server (\S+)", cfg, re.M)
+                    if servers == [NTP]:
+                        uitkomst["ntp"] = (True, "")
+                    elif NTP not in servers:
+                        uitkomst["ntp"] = (False, f"{NTP} ontbreekt" + (f" (wel: {', '.join(servers)})" if servers else ""))
+                    else:
+                        uitkomst["ntp"] = (False, f"extra server(s): {', '.join(s for s in servers if s != NTP)}")
+
+                    if re.search(r"^ip access-list standard BEHEER$", cfg, re.M):
+                        regels = [re.sub(r"^\d+ ", "", r) for r in blok(cfg, "ip access-list standard BEHEER")]
+                        uitkomst["acl"] = (True, "") if regels == ACL else (False, f"inhoud wijkt af: {regels}")
+                    elif re.search(r"^ip access-list extended BEHEER$", cfg, re.M):
+                        uitkomst["acl"] = (False, "BEHEER bestaat, maar als EXTENDED ACL")
+                    else:
+                        uitkomst["acl"] = (False, "ACL BEHEER ontbreekt")
+
+                    vty = blok(cfg, "line vty 0 4")
+                    if "access-class BEHEER in" in vty:
+                        uitkomst["vty"] = (True, "")
+                    else:
+                        ac = [r for r in vty if r.startswith("access-class")]
+                        uitkomst["vty"] = (False, ac[0] if ac else "geen access-class op vty 0 4")
+                    return uitkomst
+
+
+                def main():
+                    inv = inventaris()
+                    doelen = sys.argv[1:] or list(inv)
+                    kol = ["banner", "ntp", "acl", "vty"]
+                    print(f"{'router':8} " + " ".join(f"{k:7}" for k in kol) + " resultaat")
+                    print("-" * 52)
+                    opmerkingen = []
+                    for naam in doelen:
+                        if naam not in inv:
+                            print(f"{naam:8} onbekende router")
+                            continue
+                        ok, cfg = show(inv[naam], "show running-config")
+                        if not ok or "hostname" not in cfg:
+                            print(f"{naam:8} [!] geen verbinding (SSH geweigerd of router onbereikbaar)")
+                            continue
+                        u = keur(cfg)
+                        cellen = " ".join(f"{'OK' if u[k][0] else 'FOUT':7}" for k in kol)
+                        alles = all(v[0] for v in u.values())
+                        print(f"{naam:8} {cellen} {'voldoet' if alles else 'voldoet NIET'}")
+                        opmerkingen += [f"  {naam} {k}: {u[k][1]}" for k in kol if not u[k][0]]
+                    if opmerkingen:
+                        print("\nAfwijkingen:")
+                        print("\n".join(opmerkingen))
+
+
+                if __name__ == "__main__":
+                    main()
+            - path: /usr/local/bin/haal
+              owner: root:root
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/bin/bash
+                # haal <router> ["commando"]  - toont uitvoer van een router via SSH (met een sleutel, zonder wachtwoord)
+                if [ -z "$1" ]; then echo "gebruik: haal <router> [\"commando\"]   routers: $(cut -d' ' -f1 ~/routers.txt | tr '\n' ' ')"; exit 1; fi
+                IP=$(awk -v r="$1" '$1==r {print $2}' ~/routers.txt)
+                [ -z "$IP" ] && { echo "Onbekende router: $1"; exit 1; }
+                CMD=${2:-show running-config}
+                OUT=$(ssh -i ~/.ssh/beheer_key "$(cat ~/.beheeraccount)"@"$IP" "$CMD" 2>/dev/null | tr -d '\r')
+                RC=$?
+                [ "$RC" -ne 0 ] && [ -z "$OUT" ] && { echo "[!] Geen verbinding met $1 ($IP)" >&2; exit 1; }
+                echo "$OUT"
+            - path: /usr/local/bin/vergelijk
+              owner: root:root
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/bin/bash
+                # vergelijk <router1> <router2> - toont de verschillen tussen twee running-configs
+                [ -z "$2" ] && { echo "gebruik: vergelijk <router1> <router2>"; exit 1; }
+                filter() { grep -v -E '^(!|Building configuration|Current configuration|$)' ; }
+                diff -u --label "$1" --label "$2" <(haal "$1" | filter) <(haal "$2" | filter) && echo "Geen verschillen."
+          runcmd:
+            - chown -R cisco:cisco /home/cisco
+            - ln -sf /opt/beheer/push.py /usr/local/bin/push
+            - ln -sf /opt/beheer/controleer.py /usr/local/bin/controleer
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                addresses: [10.53.1.10/24]
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: WERKPLEK
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -360
+    y: 0
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration: []
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: SW-BEHEER
+    node_definition: unmanaged_switch
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -120
+    y: 0
+    interfaces:
+      - id: i0
+        label: port0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i1
+        label: port1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i2
+        label: port2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i3
+        label: port3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i4
+        label: port4
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i5
+        label: port5
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i6
+        label: port6
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i7
+        label: port7
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname FIL1
+          ip domain name trapper.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          username script privilege 15
+          ip ssh pubkey-chain
+           username script
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQCvkgDiKWz8Cvclngj1GyNIe1hyRxJ4eM995YWq/W6n
+            7OHFQI/lYKwOmxs8nraRSJ65jrs7lal2ubI6hD5GA4h6LINTsAdukswOP0mZSTSSMtphT7Sn
+            JO6lcMRkuZ3VF53fR6xs2X9wquVtsmNmaLcsGkUGw2K/K2w13f5dzayJzMZD99/cos3Ccmo9
+            AYWnhu4BzUDXi7PKRfcPXGQuJ2hFc9qgqx2ha8DeMdaTAME0Ir+abpf5U0j9dFUxAXNlq2Hq
+            h6/+t1y+ugucKchJAztmeqUTY3wBRrr2BQoYTd0jKU/6XlDlMSPjOkRzTZMB2fjRV8w17nxn
+            tmIk887M4ytOdT04HXolgJl7QHGHyrml8dNyeWG60g9JXRSVWRhNEGdTLo3E9/Wg76CXgZC8
+            E11vdr/cR+bGcRC5SpkhxWlQ7J0rXUXisLem1BFJF//2k6mSeqwkPacmQjcjV3/LNOJiyZOV
+            hckk2H6HytldhHJSzLeC15uldde9G/JcxzLCL1c=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+
+          interface Ethernet0/0
+           description beheernetwerk
+           ip address 10.53.1.11 255.255.255.0
+           no shutdown
+          interface Ethernet0/1
+           description LAN filiaal 1
+           ip address 10.53.11.1 255.255.255.0
+           no shutdown
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: FIL1
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 160
+    y: -240
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname FIL2
+          ip domain name trapper.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          username script privilege 15
+          ip ssh pubkey-chain
+           username script
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQCvkgDiKWz8Cvclngj1GyNIe1hyRxJ4eM995YWq/W6n
+            7OHFQI/lYKwOmxs8nraRSJ65jrs7lal2ubI6hD5GA4h6LINTsAdukswOP0mZSTSSMtphT7Sn
+            JO6lcMRkuZ3VF53fR6xs2X9wquVtsmNmaLcsGkUGw2K/K2w13f5dzayJzMZD99/cos3Ccmo9
+            AYWnhu4BzUDXi7PKRfcPXGQuJ2hFc9qgqx2ha8DeMdaTAME0Ir+abpf5U0j9dFUxAXNlq2Hq
+            h6/+t1y+ugucKchJAztmeqUTY3wBRrr2BQoYTd0jKU/6XlDlMSPjOkRzTZMB2fjRV8w17nxn
+            tmIk887M4ytOdT04HXolgJl7QHGHyrml8dNyeWG60g9JXRSVWRhNEGdTLo3E9/Wg76CXgZC8
+            E11vdr/cR+bGcRC5SpkhxWlQ7J0rXUXisLem1BFJF//2k6mSeqwkPacmQjcjV3/LNOJiyZOV
+            hckk2H6HytldhHJSzLeC15uldde9G/JcxzLCL1c=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+
+          interface Ethernet0/0
+           description beheernetwerk
+           ip address 10.53.1.12 255.255.255.0
+           no shutdown
+          interface Ethernet0/1
+           description LAN filiaal 2
+           ip address 10.53.12.1 255.255.255.0
+           no shutdown
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: FIL2
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 160
+    y: -80
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname FIL3
+          ip domain name trapper.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          username script privilege 15
+          ip ssh pubkey-chain
+           username script
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQCvkgDiKWz8Cvclngj1GyNIe1hyRxJ4eM995YWq/W6n
+            7OHFQI/lYKwOmxs8nraRSJ65jrs7lal2ubI6hD5GA4h6LINTsAdukswOP0mZSTSSMtphT7Sn
+            JO6lcMRkuZ3VF53fR6xs2X9wquVtsmNmaLcsGkUGw2K/K2w13f5dzayJzMZD99/cos3Ccmo9
+            AYWnhu4BzUDXi7PKRfcPXGQuJ2hFc9qgqx2ha8DeMdaTAME0Ir+abpf5U0j9dFUxAXNlq2Hq
+            h6/+t1y+ugucKchJAztmeqUTY3wBRrr2BQoYTd0jKU/6XlDlMSPjOkRzTZMB2fjRV8w17nxn
+            tmIk887M4ytOdT04HXolgJl7QHGHyrml8dNyeWG60g9JXRSVWRhNEGdTLo3E9/Wg76CXgZC8
+            E11vdr/cR+bGcRC5SpkhxWlQ7J0rXUXisLem1BFJF//2k6mSeqwkPacmQjcjV3/LNOJiyZOV
+            hckk2H6HytldhHJSzLeC15uldde9G/JcxzLCL1c=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+
+          interface Ethernet0/0
+           description beheernetwerk
+           ip address 10.53.1.13 255.255.255.0
+           no shutdown
+          interface Ethernet0/1
+           description LAN filiaal 3
+           ip address 10.53.13.1 255.255.255.0
+           no shutdown
+
+          ip access-list extended BEHEER
+           permit tcp 10.53.1.0 0.0.0.255 any eq 22
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: FIL3
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 160
+    y: 80
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname FIL4
+          ip domain name trapper.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          username script privilege 15
+          ip ssh pubkey-chain
+           username script
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQCvkgDiKWz8Cvclngj1GyNIe1hyRxJ4eM995YWq/W6n
+            7OHFQI/lYKwOmxs8nraRSJ65jrs7lal2ubI6hD5GA4h6LINTsAdukswOP0mZSTSSMtphT7Sn
+            JO6lcMRkuZ3VF53fR6xs2X9wquVtsmNmaLcsGkUGw2K/K2w13f5dzayJzMZD99/cos3Ccmo9
+            AYWnhu4BzUDXi7PKRfcPXGQuJ2hFc9qgqx2ha8DeMdaTAME0Ir+abpf5U0j9dFUxAXNlq2Hq
+            h6/+t1y+ugucKchJAztmeqUTY3wBRrr2BQoYTd0jKU/6XlDlMSPjOkRzTZMB2fjRV8w17nxn
+            tmIk887M4ytOdT04HXolgJl7QHGHyrml8dNyeWG60g9JXRSVWRhNEGdTLo3E9/Wg76CXgZC8
+            E11vdr/cR+bGcRC5SpkhxWlQ7J0rXUXisLem1BFJF//2k6mSeqwkPacmQjcjV3/LNOJiyZOV
+            hckk2H6HytldhHJSzLeC15uldde9G/JcxzLCL1c=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+
+          interface Ethernet0/0
+           description beheernetwerk
+           ip address 10.53.1.14 255.255.255.0
+           no shutdown
+          interface Ethernet0/1
+           description LAN filiaal 4
+           ip address 10.53.14.1 255.255.255.0
+           no shutdown
+
+          ntp server 10.53.1.99
+          banner login #Welkom bij Trapper#
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: FIL4
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 160
+    y: 240
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i0
+    i2: i0
+    conditioning: {}
+    label: WERKPLEK-ens2<->SW-BEHEER-port0
+  - id: l1
+    n1: n1
+    n2: n2
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: SW-BEHEER-port1<->FIL1-Ethernet0/0
+  - id: l2
+    n1: n1
+    n2: n3
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: SW-BEHEER-port2<->FIL2-Ethernet0/0
+  - id: l3
+    n1: n1
+    n2: n4
+    i1: i3
+    i2: i1
+    conditioning: {}
+    label: SW-BEHEER-port3<->FIL3-Ethernet0/0
+  - id: l4
+    n1: n1
+    n2: n5
+    i1: i4
+    i2: i1
+    conditioning: {}
+    label: SW-BEHEER-port4<->FIL4-Ethernet0/0
+lab:
+  description: 'Onderzoekslab netwerkbeheer: device-based (met de hand) versus automation-based
+    (script) bij het invoeren van een beheerstandaard op vier routers.'
+  notes: |-
+    # Lab 5.3.1 - Eén wijziging, vier routers
+
+    ## Situatie
+    **Trapper Fietsverhuur** heeft vier filialen, elk met een eigen router (FIL1 t/m FIL4). Er is een nieuwe **beheerstandaard** (`cat ~/standaard-beleid.txt` op WERKPLEK). Die moet op alle vier de routers worden ingevoerd.
+    In dit lab vergelijk je twee manieren van netwerkbeheer:
+    - **Device-based (apparaatgericht):** je logt op elk apparaat apart in en typt de configuratie met de hand.
+    - **Automation-based (scriptgericht):** een script voert dezelfde commando's automatisch uit op meerdere apparaten.
+
+    ## Topologie
+    | Apparaat | Beheeradres | LAN |
+    |---|---|---|
+    | WERKPLEK (Ubuntu, beheerserver) | 10.53.1.10/24 | - |
+    | FIL1 | 10.53.1.11 | 10.53.11.1/24 |
+    | FIL2 | 10.53.1.12 | 10.53.12.1/24 |
+    | FIL3 | 10.53.1.13 | 10.53.13.1/24 |
+    | FIL4 | 10.53.1.14 | 10.53.14.1/24 |
+
+    Inloggen: WERKPLEK `cisco` / `cisco`; routers via de console.
+    Hulpmiddelen op WERKPLEK:
+    - `haal FIL1 "show ..."` voert een show-commando uit via SSH.
+    - `vergelijk FIL1 FIL2` toont de verschillen tussen twee configuraties.
+    - `controleer` toont welke routers aan de standaard voldoen.
+    - `push <bestand> <routers>` is een eenvoudig script dat commando's uitvoert. Uitleg: `push` zonder argumenten.
+
+    ## Deel 1 - Device-based: met de hand
+    1. Lees de standaard: `cat ~/standaard-beleid.txt`.
+    2. Start een stopwatch. Configureer **FIL1** via de console zodat hij aan de vier regels voldoet. Schrijf elk commando dat je typt ook op in een kladblok.
+    3. Doe hetzelfde op **FIL2**. Stop de stopwatch. Hoe lang deed je over twee routers?
+    4. Controleer je werk op WERKPLEK: `controleer FIL1 FIL2`. Voldoen beide? Zo niet: wat ging er mis? (Typfout, vergeten stap, verkeerde volgorde?)
+    5. Vergelijk de twee routers: `vergelijk FIL1 FIL2`. Welke verschillen horen erbij (hostname, adressen), en welke niet?
+
+    ## Deel 2 - Automation-based: met een script
+    1. Zet de commando's van FIL1 in een bestand op WERKPLEK: `nano ~/standaard.txt` (één commando per regel, zonder `configure terminal` en `end`).
+    2. Voer het bestand uit op FIL3 en FIL4, en meet de tijd: `time push ~/standaard.txt FIL3 FIL4`.
+    3. Bekijk de uitvoer goed:
+       - Wat ging er mis op FIL3?
+       - Welke regels zijn daar **wel** uitgevoerd? Kijk met `haal FIL3 "show running-config"`. In wat voor toestand staat FIL3 nu?
+    4. Voer `controleer` uit voor alle routers. push meldde "OK" voor FIL4. Voldoet FIL4 ook aan de standaard? Waarom zag push dat niet?
+    5. Zoek uit hoe FIL3 en FIL4 zo zijn geworden. Tip: dit noemt men **configuration drift**. Iemand heeft ooit met de hand iets veranderd dat nergens is vastgelegd.
+
+    ## Deel 3 - Het script verbeteren
+    1. Pas `~/standaard.txt` aan, zodat FIL3 en FIL4 ook aan de standaard gaan voldoen. Voer het bestand uit op **alle** routers: `push ~/standaard.txt alle`.
+    2. Wat gebeurt er op FIL1 en FIL2, die al goed waren? Kan je het script veilig vaker uitvoeren? Controleer met `controleer` en `haal FIL1 "show access-lists BEHEER"`.
+    3. Kijk naar de regels die je voor FIL3 en FIL4 moest toevoegen. Werkt dit ook bij 250 filialen waarvan je niet weet welke "oude" instellingen er nog op staan? Wat zou het script eigenlijk moeten weten?
+
+    ## Deel 4 - Afweging
+    1. Reken uit: hoe lang kost de standaard met de hand voor **250 filialen**? En met push?
+    2. Stel: in `standaard.txt` staat een typfout in de wildcard van de ACL, bijvoorbeeld `permit 10.53.1.0 255.255.255.0`. Wat gebeurt er als je `push ... alle` uitvoert? Kan je daarna nog via push herstellen? Vergelijk dit met dezelfde fout met de hand op één router. (Je hoeft het niet uit te voeren!)
+    3. Vul de tabel in:
+
+    | | Device-based | Automation-based (script) |
+    |---|---|---|
+    | Tijd per extra router | | |
+    | Kans op typfouten | | |
+    | Gevolg van één fout | | |
+    | Gelijkheid tussen routers | | |
+    | Benodigde kennis | | |
+    | Weet je achteraf wat er veranderd is? | | |
+
+    ## Reflectie
+    1. push werkt **imperatief**: "voer deze stappen uit". Wat is het nadeel daarvan als de beginsituatie per router verschilt?
+    2. Waarom is een controle-hulpmiddel (zoals `controleer`) minstens zo belangrijk als het script zelf?
+    3. Wanneer kies je toch nog voor beheer met de hand? Noem twee situaties.
+  title: Lab 5.3.1 - Een wijziging, vier routers
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1

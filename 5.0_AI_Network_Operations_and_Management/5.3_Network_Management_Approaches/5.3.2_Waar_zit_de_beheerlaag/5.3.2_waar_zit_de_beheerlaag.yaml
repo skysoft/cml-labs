@@ -1,0 +1,1619 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      Inloggen: Ubuntu/Alpine cisco / cisco, routers via de console.
+      Werk vanaf CONTROLLER: curl -s localhost:8080/api
+      Clouddashboard: curl -s http://203.0.113.10/
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -640.0
+    y1: -420.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: CONTROLLER
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /home/cisco/.ssh/beheer_key
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                -----BEGIN OPENSSH PRIVATE KEY-----
+                b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABlwAAAAdzc2gtcn
+                NhAAAAAwEAAQAAAYEAr5IA4ils/Ar3JZ4I9RsjSHtYckcSeHjPfeWFqv1up+zhxUCP5WCs
+                DpsbPJ62kUieuY67O5WpdrmyOoQ+RgOIeiyDU7AHbpLMDj9JmUk0kjLaYU+0pyTupXDEZL
+                md1Red30esbNl/cKrlbbJjZmi3LBpFBsNivytsNd3+Xc2siczGQ/ff3KLNwnJqPQGFp4bu
+                Ac1A14uzykX3D1xkLidoRXPaoKsdoWvA3jHWkwDBNCK/mm6X+VNI/XRVMQFzZath6oev/r
+                dcvroLnCnISQM7ZnqlE2N8AUa69gUKGE3dIylP+l5Q5TEj4zpEc02TAdn40VfMNe58Z7Zi
+                JPPOzOMrTnU9OB16JYCZe0Bxh8q5pfHTcnlhutIPSV0UlVkYTRBnUy6NxPf1oO+gl4GQvB
+                Ndb3a/3EfmxnEQuUqZIcVpUOydK11F4rC3ptQRSRf/9pOpknqsJD2nJkI3I1d/yzTiYsmT
+                lYXJJNh+h8rZXYRyUsy3gtebpXXXvRvyXMcywi9XAAAFiNaWkETWlpBEAAAAB3NzaC1yc2
+                EAAAGBAK+SAOIpbPwK9yWeCPUbI0h7WHJHEnh4z33lhar9bqfs4cVAj+VgrA6bGzyetpFI
+                nrmOuzuVqXa5sjqEPkYDiHosg1OwB26SzA4/SZlJNJIy2mFPtKck7qVwxGS5ndUXnd9HrG
+                zZf3Cq5W2yY2ZotywaRQbDYr8rbDXd/l3NrInMxkP339yizcJyaj0BhaeG7gHNQNeLs8pF
+                9w9cZC4naEVz2qCrHaFrwN4x1pMAwTQiv5pul/lTSP10VTEBc2WrYeqHr/63XL66C5wpyE
+                kDO2Z6pRNjfAFGuvYFChhN3SMpT/peUOUxI+M6RHNNkwHZ+NFXzDXufGe2YiTzzszjK051
+                PTgdeiWAmXtAcYfKuaXx03J5YbrSD0ldFJVZGE0QZ1MujcT39aDvoJeBkLwTXW92v9xH5s
+                ZxELlKmSHFaVDsnStdReKwt6bUEUkX//aTqZJ6rCQ9pyZCNyNXf8s04mLJk5WFySTYfofK
+                2V2EclLMt4LXm6V1170b8lzHMsIvVwAAAAMBAAEAAAGAF8AO+Yk0EoZjN4YA3TNeGwSAiv
+                j9USm6m+PMKLze1r2PLxFURenFbLZjwVgRB2dE/YIG5wEQaxyktRDFodABitFxtIT4BGe8
+                TeMW0DMcdviFHSvcms2+sMen8Z5AcR6gPx+hfhoQCMw9fBDpLGXW/ZLSKp+MwKKdoU3WBp
+                d3ky6N1Yz3DhBB+F9k6rrFe0uf78N11ZKy8BZ13PCZJrsy+k45UYnEWN1MOmKQjdNIz4Yx
+                2DDEwzgWhB7UFWyGUUcVHoC+jIcuTC5pF9O+Q7Laap6AgrcDCR9PwzDhoPV6URzBJ91B+E
+                s0K+Cwu18yzQMrTRyTBgZRJmv7GMTKBeYN0ySwFB22u1Nycqlbvwtk/7zf9SV0mvyuoXQW
+                4G47JLGscJkzN52BNPCzLeli6694u5NBXevQK4SSFIsOSUmjdOrE9ht4wPOJMxhFO0LZzw
+                6Xionw36B8PDnmBuMzofmWp1M9j/WOyeAg4SShF8ztBgDbV5Td8WitJRn+W0mSXAitAAAA
+                wQCAx+CyHe0ZuNytnUphStBjfew4xAws8tfKuVaC7+V1ufMZCRWCRDSicfsHfYv3LVGj0R
+                rgVrbHVKfe1f9B1pgB6mTPaHDPOqc5nG8YHjbycg6DbvVCUkE9cVNxLDHpASAFjNgoU84K
+                aCfCDHL1mm1jlfoCwrG9URpCtFUi35szZ9l4ciFdWxAGNBIhIXHxL8lPlh5fA0hEfu8Vmp
+                VuVx4mS0UXxnHF8IK4chrxyNAkYUJVpqE6pzn4uRrdteIZmFsAAADBAPEgXbqSn+6Sn9oK
+                0towAR/9fGMCehc+0ffiBhSTGmsb036ewh+o/sCwRqUxXvlsfYd1If6+KjA3qtdelwvAZx
+                Txx/UM4uXjYGcRy4yXlis7mv2Zq57KvtqkhXtC9XbSOfUxH9TjZ6VIxIDpmrPhz0WGwYdF
+                44eTrE+Adfh7PeCVeBvFM4KGx44GDpb58XEzeA8aawl+TYh/0azwbFPACQvLG6/MMRBftp
+                ZBx82OZf5oTnHQ5QH2mjmaGu4Uz3qIdQAAAMEAumZwa1YE+mhxFDwIwKuxbtEKN/N1jwD4
+                Ahaw2zpXV0045U6SHqcLGdKNuKDiJiRUZiTnCjvD885P58iuSO/z6FtxqHu17ZY2bv0DYi
+                crEeVIYYs96jWOQIcG83nmhGJ/1D9bzxyo0yfq3pnmjWqASZ1hh8f0c5XdFSoj9bvcnsfo
+                swFQdhKD3a6ZNf3bpOlDzWZr/29TAxEekE/ubZbClonmNlfe3xFtMWFFS7KgubFPxd7Vwk
+                3jwlZbAxtkHT8bAAAADGJlaGVlci1sYWI1MwECAwQFBg==
+                -----END OPENSSH PRIVATE KEY-----
+            - path: /home/cisco/.ssh/config
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                Host *
+                    StrictHostKeyChecking no
+                    UserKnownHostsFile /dev/null
+                    LogLevel ERROR
+                    ConnectTimeout 8
+                    PubkeyAcceptedAlgorithms +ssh-rsa
+                    HostKeyAlgorithms +ssh-rsa
+                    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group14-sha256
+                    IdentityFile ~/.ssh/beheer_key
+            - path: /home/cisco/.beheeraccount
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                controller
+            - path: /home/cisco/routers.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                R-HQ 10.53.20.1
+                R-MAG 10.53.22.2
+            - path: /opt/controller/netlib.py
+              owner: root:root
+              permissions: '0644'
+              defer: true
+              content: |
+                """netlib - kleine SSH-bibliotheek voor de 5.3-labs (pexpect, inloggen met een sleutel)."""
+                import re
+                import subprocess
+                from pathlib import Path
+
+                import pexpect
+
+                ACCOUNT = Path.home().joinpath(".beheeraccount").read_text().strip()
+
+
+                def inventaris(pad=Path.home() / "routers.txt"):
+                    """routers.txt: 'NAAM IP' per regel -> {naam: ip}"""
+                    res = {}
+                    for regel in Path(pad).read_text().splitlines():
+                        delen = regel.split()
+                        if len(delen) >= 2 and not regel.startswith("#"):
+                            res[delen[0]] = delen[1]
+                    return res
+
+
+                def show(ip, commando, timeout=30):
+                    """Eén exec-commando via SSH; geeft (ok, uitvoer)."""
+                    try:
+                        p = subprocess.run(["ssh", "-o", "ConnectTimeout=8", "-o", "BatchMode=yes", f"{ACCOUNT}@{ip}", commando],
+                                           capture_output=True, text=True, timeout=timeout)
+                    except subprocess.TimeoutExpired:
+                        return False, "(time-out)"
+                    uit = p.stdout.replace("\r", "")
+                    return (p.returncode == 0 or bool(uit.strip())), uit
+
+
+                class Router:
+                    """Interactieve sessie voor configuratie (regel voor regel, zoals een mens typt)."""
+
+                    def __init__(self, naam, ip):
+                        self.naam, self.ip, self.s = naam, ip, None
+                        self.prompt = re.compile(r"\r?\n" + re.escape(naam) + r"(\([\w\-]+\))?[#>]")
+
+                    def open(self):
+                        if self.s is not None:
+                            return
+                        self.s = pexpect.spawn("ssh", ["-o", "ConnectTimeout=8", f"{ACCOUNT}@{self.ip}"],
+                                               encoding="utf-8", timeout=30, codec_errors="replace")
+                        i = self.s.expect([self.prompt, "assword:", pexpect.EOF, pexpect.TIMEOUT])
+                        if i != 0:
+                            self.s = None
+                            raise ConnectionError(f"kan niet inloggen op {self.naam} ({self.ip})")
+                        self.cmd("terminal length 0")
+
+                    def cmd(self, commando):
+                        self.s.sendline(commando)
+                        uit = ""
+                        while True:
+                            i = self.s.expect([self.prompt, r"\[confirm\]", pexpect.TIMEOUT, pexpect.EOF])
+                            uit += self.s.before
+                            if i == 0:
+                                break
+                            if i in (2, 3):
+                                uit += "\n(time-out)"
+                                break
+                            self.s.sendline("")
+                        regels = uit.replace("\r", "").split("\n")
+                        return "\n".join(regels[1:]).strip("\n")
+
+                    def configureer(self, regels, stop_bij_fout=True):
+                        """Stuurt configuratieregels. Geeft (aantal_gelukt, fout_of_None)."""
+                        self.open()
+                        self.cmd("configure terminal")
+                        gelukt = 0
+                        try:
+                            for regel in regels:
+                                uit = self.cmd(regel)
+                                if re.search(r"^%|\n%", uit) and "SECURITY WARNING" not in uit:
+                                    fout = (regel, uit.strip().splitlines()[-1] if uit.strip() else uit)
+                                    for l in uit.splitlines():
+                                        if l.startswith("%"):
+                                            fout = (regel, l.strip())
+                                            break
+                                    if stop_bij_fout:
+                                        return gelukt, fout
+                                gelukt += 1
+                            return gelukt, None
+                        finally:
+                            self.cmd("end")
+
+                    def close(self):
+                        if self.s is not None:
+                            self.s.sendline("exit")
+                            self.s.close()
+                            self.s = None
+            - path: /opt/controller/controller.py
+              owner: root:root
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/usr/bin/env python3
+                """Mini-netwerkcontroller voor lab 5.3.2 (Bouwbedrijf Stevig).
+
+                Northbound: REST-API (JSON) op poort 8080  - hier vertel je WAT je wilt (de intentie).
+                Southbound: SSH naar de routers            - hier zet de controller dat om in IOS-commando's.
+                Elke 30 seconden vergelijkt de controller elke router met de intentie en herstelt hij afwijkingen.
+
+                API
+                  GET  /api/intent        de huidige intentie
+                  PUT  /api/intent        nieuwe intentie (JSON, alleen de velden die je wilt wijzigen)
+                  GET  /api/apparaten     inventaris en status per router
+                  GET  /api/log           laatste acties van de controller (?n=20)
+                  POST /api/sync          nu meteen synchroniseren
+                """
+                import json
+                import re
+                import threading
+                import time
+                from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+                from pathlib import Path
+                from urllib.parse import parse_qs, urlparse
+
+                import sys
+                sys.path.insert(0, str(Path(__file__).parent))
+                from netlib import Router, inventaris, show  # noqa: E402
+
+                DATA = Path("/var/lib/controller")
+                INTENT_F = DATA / "intent.json"
+                INTERVAL = 30
+                STANDAARD = {"banner": "Eigendom van Bouwbedrijf Stevig - alleen bevoegd personeel",
+                             "ntp_server": "10.53.20.10", "gastisolatie": False}
+                VELDEN = {"banner": str, "ntp_server": str, "gastisolatie": bool}
+                GAST_ACL = ["deny ip any 10.53.0.0 0.0.255.255", "permit ip any any"]
+
+                lock = threading.Lock()
+                wekker = threading.Event()
+                LOG = []
+                STATUS = {}
+
+
+                def log(apparaat, soort, tekst):
+                    regel = {"tijd": time.strftime("%H:%M:%S"), "apparaat": apparaat, "soort": soort, "tekst": tekst}
+                    LOG.append(regel)
+                    del LOG[:-200]
+                    with open(DATA / "controller.log", "a") as f:
+                        f.write(json.dumps(regel, ensure_ascii=False) + "\n")
+
+
+                def lees_intent():
+                    if INTENT_F.exists():
+                        return json.loads(INTENT_F.read_text())
+                    return dict(STANDAARD)
+
+
+                def blok(cfg, kop):
+                    res, binnen = [], False
+                    for regel in cfg.splitlines():
+                        if regel == kop:
+                            binnen = True
+                            continue
+                        if binnen:
+                            if regel.startswith(" "):
+                                res.append(" ".join(regel.split()))
+                            else:
+                                break
+                    return res
+
+
+                def gast_interfaces(ip):
+                    """Ontdekking: interfaces met 'GAST' in de description zijn gastnetwerken."""
+                    ok, uit = show(ip, "show interfaces description")
+                    res = []
+                    for regel in uit.splitlines():
+                        m = re.match(r"^(\S+)\s+.*\bGAST", regel, re.I)
+                        if m and not regel.startswith("Interface"):
+                            naam = m.group(1)
+                            res.append("Ethernet" + naam[2:] if re.match(r"Et\d", naam) else naam)
+                    return res
+
+
+                def plan(cfg, ip, intent):
+                    """Vergelijk running-config met de intentie -> lijst (reden, commando's)."""
+                    acties = []
+                    m = re.search(r"^banner motd \^C(.*?)\^C", cfg, re.M | re.S)
+                    if not m or m.group(1).strip() != intent["banner"]:
+                        acties.append(("banner wijkt af", [f"banner motd #{intent['banner']}#"]))
+
+                    servers = re.findall(r"^ntp server (\S+)", cfg, re.M)
+                    cmds = [f"no ntp server {s}" for s in servers if s != intent["ntp_server"]]
+                    if intent["ntp_server"] not in servers:
+                        cmds.append(f"ntp server {intent['ntp_server']}")
+                    if cmds:
+                        acties.append(("NTP wijkt af", cmds))
+
+                    gasten = gast_interfaces(ip)
+                    acl_bestaat = "ip access-list extended GAST-ISOLATIE" in cfg
+                    if intent["gastisolatie"]:
+                        regels = [re.sub(r"^\d+ ", "", r) for r in blok(cfg, "ip access-list extended GAST-ISOLATIE")]
+                        if regels != GAST_ACL:
+                            cmds = (["no ip access-list extended GAST-ISOLATIE"] if acl_bestaat else []) + \
+                                   ["ip access-list extended GAST-ISOLATIE"] + [f" {r}" for r in GAST_ACL]
+                            acties.append(("gast-ACL ontbreekt of wijkt af", cmds))
+                        for intf in gasten:
+                            if "ip access-group GAST-ISOLATIE in" not in blok(cfg, f"interface {intf}"):
+                                acties.append((f"gastisolatie niet actief op {intf}",
+                                               [f"interface {intf}", " ip access-group GAST-ISOLATIE in"]))
+                    else:
+                        for intf in gasten:
+                            if "ip access-group GAST-ISOLATIE in" in blok(cfg, f"interface {intf}"):
+                                acties.append((f"gastisolatie staat uit in de intentie ({intf})",
+                                               [f"interface {intf}", " no ip access-group GAST-ISOLATIE in"]))
+                        if acl_bestaat:
+                            acties.append(("gast-ACL is niet meer nodig", ["no ip access-list extended GAST-ISOLATIE"]))
+                    return acties, gasten
+
+
+                def sync(reden="periodiek"):
+                    with lock:
+                        intent = lees_intent()
+                        for naam, ip in inventaris(DATA / "inventaris.txt").items():
+                            st = STATUS.setdefault(naam, {"beheeradres": ip})
+                            ok, cfg = show(ip, "show running-config")
+                            st["laatste_controle"] = time.strftime("%H:%M:%S")
+                            if not ok or "hostname" not in cfg:
+                                if st.get("bereikbaar", True):
+                                    log(naam, "FOUT", "router niet bereikbaar via SSH")
+                                st.update(bereikbaar=False, voldoet_aan_intentie=None)
+                                continue
+                            if st.get("bereikbaar") is False:
+                                log(naam, "INFO", "router weer bereikbaar")
+                            elif "bereikbaar" not in st:
+                                log(naam, "INFO", f"router ontdekt op {ip}")
+                            st["bereikbaar"] = True
+                            acties, gasten = plan(cfg, ip, intent)
+                            st["gastinterfaces"] = gasten
+                            if not acties:
+                                st["voldoet_aan_intentie"] = True
+                                continue
+                            r = Router(naam, ip)
+                            try:
+                                for waarom, cmds in acties:
+                                    soort = "WIJZIGING" if reden == "nieuwe intentie" else "HERSTEL"
+                                    log(naam, soort, f"{waarom} -> {' | '.join(c.strip() for c in cmds)}")
+                                    gelukt, fout = r.configureer(cmds)
+                                    if fout:
+                                        log(naam, "FOUT", f"router weigerde '{fout[0].strip()}': {fout[1]}")
+                                r.close()
+                                st["voldoet_aan_intentie"] = True
+                                st["laatste_wijziging"] = time.strftime("%H:%M:%S")
+                            except ConnectionError as e:
+                                log(naam, "FOUT", str(e))
+                                st["voldoet_aan_intentie"] = False
+
+
+                def lus():
+                    time.sleep(5)
+                    log("controller", "INFO", "controller gestart")
+                    reden = "periodiek"
+                    while True:
+                        try:
+                            sync(reden)
+                        except Exception as e:  # de controller mag niet stoppen
+                            log("controller", "FOUT", f"interne fout: {e}")
+                        reden = "nieuwe intentie" if wekker.wait(INTERVAL) else "periodiek"
+                        wekker.clear()
+
+
+                class Api(BaseHTTPRequestHandler):
+                    def antwoord(self, code, data):
+                        body = (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
+                        self.send_response(code)
+                        self.send_header("Content-Type", "application/json")
+                        self.send_header("Content-Length", str(len(body)))
+                        self.end_headers()
+                        self.wfile.write(body)
+
+                    def log_message(self, *a):
+                        pass
+
+                    def do_GET(self):
+                        u = urlparse(self.path)
+                        if u.path == "/api/intent":
+                            return self.antwoord(200, lees_intent())
+                        if u.path == "/api/apparaten":
+                            return self.antwoord(200, STATUS)
+                        if u.path == "/api/log":
+                            n = int(parse_qs(u.query).get("n", ["20"])[0])
+                            return self.antwoord(200, LOG[-n:])
+                        if u.path in ("/", "/api"):
+                            return self.antwoord(200, {"controller": "Bouwbedrijf Stevig", "api": [
+                                "GET /api/intent", "PUT /api/intent", "GET /api/apparaten", "GET /api/log?n=20", "POST /api/sync"]})
+                        self.antwoord(404, {"fout": f"onbekend pad {u.path}"})
+
+                    def do_PUT(self):
+                        if urlparse(self.path).path != "/api/intent":
+                            return self.antwoord(405, {"fout": "PUT kan alleen op /api/intent"})
+                        try:
+                            lengte = int(self.headers.get("Content-Length", 0))
+                            nieuw = json.loads(self.rfile.read(lengte) or b"{}")
+                            if not isinstance(nieuw, dict):
+                                raise ValueError("verwacht een JSON-object, bijvoorbeeld {\"gastisolatie\": true}")
+                        except (ValueError, json.JSONDecodeError) as e:
+                            return self.antwoord(400, {"fout": f"ongeldige JSON: {e}"})
+                        for k, v in nieuw.items():
+                            if k not in VELDEN:
+                                return self.antwoord(400, {"fout": f"onbekend veld '{k}'", "toegestaan": list(VELDEN)})
+                            if not isinstance(v, VELDEN[k]):
+                                return self.antwoord(400, {"fout": f"veld '{k}' moet van type {VELDEN[k].__name__} zijn"})
+                        intent = lees_intent()
+                        intent.update(nieuw)
+                        INTENT_F.write_text(json.dumps(intent, indent=2, ensure_ascii=False))
+                        log("controller", "INTENTIE", f"nieuwe intentie ontvangen: {json.dumps(nieuw, ensure_ascii=False)}")
+                        wekker.set()
+                        self.antwoord(200, {"status": "intentie opgeslagen, de controller voert hem binnen enkele seconden uit",
+                                            "intent": intent})
+
+                    def do_POST(self):
+                        if urlparse(self.path).path == "/api/sync":
+                            wekker.set()
+                            return self.antwoord(202, {"status": "synchronisatie gestart"})
+                        self.antwoord(404, {"fout": "onbekend pad"})
+
+
+                if __name__ == "__main__":
+                    DATA.mkdir(parents=True, exist_ok=True)
+                    threading.Thread(target=lus, daemon=True).start()
+                    ThreadingHTTPServer(("0.0.0.0", 8080), Api).serve_forever()
+            - path: /opt/controller/inventaris.txt
+              owner: root:root
+              permissions: '0644'
+              defer: true
+              content: |
+                R-HQ 10.53.20.1
+                R-MAG 10.53.22.2
+            - path: /etc/systemd/system/controller.service
+              owner: root:root
+              permissions: '0644'
+              defer: true
+              content: |
+                [Unit]
+                Description=Mini-netwerkcontroller (lab 5.3.2)
+                After=network-online.target
+                [Service]
+                User=cisco
+                ExecStart=/usr/bin/python3 /opt/controller/controller.py
+                Restart=always
+                [Install]
+                WantedBy=multi-user.target
+            - path: /usr/local/bin/haal
+              owner: root:root
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/bin/bash
+                # haal <router> ["commando"]  - toont uitvoer van een router via SSH (met een sleutel, zonder wachtwoord)
+                if [ -z "$1" ]; then echo "gebruik: haal <router> [\"commando\"]   routers: $(cut -d' ' -f1 ~/routers.txt | tr '\n' ' ')"; exit 1; fi
+                IP=$(awk -v r="$1" '$1==r {print $2}' ~/routers.txt)
+                [ -z "$IP" ] && { echo "Onbekende router: $1"; exit 1; }
+                CMD=${2:-show running-config}
+                OUT=$(ssh -i ~/.ssh/beheer_key "$(cat ~/.beheeraccount)"@"$IP" "$CMD" 2>/dev/null | tr -d '\r')
+                RC=$?
+                [ "$RC" -ne 0 ] && [ -z "$OUT" ] && { echo "[!] Geen verbinding met $1 ($IP)" >&2; exit 1; }
+                echo "$OUT"
+          runcmd:
+            - chown -R cisco:cisco /home/cisco
+            - mkdir -p /var/lib/controller
+            - cp /opt/controller/inventaris.txt /var/lib/controller/
+            - chown -R cisco:cisco /var/lib/controller
+            - systemctl daemon-reload
+            - systemctl enable --now controller
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                addresses: [10.53.20.10/24]
+                routes:
+                  - to: default
+                    via: 10.53.20.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: CONTROLLER
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -560
+    y: -160
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname KANTOOR-PC
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.53.20.20/24 dev eth0
+          ip route add default via 10.53.20.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: KANTOOR-PC
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -560
+    y: 0
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration: []
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: SW-KANTOOR
+    node_definition: unmanaged_switch
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -400
+    y: -80
+    interfaces:
+      - id: i0
+        label: port0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i1
+        label: port1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i2
+        label: port2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i3
+        label: port3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R-HQ
+          ip domain name stevig.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          username controller privilege 15
+          ip ssh pubkey-chain
+           username controller
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQCvkgDiKWz8Cvclngj1GyNIe1hyRxJ4eM995YWq/W6n
+            7OHFQI/lYKwOmxs8nraRSJ65jrs7lal2ubI6hD5GA4h6LINTsAdukswOP0mZSTSSMtphT7Sn
+            JO6lcMRkuZ3VF53fR6xs2X9wquVtsmNmaLcsGkUGw2K/K2w13f5dzayJzMZD99/cos3Ccmo9
+            AYWnhu4BzUDXi7PKRfcPXGQuJ2hFc9qgqx2ha8DeMdaTAME0Ir+abpf5U0j9dFUxAXNlq2Hq
+            h6/+t1y+ugucKchJAztmeqUTY3wBRrr2BQoYTd0jKU/6XlDlMSPjOkRzTZMB2fjRV8w17nxn
+            tmIk887M4ytOdT04HXolgJl7QHGHyrml8dNyeWG60g9JXRSVWRhNEGdTLo3E9/Wg76CXgZC8
+            E11vdr/cR+bGcRC5SpkhxWlQ7J0rXUXisLem1BFJF//2k6mSeqwkPacmQjcjV3/LNOJiyZOV
+            hckk2H6HytldhHJSzLeC15uldde9G/JcxzLCL1c=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+
+          interface Ethernet0/0
+           description LAN kantoor
+           ip address 10.53.20.1 255.255.255.0
+           ip nat inside
+           no shutdown
+          interface Ethernet0/1
+           description GAST wifi hoofdkantoor
+           ip address 10.53.21.1 255.255.255.0
+           ip nat inside
+           no shutdown
+          interface Ethernet0/2
+           description naar R-MAG
+           ip address 10.53.22.1 255.255.255.252
+           ip nat inside
+           no shutdown
+          interface Ethernet0/3
+           description internet
+           ip address 198.51.100.2 255.255.255.252
+           ip nat outside
+           no shutdown
+          ip access-list standard NAT
+           permit 10.53.0.0 0.0.255.255
+          ip nat inside source list NAT interface Ethernet0/3 overload
+          ip route 0.0.0.0 0.0.0.0 198.51.100.1
+          router ospf 1
+           router-id 1.1.1.1
+           passive-interface Ethernet0/0
+           passive-interface Ethernet0/1
+           network 10.53.20.0 0.0.0.255 area 0
+           network 10.53.21.0 0.0.0.255 area 0
+           network 10.53.22.0 0.0.0.3 area 0
+           default-information originate
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: R-HQ
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: -80
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname GAST-PC1
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.53.21.10/24 dev eth0
+          ip route add default via 10.53.21.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: GAST-PC1
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: 120
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R-MAG
+          ip domain name stevig.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          username controller privilege 15
+          ip ssh pubkey-chain
+           username controller
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQCvkgDiKWz8Cvclngj1GyNIe1hyRxJ4eM995YWq/W6n
+            7OHFQI/lYKwOmxs8nraRSJ65jrs7lal2ubI6hD5GA4h6LINTsAdukswOP0mZSTSSMtphT7Sn
+            JO6lcMRkuZ3VF53fR6xs2X9wquVtsmNmaLcsGkUGw2K/K2w13f5dzayJzMZD99/cos3Ccmo9
+            AYWnhu4BzUDXi7PKRfcPXGQuJ2hFc9qgqx2ha8DeMdaTAME0Ir+abpf5U0j9dFUxAXNlq2Hq
+            h6/+t1y+ugucKchJAztmeqUTY3wBRrr2BQoYTd0jKU/6XlDlMSPjOkRzTZMB2fjRV8w17nxn
+            tmIk887M4ytOdT04HXolgJl7QHGHyrml8dNyeWG60g9JXRSVWRhNEGdTLo3E9/Wg76CXgZC8
+            E11vdr/cR+bGcRC5SpkhxWlQ7J0rXUXisLem1BFJF//2k6mSeqwkPacmQjcjV3/LNOJiyZOV
+            hckk2H6HytldhHJSzLeC15uldde9G/JcxzLCL1c=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+
+          interface Ethernet0/0
+           description naar R-HQ
+           ip address 10.53.22.2 255.255.255.252
+           no shutdown
+          interface Ethernet0/1
+           description LAN magazijn
+           ip address 10.53.23.1 255.255.255.0
+           no shutdown
+          interface Ethernet0/2
+           description GAST kantine magazijn
+           ip address 10.53.24.1 255.255.255.0
+           no shutdown
+          router ospf 1
+           router-id 2.2.2.2
+           passive-interface Ethernet0/1
+           passive-interface Ethernet0/2
+           network 10.53.22.0 0.0.0.3 area 0
+           network 10.53.23.0 0.0.0.255 area 0
+           network 10.53.24.0 0.0.0.255 area 0
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: R-MAG
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: 280
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname MAG-PC
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.53.23.10/24 dev eth0
+          ip route add default via 10.53.23.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: null
+    label: MAG-PC
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -440
+    y: 280
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname GAST-PC2
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.53.24.10/24 dev eth0
+          ip route add default via 10.53.24.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n7
+    image_definition: null
+    label: GAST-PC2
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: 440
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname ISP
+          interface Ethernet0/0
+           description klant Stevig hoofdkantoor
+           ip address 198.51.100.1 255.255.255.252
+           no shutdown
+          interface Ethernet0/1
+           description datacenter clouddienst
+           ip address 203.0.113.1 255.255.255.0
+           no shutdown
+          interface Ethernet0/2
+           description klant Stevig filiaal Deventer
+           ip address 198.51.100.5 255.255.255.252
+           no shutdown
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n8
+    image_definition: null
+    label: ISP
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 80
+    y: -80
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: CLOUD
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /home/cisco/.ssh/beheer_key
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                -----BEGIN OPENSSH PRIVATE KEY-----
+                b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABlwAAAAdzc2gtcn
+                NhAAAAAwEAAQAAAYEAr5IA4ils/Ar3JZ4I9RsjSHtYckcSeHjPfeWFqv1up+zhxUCP5WCs
+                DpsbPJ62kUieuY67O5WpdrmyOoQ+RgOIeiyDU7AHbpLMDj9JmUk0kjLaYU+0pyTupXDEZL
+                md1Red30esbNl/cKrlbbJjZmi3LBpFBsNivytsNd3+Xc2siczGQ/ff3KLNwnJqPQGFp4bu
+                Ac1A14uzykX3D1xkLidoRXPaoKsdoWvA3jHWkwDBNCK/mm6X+VNI/XRVMQFzZath6oev/r
+                dcvroLnCnISQM7ZnqlE2N8AUa69gUKGE3dIylP+l5Q5TEj4zpEc02TAdn40VfMNe58Z7Zi
+                JPPOzOMrTnU9OB16JYCZe0Bxh8q5pfHTcnlhutIPSV0UlVkYTRBnUy6NxPf1oO+gl4GQvB
+                Ndb3a/3EfmxnEQuUqZIcVpUOydK11F4rC3ptQRSRf/9pOpknqsJD2nJkI3I1d/yzTiYsmT
+                lYXJJNh+h8rZXYRyUsy3gtebpXXXvRvyXMcywi9XAAAFiNaWkETWlpBEAAAAB3NzaC1yc2
+                EAAAGBAK+SAOIpbPwK9yWeCPUbI0h7WHJHEnh4z33lhar9bqfs4cVAj+VgrA6bGzyetpFI
+                nrmOuzuVqXa5sjqEPkYDiHosg1OwB26SzA4/SZlJNJIy2mFPtKck7qVwxGS5ndUXnd9HrG
+                zZf3Cq5W2yY2ZotywaRQbDYr8rbDXd/l3NrInMxkP339yizcJyaj0BhaeG7gHNQNeLs8pF
+                9w9cZC4naEVz2qCrHaFrwN4x1pMAwTQiv5pul/lTSP10VTEBc2WrYeqHr/63XL66C5wpyE
+                kDO2Z6pRNjfAFGuvYFChhN3SMpT/peUOUxI+M6RHNNkwHZ+NFXzDXufGe2YiTzzszjK051
+                PTgdeiWAmXtAcYfKuaXx03J5YbrSD0ldFJVZGE0QZ1MujcT39aDvoJeBkLwTXW92v9xH5s
+                ZxELlKmSHFaVDsnStdReKwt6bUEUkX//aTqZJ6rCQ9pyZCNyNXf8s04mLJk5WFySTYfofK
+                2V2EclLMt4LXm6V1170b8lzHMsIvVwAAAAMBAAEAAAGAF8AO+Yk0EoZjN4YA3TNeGwSAiv
+                j9USm6m+PMKLze1r2PLxFURenFbLZjwVgRB2dE/YIG5wEQaxyktRDFodABitFxtIT4BGe8
+                TeMW0DMcdviFHSvcms2+sMen8Z5AcR6gPx+hfhoQCMw9fBDpLGXW/ZLSKp+MwKKdoU3WBp
+                d3ky6N1Yz3DhBB+F9k6rrFe0uf78N11ZKy8BZ13PCZJrsy+k45UYnEWN1MOmKQjdNIz4Yx
+                2DDEwzgWhB7UFWyGUUcVHoC+jIcuTC5pF9O+Q7Laap6AgrcDCR9PwzDhoPV6URzBJ91B+E
+                s0K+Cwu18yzQMrTRyTBgZRJmv7GMTKBeYN0ySwFB22u1Nycqlbvwtk/7zf9SV0mvyuoXQW
+                4G47JLGscJkzN52BNPCzLeli6694u5NBXevQK4SSFIsOSUmjdOrE9ht4wPOJMxhFO0LZzw
+                6Xionw36B8PDnmBuMzofmWp1M9j/WOyeAg4SShF8ztBgDbV5Td8WitJRn+W0mSXAitAAAA
+                wQCAx+CyHe0ZuNytnUphStBjfew4xAws8tfKuVaC7+V1ufMZCRWCRDSicfsHfYv3LVGj0R
+                rgVrbHVKfe1f9B1pgB6mTPaHDPOqc5nG8YHjbycg6DbvVCUkE9cVNxLDHpASAFjNgoU84K
+                aCfCDHL1mm1jlfoCwrG9URpCtFUi35szZ9l4ciFdWxAGNBIhIXHxL8lPlh5fA0hEfu8Vmp
+                VuVx4mS0UXxnHF8IK4chrxyNAkYUJVpqE6pzn4uRrdteIZmFsAAADBAPEgXbqSn+6Sn9oK
+                0towAR/9fGMCehc+0ffiBhSTGmsb036ewh+o/sCwRqUxXvlsfYd1If6+KjA3qtdelwvAZx
+                Txx/UM4uXjYGcRy4yXlis7mv2Zq57KvtqkhXtC9XbSOfUxH9TjZ6VIxIDpmrPhz0WGwYdF
+                44eTrE+Adfh7PeCVeBvFM4KGx44GDpb58XEzeA8aawl+TYh/0azwbFPACQvLG6/MMRBftp
+                ZBx82OZf5oTnHQ5QH2mjmaGu4Uz3qIdQAAAMEAumZwa1YE+mhxFDwIwKuxbtEKN/N1jwD4
+                Ahaw2zpXV0045U6SHqcLGdKNuKDiJiRUZiTnCjvD885P58iuSO/z6FtxqHu17ZY2bv0DYi
+                crEeVIYYs96jWOQIcG83nmhGJ/1D9bzxyo0yfq3pnmjWqASZ1hh8f0c5XdFSoj9bvcnsfo
+                swFQdhKD3a6ZNf3bpOlDzWZr/29TAxEekE/ubZbClonmNlfe3xFtMWFFS7KgubFPxd7Vwk
+                3jwlZbAxtkHT8bAAAADGJlaGVlci1sYWI1MwECAwQFBg==
+                -----END OPENSSH PRIVATE KEY-----
+            - path: /home/cisco/.ssh/config
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                Host *
+                    StrictHostKeyChecking no
+                    UserKnownHostsFile /dev/null
+                    LogLevel ERROR
+                    ConnectTimeout 8
+                    PubkeyAcceptedAlgorithms +ssh-rsa
+                    HostKeyAlgorithms +ssh-rsa
+                    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group14-sha256
+                    IdentityFile ~/.ssh/beheer_key
+            - path: /home/cisco/.beheeraccount
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                controller
+            - path: /opt/cloud/cloud.py
+              owner: root:root
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/usr/bin/env python3
+                """Mini-clouddashboard voor lab 5.3.2 (draait 'bij de leverancier', op het internet).
+
+                Apparaten halen zelf hun configuratie op (pull):   GET /config/<naam>.txt
+                De cloud kan zelf geen verbinding met een apparaat maken: het apparaat zit achter NAT.
+
+                Dashboard en API (voor de beheerder, vanaf elke plek met internet)
+                  GET  /                          overzicht (tekst)
+                  GET  /api/apparaten/<naam>      instellingen van een apparaat
+                  PUT  /api/apparaten/<naam>      instellingen wijzigen (JSON)
+                  GET  /api/log                   wie heeft wanneer wat opgehaald
+                """
+                import json
+                import threading
+                import time
+                from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+                from pathlib import Path
+                from urllib.parse import urlparse
+
+                DATA = Path("/var/lib/clouddashboard")
+                DB = DATA / "apparaten.json"
+                OFFLINE_NA = 150
+                VELDEN = {"banner": str, "ntp_server": str, "lan_beschrijving": str}
+                lock = threading.Lock()
+                LOG = []
+
+                START = {"FILIAAL-R": {"instellingen": {"banner": "Filiaal Deventer - beheerd via de cloud",
+                                                        "ntp_server": "203.0.113.10",
+                                                        "lan_beschrijving": "LAN filiaal Deventer"},
+                                       "versie": 1, "opgehaald_versie": 0, "laatst_gezien": None, "gezien_vanaf": None,
+                                       "verwijderen": []}}
+
+
+                def laad():
+                    return json.loads(DB.read_text()) if DB.exists() else json.loads(json.dumps(START))
+
+
+                def bewaar(db):
+                    DB.write_text(json.dumps(db, indent=2, ensure_ascii=False))
+
+
+                def log(tekst):
+                    LOG.append(f"{time.strftime('%H:%M:%S')} {tekst}")
+                    del LOG[:-200]
+
+
+                def snippet(app):
+                    s = app["instellingen"]
+                    regels = list(app.get("verwijderen", []))
+                    regels += [f"banner motd #{s['banner']}#",
+                               f"ntp server {s['ntp_server']}",
+                               "interface Ethernet0/1",
+                               f" description {s['lan_beschrijving']}",
+                               "end"]
+                    return "\n".join(regels) + "\n"
+
+
+                def dashboard(db):
+                    nu = time.time()
+                    uit = [f"CLOUD DASHBOARD - Bouwbedrijf Stevig                    {time.strftime('%d-%m-%Y %H:%M:%S')}",
+                           "=" * 78,
+                           f"{'apparaat':12}{'status':9}{'laatst gezien':17}{'gezien vanaf':16}{'configuratie'}",
+                           "-" * 78]
+                    for naam, a in db.items():
+                        if a["laatst_gezien"] is None:
+                            status, gezien = "nooit", "-"
+                        else:
+                            sec = int(nu - a["laatst_gezien"])
+                            status = "online" if sec <= OFFLINE_NA else "OFFLINE"
+                            gezien = f"{sec} s geleden"
+                        conf = "actueel" if a["opgehaald_versie"] >= a["versie"] else \
+                            f"versie {a['versie']} wacht op ophalen (apparaat heeft {a['opgehaald_versie']})"
+                        uit.append(f"{naam:12}{status:9}{gezien:17}{(a['gezien_vanaf'] or '-'):16}{conf}")
+                    uit.append("")
+                    for naam, a in db.items():
+                        uit.append(f"Instellingen {naam} (versie {a['versie']}):")
+                        uit += [f"   {k:18}{v}" for k, v in a["instellingen"].items()]
+                    return "\n".join(uit) + "\n"
+
+
+                class Web(BaseHTTPRequestHandler):
+                    def stuur(self, code, tekst, soort="text/plain; charset=utf-8"):
+                        body = tekst.encode()
+                        self.send_response(code)
+                        self.send_header("Content-Type", soort)
+                        self.send_header("Content-Length", str(len(body)))
+                        self.end_headers()
+                        self.wfile.write(body)
+
+                    def json(self, code, data):
+                        self.stuur(code, json.dumps(data, indent=2, ensure_ascii=False) + "\n", "application/json")
+
+                    def log_message(self, *a):
+                        pass
+
+                    def do_GET(self):
+                        p = urlparse(self.path).path
+                        with lock:
+                            db = laad()
+                            if p.startswith("/config/") and p.endswith(".txt"):
+                                naam = p[len("/config/"):-4]
+                                if naam not in db:
+                                    log(f"onbekend apparaat '{naam}' probeerde config op te halen vanaf {self.client_address[0]}")
+                                    return self.stuur(404, "! onbekend apparaat\n")
+                                a = db[naam]
+                                tekst = snippet(a)
+                                if a["opgehaald_versie"] < a["versie"]:
+                                    log(f"{naam} haalde NIEUWE configuratie op (versie {a['versie']}) vanaf {self.client_address[0]}")
+                                a.update(laatst_gezien=time.time(), gezien_vanaf=self.client_address[0],
+                                         opgehaald_versie=a["versie"], verwijderen=[])
+                                bewaar(db)
+                                return self.stuur(200, tekst)
+                            if p == "/":
+                                return self.stuur(200, dashboard(db))
+                            if p == "/api/log":
+                                return self.json(200, LOG[-30:])
+                            if p.startswith("/api/apparaten/"):
+                                naam = p.rsplit("/", 1)[1]
+                                if naam not in db:
+                                    return self.json(404, {"fout": f"onbekend apparaat {naam}"})
+                                return self.json(200, {"apparaat": naam, "versie": db[naam]["versie"], **db[naam]["instellingen"]})
+                            if p in ("/api", "/api/apparaten"):
+                                return self.json(200, {"apparaten": list(db)})
+                        self.stuur(404, "niet gevonden\n")
+
+                    def do_PUT(self):
+                        p = urlparse(self.path).path
+                        if not p.startswith("/api/apparaten/"):
+                            return self.json(405, {"fout": "PUT kan alleen op /api/apparaten/<naam>"})
+                        naam = p.rsplit("/", 1)[1]
+                        try:
+                            nieuw = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+                            assert isinstance(nieuw, dict)
+                        except (ValueError, AssertionError):
+                            return self.json(400, {"fout": "ongeldige JSON, verwacht bijvoorbeeld {\"banner\": \"tekst\"}"})
+                        with lock:
+                            db = laad()
+                            if naam not in db:
+                                return self.json(404, {"fout": f"onbekend apparaat {naam}"})
+                            for k, v in nieuw.items():
+                                if k not in VELDEN or not isinstance(v, VELDEN[k]):
+                                    return self.json(400, {"fout": f"onbekend of ongeldig veld '{k}'", "toegestaan": list(VELDEN)})
+                            a = db[naam]
+                            oud = a["instellingen"].get("ntp_server")
+                            if "ntp_server" in nieuw and nieuw["ntp_server"] != oud:
+                                a.setdefault("verwijderen", []).append(f"no ntp server {oud}")
+                            a["instellingen"].update(nieuw)
+                            a["versie"] += 1
+                            bewaar(db)
+                            log(f"beheerder wijzigde {naam} via het dashboard vanaf {self.client_address[0]}: {json.dumps(nieuw, ensure_ascii=False)}")
+                        self.json(200, {"status": f"opgeslagen als versie {a['versie']}. {naam} haalt dit zelf op bij de volgende check-in.",
+                                        "instellingen": a["instellingen"]})
+
+
+                if __name__ == "__main__":
+                    DATA.mkdir(parents=True, exist_ok=True)
+                    if not DB.exists():
+                        bewaar(laad())
+                    ThreadingHTTPServer(("0.0.0.0", 80), Web).serve_forever()
+            - path: /etc/systemd/system/clouddashboard.service
+              owner: root:root
+              permissions: '0644'
+              defer: true
+              content: |
+                [Unit]
+                Description=Mini-clouddashboard (lab 5.3.2)
+                After=network-online.target
+                [Service]
+                ExecStart=/usr/bin/python3 /opt/cloud/cloud.py
+                Restart=always
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - chown -R cisco:cisco /home/cisco
+            - systemctl daemon-reload
+            - systemctl enable --now clouddashboard
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                addresses: [203.0.113.10/24]
+                routes:
+                  - to: default
+                    via: 203.0.113.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n9
+    image_definition: null
+    label: CLOUD
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 80
+    y: -280
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname MODEM
+          interface Ethernet0/0
+           description internet (provider)
+           ip address 198.51.100.6 255.255.255.252
+           ip nat outside
+           no shutdown
+          interface Ethernet0/1
+           description thuisnetwerk filiaal
+           ip address 192.168.1.1 255.255.255.0
+           ip nat inside
+           no shutdown
+          ip access-list standard NAT
+           permit 192.168.1.0 0.0.0.255
+           permit 10.53.40.0 0.0.0.255
+          ip nat inside source list NAT interface Ethernet0/0 overload
+          ip route 0.0.0.0 0.0.0.0 198.51.100.5
+          ip route 10.53.40.0 255.255.255.0 192.168.1.2
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n10
+    image_definition: null
+    label: MODEM
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 320
+    y: -80
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname FILIAAL-R
+          file prompt quiet
+          logging buffered 64000
+          logging console errors
+          interface Loopback1
+           description kassaserver (gesimuleerd)
+           ip address 10.53.41.1 255.255.255.0
+          interface Ethernet0/0
+           description naar modem
+           ip address 192.168.1.2 255.255.255.0
+           no shutdown
+          interface Ethernet0/1
+           ip address 10.53.40.1 255.255.255.0
+           no shutdown
+          ip route 0.0.0.0 0.0.0.0 192.168.1.1
+          event manager applet CLOUD-CHECKIN
+           description haalt elke 60 seconden de instellingen op bij het clouddashboard
+           event timer watchdog time 60
+           action 1.0 cli command "enable"
+           action 2.0 cli command "copy http://203.0.113.10/config/FILIAAL-R.txt running-config"
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n11
+    image_definition: null
+    label: FILIAAL-R
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 520
+    y: -80
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname FILIAAL-PC
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.53.40.10/24 dev eth0
+          ip route add default via 10.53.40.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n12
+    image_definition: null
+    label: FILIAAL-PC
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 520
+    y: 120
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n2
+    i1: i0
+    i2: i0
+    conditioning: {}
+    label: CONTROLLER-ens2<->SW-KANTOOR-port0
+  - id: l1
+    n1: n1
+    n2: n2
+    i1: i0
+    i2: i1
+    conditioning: {}
+    label: KANTOOR-PC-eth0<->SW-KANTOOR-port1
+  - id: l2
+    n1: n2
+    n2: n3
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: SW-KANTOOR-port2<->R-HQ-Ethernet0/0
+  - id: l3
+    n1: n3
+    n2: n4
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: R-HQ-Ethernet0/1<->GAST-PC1-eth0
+  - id: l4
+    n1: n3
+    n2: n5
+    i1: i3
+    i2: i1
+    conditioning: {}
+    label: R-HQ-Ethernet0/2<->R-MAG-Ethernet0/0
+  - id: l5
+    n1: n5
+    n2: n6
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: R-MAG-Ethernet0/1<->MAG-PC-eth0
+  - id: l6
+    n1: n5
+    n2: n7
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: R-MAG-Ethernet0/2<->GAST-PC2-eth0
+  - id: l7
+    n1: n3
+    n2: n8
+    i1: i4
+    i2: i1
+    conditioning: {}
+    label: R-HQ-Ethernet0/3<->ISP-Ethernet0/0
+  - id: l8
+    n1: n8
+    n2: n9
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: ISP-Ethernet0/1<->CLOUD-ens2
+  - id: l9
+    n1: n8
+    n2: n10
+    i1: i3
+    i2: i1
+    conditioning: {}
+    label: ISP-Ethernet0/2<->MODEM-Ethernet0/0
+  - id: l10
+    n1: n10
+    n2: n11
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: MODEM-Ethernet0/1<->FILIAAL-R-Ethernet0/0
+  - id: l11
+    n1: n11
+    n2: n12
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: FILIAAL-R-Ethernet0/1<->FILIAAL-PC-eth0
+lab:
+  description: 'Onderzoekslab netwerkbeheer: controller-based (on-premises controller
+    met northbound REST-API en southbound SSH) versus cloud-based (apparaat haalt
+    zelf configuratie op door NAT heen).'
+  notes: |-
+    # Lab 5.3.2 - Waar zit de beheerlaag?
+
+    ## Situatie
+    **Bouwbedrijf Stevig** gebruikt twee manieren van centraal beheer:
+    - **Hoofdkantoor en magazijn:** een **controller** in het eigen serverhok (controller-based). De beheerder vertelt de controller via een API *wat* hij wil (de intentie). De controller zet dat zelf om in configuratie voor de routers R-HQ en R-MAG.
+    - **Filiaal Deventer:** een router die **vanuit de cloud** wordt beheerd (cloud-based). Het dashboard draait bij een leverancier op het internet. De router FILIAAL-R zit achter het modem van de provider (NAT).
+
+    ## Topologie
+    | Apparaat | Adres | Rol |
+    |---|---|---|
+    | CONTROLLER (Ubuntu) | 10.53.20.10 | controller + beheerwerkplek (API op poort 8080) |
+    | KANTOOR-PC | 10.53.20.20 | pc op kantoor |
+    | GAST-PC1 | 10.53.21.10 | gast op de wifi van het hoofdkantoor (R-HQ Ethernet0/1) |
+    | MAG-PC | 10.53.23.10 | pc in het magazijn |
+    | GAST-PC2 | 10.53.24.10 | gast in de kantine van het magazijn (R-MAG Ethernet0/2) |
+    | R-HQ / R-MAG | 10.53.20.1 / 10.53.22.2 | beheerd door de controller (SSH) |
+    | ISP | 198.51.100.1 / .5, 203.0.113.1 | internetprovider (niet van jou) |
+    | CLOUD (Ubuntu) | 203.0.113.10 | clouddashboard van de leverancier |
+    | MODEM | 198.51.100.6 (publiek) / 192.168.1.1 | modem met NAT op het filiaal |
+    | FILIAAL-R | 192.168.1.2, LAN 10.53.40.1 | beheerd vanuit de cloud |
+    | FILIAAL-PC | 10.53.40.10 | pc op het filiaal |
+
+    Inloggen: alle Ubuntu- en Alpine-nodes `cisco` / `cisco`; routers via de console. Je werkt vanaf **CONTROLLER**.
+    Tip: de API geeft JSON terug. Gebruik `curl -s`.
+
+    ## Deel 1 - De controller verkennen (northbound)
+    1. Vraag op CONTROLLER op wat de controller kan: `curl -s localhost:8080/api`
+    2. Bekijk de intentie: `curl -s localhost:8080/api/intent`. Hoe staat de gastisolatie ingesteld?
+    3. Bekijk de apparaten: `curl -s localhost:8080/api/apparaten`. Welke interfaces heeft de controller als gastnetwerk herkend? Hoe weet hij dat? (Kijk op R-HQ en R-MAG naar `show interfaces description`.)
+    4. Bekijk het logboek: `curl -s localhost:8080/api/log`. De controller heeft na het opstarten al iets gedaan. Wat? Controleer het op R-HQ (`show running-config | include banner|ntp`).
+    5. Probleem: test op **GAST-PC1** `ping 10.53.20.20` (KANTOOR-PC) en `ping 10.53.23.10` (MAG-PC). Gasten kunnen bij interne apparatuur!
+
+    ## Deel 2 - Een intentie doorvoeren
+    1. Zet de gastisolatie aan via de API:
+       `curl -s -X PUT localhost:8080/api/intent -d '{"gastisolatie": true}'`
+    2. Lees het logboek. Welke IOS-commando's heeft de controller per router gestuurd (southbound)? Op welke interface van R-MAG kwam de ACL? Is dat dezelfde interface als op R-HQ?
+    3. Test opnieuw vanaf GAST-PC1 en GAST-PC2: lukt `ping 10.53.20.20` nog? Lukt `ping 203.0.113.10` (internet) nog?
+    4. Je hoefde geen ACL-regels, interfacenamen of wildcards te kennen. Wat is het voordeel daarvan bij 40 locaties? Wat is het risico?
+    5. Stuur eens een foute intentie: `curl -s -X PUT localhost:8080/api/intent -d '{"gastisolatie": "ja"}'`. Wat antwoordt de API, en waarom is dat nuttig?
+
+    ## Deel 3 - Wie is de baas: de controller of de CLI?
+    1. Een collega "lost snel iets op" via de console van R-HQ: `interface Ethernet0/1` → `no ip access-group GAST-ISOLATIE in`.
+    2. Wacht maximaal 30 seconden en kijk opnieuw (`show running-config interface Ethernet0/1`). Lees het logboek van de controller. Wat is er gebeurd?
+    3. Wat betekent het begrip **single source of truth** hier? Wat moet de collega doen als hij echt iets wil veranderen?
+
+    ## Deel 4 - De controller valt uit
+    1. Stop de controller op CONTROLLER: `sudo systemctl stop controller`.
+    2. Test vanaf GAST-PC1 en KANTOOR-PC: werken routering en gastisolatie nog?
+    3. Probeer de intentie te wijzigen met curl. Wat gebeurt er? En wat gebeurt er als je nu met de hand iets op R-HQ verandert?
+    4. Leg uit: welke taak (plane) zit bij een controller, en welke blijft op de router? Start de controller daarna weer: `sudo systemctl start controller`.
+
+    ## Deel 5 - Beheer vanuit de cloud
+    1. Open het dashboard vanaf CONTROLLER (het werkt vanaf elke plek met internet): `curl -s http://203.0.113.10/`
+    2. Vanaf welk adres ziet de cloud FILIAAL-R? Is dat het adres van FILIAAL-R zelf? Verklaar dit.
+    3. Probeer FILIAAL-R vanaf CONTROLLER te bereiken: `ping 192.168.1.2` en `ping 198.51.100.6`. Kan de cloud zelf een verbinding naar FILIAAL-R opzetten?
+    4. Hoe krijgt FILIAAL-R dan toch zijn instellingen? Kijk op de console van FILIAAL-R: `show running-config | section event manager`. Wie start de verbinding: de cloud of de router? Waarom werkt dat wel door NAT en een firewall heen? Bekijk ook `show event manager history events` en `show logging | include EEM`.
+    5. Wijzig de banner via het dashboard:
+       `curl -s -X PUT http://203.0.113.10/api/apparaten/FILIAAL-R -d '{"banner": "Filiaal Deventer - verbouwing tot maart"}'`
+       Bekijk direct het dashboard. Wat staat er bij "configuratie"? Hoe lang duurt het voordat de router de wijziging heeft? Controleer op FILIAAL-R met `show banner motd`.
+    6. Verander de banner op FILIAAL-R met de hand via de console (`banner motd #test#`), en wacht een minuut. Wat zie je?
+    7. Voeg op FILIAAL-R met de hand een extra NTP-server toe (`ntp server 192.0.2.123`) en wacht een minuut. Wordt die ook verwijderd? Wat zegt dat over deze cloud: kent hij de volledige configuratie, of alleen de instellingen die hij zelf beheert?
+
+    ## Deel 6 - Het filiaal verliest internet
+    1. Haal op MODEM de internetkabel eruit: `interface Ethernet0/0` → `shutdown`.
+    2. Test op FILIAAL-PC: `ping 10.53.40.1` en `ping 10.53.41.1` (de kassaserver). Werkt het lokale netwerk nog?
+    3. Wijzig in de cloud de beschrijving van het LAN: `curl -s -X PUT http://203.0.113.10/api/apparaten/FILIAAL-R -d '{"lan_beschrijving": "LAN filiaal Deventer - kassa en pin"}'`. Wacht 3 minuten en bekijk het dashboard. Wat zie je bij status en configuratie?
+    4. Zet MODEM Ethernet0/0 weer aan (`no shutdown`). Hoe lang duurt het voordat FILIAAL-R weer online is en de nieuwe instellingen heeft? (`show interfaces Ethernet0/1 | include Description`)
+
+    ## Deel 7 - Vergelijken
+    | | Controller-based (on-premises) | Cloud-based |
+    |---|---|---|
+    | Waar draait de beheersoftware? | | |
+    | Wie start de beheerverbinding? | | |
+    | Wat is nodig in de firewall/NAT? | | |
+    | Wat als de beheerlaag onbereikbaar is? | | |
+    | Wat als het internet uitvalt? | | |
+    | Wie doet onderhoud en updates van de beheersoftware? | | |
+    | Kosten (eenmalig of abonnement)? | | |
+
+    ## Reflectie
+    1. Noem een echt Cisco-product voor elk van de twee aanpakken.
+    2. Wat is het verschil tussen de northbound- en de southbound-kant van een controller? Welke protocollen gebruik je aan elke kant? (In dit lab: REST/JSON en SSH. Bedenk ook alternatieven.)
+    3. Een school met 30 locaties en weinig IT-personeel: controller of cloud? Beargumenteer.
+  title: Lab 5.3.2 - Waar zit de beheerlaag
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
