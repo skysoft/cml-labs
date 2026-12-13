@@ -1,0 +1,603 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      Inloggen SYSLOG/PC1/PC2: cisco / cisco  |  routers en switch via de console
+      Op SYSLOG: logs, logs -f, ls /var/log/netwerk
+      Archief: /var/log/netwerk/archief/vannacht.log
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -640.0
+    y1: -360.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: SYSLOG
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          write_files:
+            - path: /etc/rsyslog.d/10-netwerk.conf
+              owner: root:root
+              permissions: '0644'
+              defer: true
+              content: |
+                # Lab: centrale syslogserver voor het netwerk (UDP 514)
+                module(load="imudp")
+                input(type="imudp" port="514")
+
+                $FileCreateMode 0644
+                $DirCreateMode 0755
+
+                template(name="LabFormaat" type="string"
+                  string="%timegenerated:::date-rfc3339% van=%fromhost-ip% pri=%pri% fac=%syslogfacility-text% sev=%syslogseverity-text% | %msg%\n")
+                template(name="PerAfzender" type="string" string="/var/log/netwerk/afzender-%fromhost-ip%.log")
+                template(name="PerFacility" type="string" string="/var/log/netwerk/facility-%syslogfacility-text%.log")
+
+                if $fromhost-ip != '127.0.0.1' then {
+                  action(type="omfile" file="/var/log/netwerk/alles.log" template="LabFormaat")
+                  action(type="omfile" dynaFile="PerAfzender" template="LabFormaat")
+                  action(type="omfile" dynaFile="PerFacility" template="LabFormaat")
+                  stop
+                }
+            - path: /usr/local/bin/logs
+              owner: root:root
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/bin/bash
+                # logs - bekijk de meldingen die de syslogserver heeft ontvangen
+                #   logs              laatste 25 meldingen (alle apparaten)
+                #   logs -f           meekijken terwijl er meldingen binnenkomen (stoppen: Ctrl+C)
+                #   logs <bestand>    laatste 25 regels van /var/log/netwerk/<bestand>   (zie: ls /var/log/netwerk)
+                D=/var/log/netwerk
+                case "$1" in
+                  "")  tail -n 25 $D/alles.log ;;
+                  -f)  tail -n 5 -f $D/alles.log ;;
+                  *)   tail -n 25 "$D/$1" ;;
+                esac
+            - path: /var/log/netwerk/archief/vannacht.log
+              owner: root:root
+              permissions: '0644'
+              defer: true
+              content: |
+                2026-03-03T02:51:07.204+01:00 van=10.20.1.1 pri=181 fac=local6 sev=notice |  000201: Mar  3 02:51:07.118 CET: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: jvdberg] [Source: 10.20.1.50] [localport: 22] at 02:51:07 CET Tue Mar 3 2026
+                2026-03-03T02:53:40.871+01:00 van=10.20.1.1 pri=181 fac=local6 sev=notice |  000202: Mar  3 02:53:40.790 CET: %SYS-5-CONFIG_I: Configured from console by jvdberg on vty0 (10.20.1.50)
+                2026-03-03T02:54:02.115+01:00 van=10.20.1.1 pri=181 fac=local6 sev=notice |  000203: Mar  3 02:54:02.031 CET: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from FULL to DOWN, Neighbor Down: Interface down or detached
+                2026-03-03T02:54:03.120+01:00 van=10.20.1.1 pri=181 fac=local6 sev=notice |  000204: Mar  3 02:54:03.037 CET: %LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+                2026-03-03T02:54:04.122+01:00 van=10.20.1.1 pri=181 fac=local6 sev=notice |  000205: Mar  3 02:54:04.040 CET: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to down
+                2026-03-03T02:54:41.338+01:00 van=10.20.2.1 pri=181 fac=local6 sev=notice |  000088: Mar  3 02:55:20.502 CET: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet0/0 from FULL to DOWN, Neighbor Down: Dead timer expired
+                2026-03-03T02:56:12.904+01:00 van=10.20.1.1 pri=181 fac=local6 sev=notice |  000206: Mar  3 02:56:12.820 CET: %SYS-5-CONFIG_I: Configured from console by jvdberg on vty0 (10.20.1.50)
+                2026-03-03T02:56:30.011+01:00 van=10.20.1.1 pri=181 fac=local6 sev=notice |  000207: Mar  3 02:56:29.930 CET: %SYS-5-RELOAD: Reload requested by jvdberg on vty0 (10.20.1.50). Reload Reason: Reload Command.
+                2026-03-03T02:59:48.660+01:00 van=10.20.1.1 pri=181 fac=local6 sev=notice |  000001: Mar  3 02:59:48.571 CET: %SYS-5-RESTART: System restarted --
+                2026-03-03T02:59:50.412+01:00 van=10.20.1.1 pri=179 fac=local6 sev=err |  000002: Mar  3 02:59:50.330 CET: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to up
+                2026-03-03T02:59:51.413+01:00 van=10.20.1.1 pri=181 fac=local6 sev=notice |  000003: Mar  3 02:59:51.331 CET: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to up
+                2026-03-03T03:00:31.977+01:00 van=10.20.1.1 pri=181 fac=local6 sev=notice |  000004: Mar  3 03:00:31.895 CET: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+                2026-03-03T03:00:32.102+01:00 van=10.20.2.1 pri=181 fac=local6 sev=notice |  000089: Mar  3 03:01:11.266 CET: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet0/0 from LOADING to FULL, Loading Done
+                2026-03-03T03:14:07.553+01:00 van=10.20.2.1 pri=180 fac=local6 sev=warning |  000090: Mar  3 03:14:46.717 CET: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 198.51.100.77] [localport: 22] [Reason: Login Authentication Failed] at 03:14:46 CET Tue Mar 3 2026
+                2026-03-03T03:14:09.021+01:00 van=10.20.2.1 pri=180 fac=local6 sev=warning |  000091: Mar  3 03:14:48.185 CET: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 198.51.100.77] [localport: 22] [Reason: Login Authentication Failed] at 03:14:48 CET Tue Mar 3 2026
+                2026-03-03T03:14:10.498+01:00 van=10.20.2.1 pri=180 fac=local6 sev=warning |  000092: Mar  3 03:14:49.662 CET: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: root] [Source: 198.51.100.77] [localport: 22] [Reason: Login Authentication Failed] at 03:14:49 CET Tue Mar 3 2026
+                2026-03-03T03:14:11.950+01:00 van=10.20.2.1 pri=180 fac=local6 sev=warning |  000093: Mar  3 03:14:51.114 CET: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: cisco] [Source: 198.51.100.77] [localport: 22] [Reason: Login Authentication Failed] at 03:14:51 CET Tue Mar 3 2026
+                2026-03-03T03:14:13.402+01:00 van=10.20.2.1 pri=180 fac=local6 sev=warning |  000094: Mar  3 03:14:52.566 CET: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: cisco] [Source: 198.51.100.77] [localport: 22] [Reason: Login Authentication Failed] at 03:14:52 CET Tue Mar 3 2026
+                2026-03-03T03:14:13.405+01:00 van=10.20.2.1 pri=177 fac=local6 sev=alert |  000095: Mar  3 03:14:52.569 CET: %SEC_LOGIN-1-QUIET_MODE_ON: Still timeleft for watching failures is 107 secs, [user: cisco] [Source: 198.51.100.77] [localport: 22] [Reason: Login Authentication Failed] [ACL: sl_def_acl] at 03:14:52 CET Tue Mar 3 2026
+                2026-03-03T03:17:13.410+01:00 van=10.20.2.1 pri=181 fac=local6 sev=notice |  000096: Mar  3 03:17:52.574 CET: %SEC_LOGIN-5-QUIET_MODE_OFF: Quiet Mode is OFF, because block period timed out at 03:17:52 CET Tue Mar 3 2026
+                2026-03-03T03:22:45.730+01:00 van=10.20.1.21 pri=186 fac=local7 sev=crit |  4518: 2d03h: %PORT_SECURITY-2-PSECURE_VIOLATION: Security violation occurred, caused by MAC address 0011.2233.4455 on port GigabitEthernet1/0/12.
+                2026-03-03T03:22:45.732+01:00 van=10.20.1.21 pri=188 fac=local7 sev=warning |  4519: 2d03h: %PM-4-ERR_DISABLE: psecure-violation error detected on Gi1/0/12, putting Gi1/0/12 in err-disable state
+                2026-03-03T03:22:46.734+01:00 van=10.20.1.21 pri=189 fac=local7 sev=notice |  4520: 2d03h: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/12, changed state to down
+                2026-03-03T03:22:47.731+01:00 van=10.20.1.21 pri=187 fac=local7 sev=err |  4521: 2d03h: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/12, changed state to down
+                2026-03-03T03:31:02.115+01:00 van=10.20.1.21 pri=188 fac=local7 sev=warning |  4522: 2d03h: %SW_MATM-4-MACFLAP_NOTIF: Host 0050.56aa.1234 in vlan 10 is flapping between port Gi1/0/5 and port Gi1/0/7
+                2026-03-03T03:31:17.118+01:00 van=10.20.1.21 pri=188 fac=local7 sev=warning |  4523: 2d03h: %SW_MATM-4-MACFLAP_NOTIF: Host 0050.56aa.1234 in vlan 10 is flapping between port Gi1/0/7 and port Gi1/0/5
+                2026-03-03T03:31:32.120+01:00 van=10.20.1.21 pri=188 fac=local7 sev=warning |  4527: 2d03h: %SW_MATM-4-MACFLAP_NOTIF: Host 0050.56aa.1234 in vlan 10 is flapping between port Gi1/0/5 and port Gi1/0/7
+                2026-03-03T03:31:40.002+01:00 van=10.20.1.21 pri=186 fac=local7 sev=crit |  4528: 2d03h: %SPANTREE-2-LOOPGUARD_BLOCK: Loop guard blocking port GigabitEthernet1/0/7 on VLAN0010.
+                2026-03-03T03:45:19.880+01:00 van=10.20.2.1 pri=180 fac=local6 sev=warning |  000097: Mar  3 03:45:59.044 CET: %IP-4-DUPADDR: Duplicate address 10.20.2.1 on GigabitEthernet0/1, sourced by 0050.56bb.9999
+                2026-03-03T04:10:55.301+01:00 van=10.20.2.1 pri=180 fac=local6 sev=warning |  000098: Mar  3 04:11:34.465 CET: %DHCPD-4-PING_CONFLICT: DHCP address conflict:  server pinged 10.20.2.57.
+                2026-03-03T04:12:08.774+01:00 van=10.20.2.1 pri=178 fac=local6 sev=crit |  000099: Mar  3 04:12:47.938 CET: %SYS-2-MALLOCFAIL: Memory allocation of 65536 bytes failed from 0x7F3A2C11, alignment 0 Pool: Processor  Free: 1184  Cause: Not enough free memory  Alternate Pool: None  Free: 0  Cause: No Alternate pool
+                2026-03-03T04:12:09.003+01:00 van=10.20.2.1 pri=179 fac=local6 sev=err |  000100: Mar  3 04:12:48.167 CET: %SYS-3-CPUHOG: Task is running for (2004)msecs, more than (2000)msecs (0/0),process = IP Input.
+                2026-03-03T04:30:00.512+01:00 van=10.20.1.1 pri=182 fac=local6 sev=info |  000005: Mar  3 04:30:00.430 CET: %SEC-6-IPACCESSLOGP: list INTERNET-IN denied tcp 198.51.100.77(51544) -> 10.20.1.1(22), 12 packets
+                2026-03-03T05:58:41.200+01:00 van=10.20.1.1 pri=182 fac=local6 sev=info |  000006: Mar  3 05:58:41.118 CET: %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.20.1.10 port 514 started - CLI initiated
+          runcmd:
+            - chown -R cisco:cisco /home/cisco
+            - timedatectl set-timezone Europe/Amsterdam
+            - mkdir -p /var/log/netwerk
+            - chown syslog:adm /var/log/netwerk
+            - chmod 755 /var/log/netwerk
+            - systemctl restart rsyslog
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                addresses: [10.56.1.10/24]
+                routes:
+                  - to: default
+                    via: 10.56.1.1
+                nameservers:
+                  addresses: [8.8.8.8]
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: SYSLOG
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -360
+    y: 160
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname SW1
+          clock timezone CET 1 0
+          service timestamps log datetime msec localtime show-timezone
+          service sequence-numbers
+          interface Ethernet0/0
+           description naar R1
+          interface Ethernet0/1
+           description syslogserver
+          interface Ethernet0/2
+           description PC1
+          interface Ethernet0/3
+           description vrij
+           shutdown
+          interface Vlan1
+           ip address 10.56.1.11 255.255.255.0
+           no shutdown
+          ip default-gateway 10.56.1.1
+          ntp server 10.56.1.1
+          logging host 10.56.1.10
+          logging facility local5
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: SW1
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -120
+    y: 160
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname PC1
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.56.1.20/24 dev eth0
+          ip route add default via 10.56.1.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: PC1
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -120
+    y: 360
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R1
+          clock timezone CET 1 0
+          service timestamps log datetime msec localtime show-timezone
+          service sequence-numbers
+          interface Ethernet0/0
+           description LAN kantoor en servers
+           ip address 10.56.1.1 255.255.255.0
+           no shutdown
+          interface Ethernet0/1
+           description naar R2
+           ip address 10.56.12.1 255.255.255.252
+           no shutdown
+          router ospf 1
+           router-id 1.1.1.1
+           passive-interface Ethernet0/0
+           network 10.56.0.0 0.0.255.255 area 0
+          ntp master 3
+          logging buffered 16000 informational
+          logging host 10.56.1.10
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: R1
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -120
+    y: -40
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R2
+          clock timezone CET 1 0
+          service timestamps log uptime
+          interface Ethernet0/0
+           description naar R1
+           ip address 10.56.12.2 255.255.255.252
+           no shutdown
+          interface Ethernet0/1
+           description LAN werkplaats
+           ip address 10.56.20.1 255.255.255.0
+           ip access-group WERKPLAATS out
+           no shutdown
+          ip access-list extended WERKPLAATS
+           deny icmp host 10.56.1.20 any log
+           permit ip any any
+          router ospf 1
+           router-id 2.2.2.2
+           passive-interface Ethernet0/1
+           network 10.56.0.0 0.0.255.255 area 0
+          ntp server 10.56.12.1
+          logging host 10.56.1.10
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: R2
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 160
+    y: -40
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname PC2
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.56.20.10/24 dev eth0
+          ip route add default via 10.56.20.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: PC2
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 400
+    y: -40
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n3
+    n2: n1
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: R1-Ethernet0/0<->SW1-Ethernet0/0
+  - id: l1
+    n1: n0
+    n2: n1
+    i1: i0
+    i2: i2
+    conditioning: {}
+    label: SYSLOG-ens2<->SW1-Ethernet0/1
+  - id: l2
+    n1: n2
+    n2: n1
+    i1: i0
+    i2: i3
+    conditioning: {}
+    label: PC1-eth0<->SW1-Ethernet0/2
+  - id: l3
+    n1: n3
+    n2: n4
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: R1-Ethernet0/1<->R2-Ethernet0/0
+  - id: l4
+    n1: n4
+    n2: n5
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: R2-Ethernet0/1<->PC2-eth0
+lab:
+  description: 'Verkenningslab syslog: opbouw van een melding (volgnummer, tijdstempel,
+    facility-severity-mnemonic), severities 0-7, console/buffer/trap-niveaus, syslog-facility
+    en PRI op een rsyslog-server, tijdstempels/NTP, interpretatie van een incidentarchief.'
+  notes: |-
+    # Lab 5.6.1 - Wat zegt de router?
+
+    ## Situatie
+    **Rijwielhandel Spaak** heeft een kleine centrale syslogserver neergezet. Alle netwerkapparaten sturen hun meldingen daarheen. Jij leert die meldingen lezen:
+    - wat staat er precies in een melding;
+    - hoe ernstig is ze (*severity*);
+    - van welk soort bron komt ze (*facility*);
+    - en hoe gebruik je dat om te zien wat er in het netwerk is gebeurd.
+
+    ## Topologie
+    | Apparaat | Adres | Rol |
+    |---|---|---|
+    | SYSLOG (Ubuntu) | 10.56.1.10 | syslogserver (rsyslog, UDP 514), commando `logs` |
+    | PC1 (Alpine) | 10.56.1.20 | pc op kantoor |
+    | SW1 | 10.56.1.11 (Vlan1) | switch kantoor |
+    | R1 | 10.56.1.1, 10.56.12.1 | router kantoor, NTP-server |
+    | R2 | 10.56.12.2, 10.56.20.1 | router werkplaats |
+    | PC2 (Alpine) | 10.56.20.10 | pc in de werkplaats |
+
+    Inloggen: SYSLOG, PC1 en PC2 `cisco` / `cisco`; routers en switch via de console.
+
+    ## Achtergrond
+    Een Cisco-melding ziet er zo uit:
+    ```
+    000123: Mar  3 10:15:02.123 CET: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/1, changed state to down
+      |          |                     |        | |                         |
+    volgnummer  tijdstempel         facility  severity  mnemonic         beschrijving
+    ```
+
+    | Severity | Naam | Betekenis |
+    |---|---|---|
+    | 0 | emergencies | systeem onbruikbaar |
+    | 1 | alerts | direct ingrijpen nodig |
+    | 2 | critical | kritieke toestand |
+    | 3 | errors | fout |
+    | 4 | warnings | waarschuwing |
+    | 5 | notifications | normaal, maar belangrijk |
+    | 6 | informational | informatief |
+    | 7 | debugging | debug-meldingen |
+
+    Ezelsbruggetje: **E**very **A**wesome **C**isco **E**ngineer **W**ill **N**eed **I**ce cream **D**aily.
+
+    Let op: het woord **facility** wordt voor twee dingen gebruikt:
+    - in de Cisco-melding (`%LINEPROTO-…`): het onderdeel van IOS dat de melding maakt;
+    - in het syslogprotocol (`local0` t/m `local7`, standaard `local7`): een label dat de syslogserver gebruikt om meldingen te sorteren.
+
+    ## Deel 1 - Een melding ontleden
+    1. Zet op **R1** een interface uit en weer aan: `interface Ethernet0/1` → `shutdown`, wacht 5 seconden, `no shutdown`.
+    2. Bekijk de meldingen op de console van R1 en daarna in de buffer: `show logging`.
+    3. Ontleed drie verschillende meldingen volgens het schema hierboven: de interface (LINK), het line protocol (LINEPROTO) en OSPF (ADJCHG). Welke severity hebben ze?
+       Bij `shutdown` verschijnt `%LINK-5-CHANGED`, bij `no shutdown` `%LINK-3-UPDOWN`. Waarom zou IOS deze twee een verschillende severity geven?
+    4. Na de `no shutdown` zie je ook `%SYS-5-CONFIG_I`. Wat vertelt deze melding (wie, waar vandaan)?
+    5. Kijk naar het begin van `show logging`. Op welke niveaus staan *console*, *monitor*, *buffer* en *trap* (= syslogserver)? Wat betekent "level informational" voor welke meldingen er wel of niet worden doorgegeven?
+
+    ## Deel 2 - De syslogserver
+    1. Log in op SYSLOG en bekijk `logs`. Elke regel bevat de ontvangsttijd (van de server), het adres van de afzender, `pri`, `fac`, `sev` en de melding zelf. Let op: de server gebruikt korte namen voor de severities (`notice` = notifications, `err` = errors, `info` = informational).
+    2. Zoek de meldingen uit deel 1. Reken voor één melding na: **pri = facility-nummer × 8 + severity**. (local0 = 16 … local7 = 23.)
+    3. Bekijk `ls /var/log/netwerk`. De server maakt een bestand per afzender en een bestand per facility.
+       - Met welk adres komen de meldingen van R2 binnen, en waarom is dat dit adres?
+       - SW1 komt in een ander facility-bestand terecht dan R1. Hoe komt dat? (`show running-config | include logging` op SW1.)
+    4. Stel op R2 de facility in op `local6` (`logging facility local6`) en genereer een melding (bijvoorbeeld `interface Ethernet0/1` → `description LAN werkplaats`). In welk bestand komt de melding nu terecht? Waarvoor gebruikt een beheerafdeling verschillende facilities?
+    5. Op R1 zie je `%SYS-4-LOGGINGHOST_STARTSTOP` in de buffer. Wat betekent die melding?
+
+    ## Deel 3 - Niveaus instellen
+    1. Zet op R1 het trap-niveau op `warnings` (`logging trap warnings`). Zet E0/1 weer uit en aan. Welke meldingen komen nog aan op de syslogserver, en welke niet? Verklaar met de tabel.
+    2. Zet het trap-niveau terug op `informational`.
+    3. Zet op R2 `debug ip icmp` aan en ping vanaf PC2 naar 10.56.20.1. Zie je de debugmeldingen op de console van R2? Komen ze op de syslogserver? Waarom wel of niet? Zet debug weer uit met `undebug all`.
+    4. Ping vanaf PC1 naar PC2 (10.56.20.10). De ACL op R2 blokkeert dat en logt het (`log` in de ACL).
+       - Welke melding (facility-severity-mnemonic) verschijnt er?
+       - Wat staat erin?
+       - Waarom komt er niet voor elk pakket een melding?
+    5. Waarom zou je `logging console` in een productienetwerk op een lager niveau zetten (of uitzetten) dan `logging buffered`?
+
+    ## Deel 4 - Tijd en volgorde
+    1. Vergelijk de tijdstempels van R1 en R2 in `logs` en op de console. Wat zie je bij R2? (`show running-config | include timestamps`)
+    2. Stel R2 in zoals R1:
+       - `service timestamps log datetime msec localtime show-timezone`;
+       - `service sequence-numbers`.
+
+       Genereer een melding en vergelijk.
+    3. Sommige meldingen hebben een `*` of `.` vóór de tijd. Zoek op wat dat betekent, en controleer met `show ntp status` op R2 en SW1.
+    4. Waarom zijn **volgnummers** en **gesynchroniseerde tijd** belangrijk als je meldingen van meerdere apparaten met elkaar vergelijkt?
+
+    ## Deel 5 - Wat is er vannacht gebeurd?
+    Op SYSLOG staat het archief van een nacht bij een andere klant (*Fietsenfabriek Trapper*): `less /var/log/netwerk/archief/vannacht.log`. Er zijn drie apparaten: R-KERN, R-FILIAAL en SW-HAL.
+
+    1. Maak een tabel: hoeveel meldingen per severity? Welke meldingen hebben severity 0-3?
+       Tip: `grep -c "sev=crit" …`, of `cut -d' ' -f5 vannacht.log | sort | uniq -c`.
+    2. Welke drie meldingen zou jij als beheerder als eerste oppakken? Waarom?
+    3. Maak een tijdlijn van de nacht: wat gebeurde er, op welk apparaat, en hoe hangen de gebeurtenissen samen?
+    4. Iemand heeft 's nachts de configuratie gewijzigd en een apparaat herstart. Wie, vanaf welk adres, en op welk apparaat?
+    5. Op één apparaat is geprobeerd in te loggen.
+       - Vanaf welk adres?
+       - Hoe heeft de router gereageerd?
+       - Is er uiteindelijk iemand binnengekomen?
+    6. Bij één apparaat ontbreken volgnummers in de reeks. Welk apparaat en welke nummers? Wat kan de oorzaak zijn?
+    7. Van één apparaat kun je de tijd van de gebeurtenissen niet goed bepalen uit de melding zelf. Welk apparaat, en waarom niet? Hoe weet je dan toch ongeveer wanneer het gebeurde?
+    8. Bij een ander apparaat wijkt de tijd in de melding steeds evenveel af van de ontvangsttijd van de server. Welk apparaat, hoeveel, en wat is waarschijnlijk de oorzaak? Wat betekent dat voor je tijdlijn?
+    9. Welke facilities gebruiken de apparaten? Hoe zou je dat bij Trapper kunnen gebruiken?
+
+    ## Reflectie
+    1. Wat is het verschil tussen de facility in de Cisco-melding (`%OSPF-…`) en de syslog-facility (`local6`)?
+    2. `logging trap notifications` stuurt welke severities naar de server?
+    3. Syslog gebruikt standaard UDP 514. Wat betekent dat voor de betrouwbaarheid? (Vergelijk met de SNMP-traps uit 5.4.)
+    4. Noem twee verschillen tussen syslog en SNMP-traps.
+  title: Lab 5.6.1 - Wat zegt de router
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
