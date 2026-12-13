@@ -16,6 +16,7 @@ annotations:
       en verifieer internettoegang in beide richtingen.
       Volledige opdracht: open de Lab Notes (tabblad Notes).
       Login hosts: cisco / cisco (sudo voor wijzigingen)
+      Echt internet: INTERNET-GW 2001:db8:ffff:64::64 (NAT64, ping 64:ff9b::8.8.8.8)
     text_font: monospace
     text_italic: false
     text_size: 12
@@ -135,6 +136,13 @@ nodes:
           !
           ipv6 route 2001:DB8:6::/48 2001:DB8:FFFF:6::2
           !
+          interface Ethernet0/2
+           description Internet-gateway (NAT64, echt internet)
+           ipv6 address 2001:DB8:FFFF:64::1/64
+           no shutdown
+          !
+          ipv6 route 64:FF9B::/96 2001:DB8:FFFF:64::64
+          !
           line con 0
            exec-timeout 0 0
            logging synchronous
@@ -232,6 +240,7 @@ nodes:
           USERNAME=cisco
           PASSWORD=cisco
           ip link set dev eth0 up
+          echo nameserver 2001:db8:ffff:64::64 > /etc/resolv.conf
     cpu_limit: null
     cpus: null
     data_volume: null
@@ -267,6 +276,7 @@ nodes:
           sysctl -w net.ipv6.conf.eth0.autoconf=0
           ip link set dev eth0 up
           ip -6 address add 2001:db8:7:a::80/64 dev eth0
+          echo nameserver 2001:db8:ffff:64::64 > /etc/resolv.conf
     cpu_limit: null
     cpus: null
     data_volume: null
@@ -299,6 +309,7 @@ nodes:
           USERNAME=cisco
           PASSWORD=cisco
           ip link set dev eth0 up
+          echo nameserver 2001:db8:ffff:64::64 > /etc/resolv.conf
     cpu_limit: null
     cpus: null
     data_volume: null
@@ -331,6 +342,7 @@ nodes:
           USERNAME=cisco
           PASSWORD=cisco
           ip link set dev eth0 up
+          echo nameserver 2001:db8:ffff:64::64 > /etc/resolv.conf
     cpu_limit: null
     cpus: null
     data_volume: null
@@ -391,6 +403,146 @@ nodes:
         mac_address: null
         type: physical
         slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: default
+        content: NAT
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n8
+    image_definition: null
+    label: INTERNET
+    node_definition: external_connector
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 500
+    y: -150
+    interfaces:
+      - id: i0
+        label: port
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: INTERNET-GW
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          package_update: true
+          packages:
+            - tayga
+            - unbound
+            - iptables
+          write_files:
+            - path: /etc/tayga.conf
+              owner: root:root
+              permissions: '0644'
+              defer: true
+              content: |
+                tun-device nat64
+                ipv4-addr 192.168.64.1
+                ipv6-addr fd64::1
+                prefix 64:ff9b::/96
+                dynamic-pool 192.168.64.0/24
+                data-dir /var/lib/tayga
+            - path: /etc/unbound/unbound.conf.d/dns64.conf
+              owner: root:root
+              permissions: '0644'
+              defer: true
+              content: |
+                server:
+                  interface: ::0
+                  access-control: ::/0 allow
+                  module-config: "dns64 iterator"
+                  dns64-prefix: 64:ff9b::/96
+                  dns64-synthall: yes
+                forward-zone:
+                  name: "."
+                  forward-addr: 8.8.8.8
+                  forward-addr: 1.1.1.1
+            - path: /usr/local/sbin/nat64-start
+              owner: root:root
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/bin/sh
+                # NAT64: IPv6 64:ff9b::<ipv4> -> tayga -> IPv4 (masquerade via ens2)
+                mkdir -p /var/lib/tayga
+                tayga --mktun
+                ip link set nat64 up
+                ip addr add 192.168.64.1 dev nat64
+                ip -6 addr add fd64::1 dev nat64
+                ip route add 192.168.64.0/24 dev nat64
+                ip -6 route add 64:ff9b::/96 dev nat64
+                iptables -t nat -A POSTROUTING -s 192.168.64.0/24 -o ens2 -j MASQUERADE
+                sysctl -w net.ipv4.ip_forward=1 net.ipv6.conf.all.forwarding=1
+                tayga
+                echo NAT64 KLAAR > /run/nat64.status
+          runcmd:
+            - chown -R cisco:cisco /home/cisco
+            - systemctl disable --now tayga || true
+            - /usr/local/sbin/nat64-start
+            - systemctl restart unbound
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                dhcp4: true
+                dhcp6: false
+                accept-ra: false
+              ens3:
+                addresses: [2001:db8:ffff:64::64/64]
+                accept-ra: false
+                routes:
+                  - to: 2001:db8::/32
+                    via: 2001:db8:ffff:64::1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n9
+    image_definition: null
+    label: INTERNET-GW
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 500
+    y: 0
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i1
+        label: ens3
+        mac_address: null
+        type: physical
+        slot: 1
 links:
   - id: l0
     n1: n0
@@ -441,6 +593,20 @@ links:
     i2: i0
     conditioning: {}
     label: ISP-Ethernet0/0<->INET-PC-eth0
+  - id: l7
+    n1: n8
+    n2: n9
+    i1: i0
+    i2: i0
+    conditioning: {}
+    label: INTERNET-port<->INTERNET-GW-ens2
+  - id: l8
+    n1: n1
+    n2: n9
+    i1: i3
+    i2: i1
+    conditioning: {}
+    label: ISP-Ethernet0/2<->INTERNET-GW-ens3
 lab:
   description: 'CCNA 200-301 v2.0 - leerdoel 1.4. Troubleshootlab: vind en herstel
     de storing zodat het netwerk weer overeenkomt met de documentatie.'
@@ -514,6 +680,22 @@ lab:
     - PC1, PC2, PC3 en SRV-WEB kunnen 2001:db8:ffff:100::10 pingen.
     - INET-PC kan 2001:db8:6:a::80 pingen.
     - Alle adressen vallen binnen 2001:db8:6::/48.
+
+    ### Extra - Echt internet (na het herstellen)
+    In de topologie staat **INTERNET-GW**. Die verbindt dit IPv6-netwerk met het échte internet. Het echte internet is hier alleen via IPv4 bereikbaar, dus INTERNET-GW vertaalt IPv6 naar IPv4. Dat heet NAT64 en is geen CCNA-leerstof; je hoeft het niet te configureren.
+
+    - Een adres dat begint met `64:ff9b::` wordt vertaald, bijvoorbeeld `64:ff9b::8.8.8.8` = 8.8.8.8.
+    - INTERNET-GW (2001:db8:ffff:64::64) is ook DNS-server. De hosts gebruiken hem al, en hij geeft voor elke naam een `64:ff9b::`-adres terug.
+
+    Probeer, als alle fouten hersteld zijn, vanaf de hosts:
+    ```
+    ping -c 3 64:ff9b::8.8.8.8
+    ping -c 3 www.google.com
+    wget -q -O - http://example.com | head -n 5
+    ```
+    1. Welke hosts komen op internet? Werkt dat bij dezelfde hosts als bij de test naar INET-PC?
+    2. Kijk met `show ipv6 route` op ISP: langs welke route gaat het verkeer naar `64:ff9b::/96`?
+    3. Waarom zou een host met alleen een ULA- of link-local-adres hier geen antwoord terugkrijgen, ook al gaat het verzoek wel de deur uit?
 
     ### Deel 6 - Reflectie
     1. Welke fouten heb je gevonden? Geef per fout het commando dat de doorslag gaf.
