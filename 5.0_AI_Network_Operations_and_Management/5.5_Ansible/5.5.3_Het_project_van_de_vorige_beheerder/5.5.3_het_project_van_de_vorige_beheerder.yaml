@@ -1,0 +1,1020 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      Inloggen BEHEER: cisco / cisco  |  routers en switches via de console
+      Op BEHEER: cd ~/ansible ; cat LEESMIJ.txt ; ansible-playbook playbooks/site.yml
+      Ansible gebruikt account 'ansible' met SSH-sleutel ~/.ssh/ansible_key (lab-sleutel)
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -700.0
+    y1: -420.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: default
+        content: NAT
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: INTERNET
+    node_definition: external_connector
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -40
+    y: -320
+    interfaces:
+      - id: i0
+        label: port
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: BEHEER
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          package_update: true
+          packages:
+            - ansible
+            - python3-paramiko
+            - tree
+          write_files:
+            - path: /home/cisco/.ssh/ansible_key
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                -----BEGIN OPENSSH PRIVATE KEY-----
+                b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABlwAAAAdzc2gtcn
+                NhAAAAAwEAAQAAAYEAoifMOLdJhn1axyXOEM0x2dv2C+5yMPjVD/2gqHlGes4tY11dgS2A
+                ilwzYiow/m/fSIiTwuwRWm7qRipJe3YYtt4srmNeZrihsuAjWlBnoR+4TNqv/EdYyQVrJr
+                eMuCMtjZidL+bknRPH5jUK0avoXNhEO5ZB0ruqK7D8qzAvNMnn9o14Ad0iQlgXau5PXnWi
+                /Mwu2bzzOMc4i1nq/tfn6Y1DNTM198ioXhzRA0c/UEUTEMigViDXrixAAaUvj0GZ9tmaAn
+                vxUISSN6mENISH5i+qbimDerpSBMZx/Jh1cIbsC0B5t4Sp1A+qS1anvLc9FGZpm/MAAeTO
+                3LzgrTQi2Du/lIlK02NYe7u8zCFLtTIOYKcE5Nn8t2Q/ho3Nbwu2jym7RIY9ZCYi+tISGk
+                U7yrCA9dWbduKMdoDCGAahnbtW+0n0z8UOhgV5FfmikurKxYq5bx8dSoK09Lg8vwHtyUGe
+                kyQWNogpVQTIu8FNyjAKbdahgazfFFblV408dgJpAAAFiEkLr45JC6+OAAAAB3NzaC1yc2
+                EAAAGBAKInzDi3SYZ9WsclzhDNMdnb9gvucjD41Q/9oKh5RnrOLWNdXYEtgIpcM2IqMP5v
+                30iIk8LsEVpu6kYqSXt2GLbeLK5jXma4obLgI1pQZ6EfuEzar/xHWMkFaya3jLgjLY2YnS
+                /m5J0Tx+Y1CtGr6FzYRDuWQdK7qiuw/KswLzTJ5/aNeAHdIkJYF2ruT151ovzMLtm88zjH
+                OItZ6v7X5+mNQzUzNffIqF4c0QNHP1BFExDIoFYg164sQAGlL49BmfbZmgJ78VCEkjephD
+                SEh+Yvqm4pg3q6UgTGcfyYdXCG7AtAebeEqdQPqktWp7y3PRRmaZvzAAHkzty84K00Itg7
+                v5SJStNjWHu7vMwhS7UyDmCnBOTZ/LdkP4aNzW8Lto8pu0SGPWQmIvrSEhpFO8qwgPXVm3
+                bijHaAwhgGoZ27VvtJ9M/FDoYFeRX5opLqysWKuW8fHUqCtPS4PL8B7clBnpMkFjaIKVUE
+                yLvBTcowCm3WoYGs3xRW5VeNPHYCaQAAAAMBAAEAAAGAAcrn1o6sKOj02nPACe6CyRJF74
+                7Uw1bU4CbhIkuo7E2gMdOD55wtqhnn1YN65C0vbjlYTNTYQkQsodbw1gURs9/T5Z+imQcc
+                foI80dBGvQDBRFQ8ktDlGd/N9fEchKKa69BOmIt4ZoYj9RcMBhJc8L3RT0lTc/VwJaiAup
+                G/S9mZj1+z/m1H5izcIWn+BaDOSvYk5HJSzANjzCKT1vpjDXFq10k4JQOaXOP7qYodmJES
+                62IUZ69YQwwpLvt5AZ/rg8lOTmwmPBrylKiOMMiPy01urtvQnct3dofygIwcXspob4hG6Z
+                25P0zBbMapEWFZPhbbI6jEMjFdl2S7fQI3TrF1nskPYmwxWbcu2zVZGznMJbYOKESLqL7k
+                kkt3YGFIz1TARqfryPAkhaMvEbDDWDoIr0NkvF9ucLTyDLH4zzVgqGisvcBJL5CB9NO9F2
+                8x/uKXnWU+pI1BGWtmaoR29dlgoXfKCmwGyHvUegby8oYEUypA8rSPHBfrHYaPLQcBAAAA
+                wQCXK4y8z/j74K2AWrlPPRaUCkoe5eZhNGkflSJ16Fe/Zc1e5yoRJV+mcuxpKYwGaYzy26
+                DdPSVKWlaiRllA9X74E62V9j3AhZdQh0RlUkfiDcCScvvuDuqF1Mdv2o8Or+O7By6q1IAq
+                HDS1RI6VbXY3HGEqBAyHIyn7HY0znaOyEfU2ZMeqAMrlDwTJ3dvJRQcwA3bttsnf347rt+
+                A9zqLowjrKCYey4rbwXBG7HwknZyifNl0zDwJL+xE0RX9QkToAAADBAN++MF6xN/jdOHDT
+                SRF4EnZzB1T/kGQhEIhjxGT3np0Y5rnBBSz3uwBH5AmT9HtFPtMCyTmATrX04qaX2Lw+ch
+                S0j0jRXE+Ir0OjV6KiqYOHmi26UJejbepddSZ7ydwynXIvLqbKj9OHAQbSow2IJWYVZ07b
+                SASu72NecZ/RytsedNrLFahkJktSDRyGjzyTJqneOhQRs4PrTQI0DFO+ljzf6bKjMjPFLJ
+                pRFcJC7E/umwB3geuSW0PQyfZBKh5fqQAAAMEAuYiQbWRf2wjPDO2a828xHJ7IzbmYEAhK
+                2bNn/B2ZjhNOqLMQOngiOyIm4ttQIJ0O4nsLFwqu1m1v6x7jo1PsKH221aMGMgbo2p+Gak
+                L7vc1NrlkNOx7ozS9QOj+2PrHPOQxbAPQ8A3wqVaAiPbyLh/vFoJcJJixCZHG6EhTb/yVS
+                kRiGUC45YBZaAxkAMgXdrN5Rxznr4SD7O05cndV1eNQFfqeUQaI66i/qJbA2M8aGJ2GOjU
+                RzrvIoTAjdT0TBAAAAC2Fuc2libGUtbGFiAQIDBAUGBw==
+                -----END OPENSSH PRIVATE KEY-----
+            - path: /home/cisco/.ssh/config
+              owner: cisco:cisco
+              permissions: '0600'
+              defer: true
+              content: |
+                Host *
+                    StrictHostKeyChecking no
+                    UserKnownHostsFile /dev/null
+                    LogLevel ERROR
+                    ConnectTimeout 8
+                    IdentityFile ~/.ssh/ansible_key
+                    PubkeyAcceptedAlgorithms +ssh-rsa
+                    HostKeyAlgorithms +ssh-rsa
+            - path: /home/cisco/ansible/ansible.cfg
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                [defaults]
+                inventory = inventory.ini
+                host_key_checking = False
+                retry_files_enabled = False
+                callback_result_format = yaml
+                interpreter_python = auto_silent
+
+                [persistent_connection]
+                ssh_type = paramiko
+                command_timeout = 30
+                connect_timeout = 15
+            - path: /home/cisco/ansible/inventory.ini
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                [routers]
+                R1 ansible_host=10.55.1.1
+                R2 ansible_host=10.55.1.2
+
+                [router]
+                R3 ansible_host=10.55.1.3
+
+                [switches]
+                SW1 ansible_host=10.55.1.11
+                SW2 ansible_host=10.55.1.12
+
+                [netwerk:children]
+                routers
+                switches
+            - path: /home/cisco/ansible/group_vars/netwerk.yml
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                ---
+                ansible_connection: ansible.netcommon.network_cli
+                ansible_network_os: cisco.ios.ios
+                ansible_user: ansible
+                ansible_ssh_private_key_file: ~/.ssh/ansible_key
+
+                ntp_server: 10.55.1.10
+                syslog_server: 10.55.1.10
+            - path: /home/cisco/ansible/group_vars/switches.yml
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                ---
+                ansible_network_os: cisco.ios.iosxe
+
+                vlans:
+                  - vlan_id: 10
+                    name: ZORG
+                  - vlan_id: 20
+                    name: KANTOOR
+                  - vlan_id: 30
+                    name: BEWONERS-WIFI
+                  - vlan_id: 99
+                    name: BEHEER
+            - path: /home/cisco/ansible/playbooks/site.yml
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                ---
+                # site.yml - voert de hele standaard uit
+                - ansible.builtin.import_playbook: basis.yml
+                - ansible.builtin.import_playbook: beschrijvingen.yml
+                - ansible.builtin.import_playbook: vlans.yml
+            - path: /home/cisco/ansible/playbooks/basis.yml
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                ---
+                - name: NTP en syslog op alle apparaten
+                  hosts: netwerk
+                  gather_facts: false
+
+                  tasks:
+                    - name: NTP- en syslogserver
+                      cisco.ios.ios_config:
+                        lines:
+                          - "ntp server {{ ntp_server }}"
+                          - "logging host {{ syslog_server }}"
+
+                    - name: Opslaan als de running-config afwijkt van de startup-config
+                      cisco.ios.ios_config:
+                        save_when: modified
+            - path: /home/cisco/ansible/playbooks/beschrijvingen.yml
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                ---
+                - name: Interface-omschrijvingen op de routers
+                  hosts: routers
+                  gather_facts: false
+
+                  tasks:
+                    - name: Omschrijvingen uit host_vars
+                      cisco.ios.ios_interfaces:
+                        config:
+                          - name: "{{ item.interface }}"
+                            description: "{{ item.tekst }}"
+                        state: merged
+                      loop: "{{ beschrijvingen }}"
+
+                    - name: Opslaan als de running-config afwijkt van de startup-config
+                      cisco.ios.ios_config:
+                        save_when: modified
+            - path: /home/cisco/ansible/playbooks/vlans.yml
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                ---
+                - name: VLAN's op de switches
+                  hosts: switches
+                  gather_facts: false
+
+                  tasks:
+                    - name: VLAN's uit group_vars/switches.yml
+                      cisco.ios.ios_vlans:
+                        config: "{{ vlans }}"
+                       state: merged
+            - path: /home/cisco/ansible/LEESMIJ.txt
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                Projectmap Ansible - Zorgcentrum De Linde
+                ==========================================
+                Gemaakt door de vorige beheerder. "Werkt bijna."
+
+                playbooks/site.yml          voert alles uit (basis, beschrijvingen, vlans)
+                playbooks/basis.yml         NTP en syslog op alle apparaten
+                playbooks/beschrijvingen.yml interface-omschrijvingen op de routers (uit host_vars)
+                playbooks/vlans.yml         VLAN's op de switches (uit group_vars/switches.yml)
+
+                Handig bij het zoeken:
+                  ansible-playbook <playbook> --syntax-check
+                  ansible-playbook <playbook> --check -v
+                  ansible-playbook <playbook> -vvv
+                  ansible-inventory --graph
+                  ansible-inventory --host <apparaat>
+                  ansible <hosts> -m cisco.ios.ios_command -a "commands='show ...'"
+            - path: /home/cisco/ansible/host_vars/R1.yml
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                ---
+                beschrijvingen:
+                  - interface: Ethernet0/1
+                    tekst: naar R2
+                  - interface: Ethernet0/2
+                    tekst: naar R3
+            - path: /home/cisco/ansible/host_vars/R2.yml
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                ---
+                beschrijvingen:
+                  - interface: Ethernet0/3
+                    tekst: uplink naar R1
+                  - interface: Ethernet0/2
+                    tekst: LAN zorgafdeling
+            - path: /home/cisco/ansible/host_vars/R3.yml
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                ---
+                beschrijvingen:
+                  - interface: Ethernet0/1
+                    tekst: uplink naar R1
+                  - interface: Ethernet0/2
+                    tekst: LAN kantoor
+          runcmd:
+            - chown -R cisco:cisco /home/cisco
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                addresses: [10.55.1.10/24]
+                routes:
+                  - to: default
+                    via: 10.55.1.1
+                nameservers:
+                  addresses: [8.8.8.8]
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: BEHEER
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -440
+    y: -160
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration: []
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: MGMT
+    node_definition: unmanaged_switch
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -240
+    y: -160
+    interfaces:
+      - id: i0
+        label: port0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i1
+        label: port1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i2
+        label: port2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i3
+        label: port3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i4
+        label: port4
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i5
+        label: port5
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i6
+        label: port6
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i7
+        label: port7
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R1
+          ip domain name lab.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          ip ssh server algorithm authentication publickey
+          username ansible privilege 15
+          ip ssh pubkey-chain
+           username ansible
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQCiJ8w4t0mGfVrHJc4QzTHZ2/YL7nIw+NUP/aCoeUZ6
+            zi1jXV2BLYCKXDNiKjD+b99IiJPC7BFabupGKkl7dhi23iyuY15muKGy4CNaUGehH7hM2q/8
+            R1jJBWsmt4y4Iy2NmJ0v5uSdE8fmNQrRq+hc2EQ7lkHSu6orsPyrMC80yef2jXgB3SJCWBdq
+            7k9edaL8zC7ZvPM4xziLWer+1+fpjUM1MzX3yKheHNEDRz9QRRMQyKBWINeuLEABpS+PQZn2
+            2ZoCe/FQhJI3qYQ0hIfmL6puKYN6ulIExnH8mHVwhuwLQHm3hKnUD6pLVqe8tz0UZmmb8wAB
+            5M7cvOCtNCLYO7+UiUrTY1h7u7zMIUu1Mg5gpwTk2fy3ZD+Gjc1vC7aPKbtEhj1kJiL60hIa
+            RTvKsID11Zt24ox2gMIYBqGdu1b7SfTPxQ6GBXkV+aKS6srFirlvHx1KgrT0uDy/Ae3JQZ6T
+            JBY2iClVBMi7wU3KMApt1qGBrN8UVuVXjTx2Amk=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+
+          interface Ethernet0/0
+           description beheernetwerk
+           ip address 10.55.1.1 255.255.255.0
+           ip nat inside
+           no shutdown
+          interface Ethernet0/1
+           ip address 10.55.12.1 255.255.255.252
+           ip nat inside
+           no shutdown
+          interface Ethernet0/2
+           ip address 10.55.13.1 255.255.255.252
+           ip nat inside
+           no shutdown
+          interface Ethernet0/3
+           description internet
+           ip address dhcp
+           ip nat outside
+           no shutdown
+          ip access-list standard NAT
+           permit 10.55.0.0 0.0.255.255
+          ip nat inside source list NAT interface Ethernet0/3 overload
+          router ospf 1
+           router-id 1.1.1.1
+           passive-interface Ethernet0/0
+           network 10.55.12.0 0.0.0.3 area 0
+           network 10.55.13.0 0.0.0.3 area 0
+           default-information originate
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: R1
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -40
+    y: -160
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R2
+          ip domain name lab.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          ip ssh server algorithm authentication publickey
+          username ansible privilege 15
+          ip ssh pubkey-chain
+           username ansible
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQCiJ8w4t0mGfVrHJc4QzTHZ2/YL7nIw+NUP/aCoeUZ6
+            zi1jXV2BLYCKXDNiKjD+b99IiJPC7BFabupGKkl7dhi23iyuY15muKGy4CNaUGehH7hM2q/8
+            R1jJBWsmt4y4Iy2NmJ0v5uSdE8fmNQrRq+hc2EQ7lkHSu6orsPyrMC80yef2jXgB3SJCWBdq
+            7k9edaL8zC7ZvPM4xziLWer+1+fpjUM1MzX3yKheHNEDRz9QRRMQyKBWINeuLEABpS+PQZn2
+            2ZoCe/FQhJI3qYQ0hIfmL6puKYN6ulIExnH8mHVwhuwLQHm3hKnUD6pLVqe8tz0UZmmb8wAB
+            5M7cvOCtNCLYO7+UiUrTY1h7u7zMIUu1Mg5gpwTk2fy3ZD+Gjc1vC7aPKbtEhj1kJiL60hIa
+            RTvKsID11Zt24ox2gMIYBqGdu1b7SfTPxQ6GBXkV+aKS6srFirlvHx1KgrT0uDy/Ae3JQZ6T
+            JBY2iClVBMi7wU3KMApt1qGBrN8UVuVXjTx2Amk=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+
+          interface Ethernet0/0
+           description beheernetwerk
+           ip address 10.55.1.2 255.255.255.0
+           no shutdown
+          interface Ethernet0/1
+           ip address 10.55.12.2 255.255.255.252
+           no shutdown
+          interface Ethernet0/2
+           ip address 10.55.20.1 255.255.255.0
+           no shutdown
+          interface Ethernet0/3
+           shutdown
+          router ospf 1
+           router-id 2.2.2.2
+           passive-interface Ethernet0/2
+           network 10.55.12.0 0.0.0.3 area 0
+           network 10.55.20.0 0.0.0.255 area 0
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: R2
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: 40
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R3
+          ip domain name lab.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          ip ssh server algorithm authentication publickey
+          username ansible privilege 15
+          ip ssh pubkey-chain
+           username ansible
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQCiJ8w4t0mGfVrHJc4QzTHZ2/YL7nIw+NUP/aCoeUZ6
+            zi1jXV2BLYCKXDNiKjD+b99IiJPC7BFabupGKkl7dhi23iyuY15muKGy4CNaUGehH7hM2q/8
+            R1jJBWsmt4y4Iy2NmJ0v5uSdE8fmNQrRq+hc2EQ7lkHSu6orsPyrMC80yef2jXgB3SJCWBdq
+            7k9edaL8zC7ZvPM4xziLWer+1+fpjUM1MzX3yKheHNEDRz9QRRMQyKBWINeuLEABpS+PQZn2
+            2ZoCe/FQhJI3qYQ0hIfmL6puKYN6ulIExnH8mHVwhuwLQHm3hKnUD6pLVqe8tz0UZmmb8wAB
+            5M7cvOCtNCLYO7+UiUrTY1h7u7zMIUu1Mg5gpwTk2fy3ZD+Gjc1vC7aPKbtEhj1kJiL60hIa
+            RTvKsID11Zt24ox2gMIYBqGdu1b7SfTPxQ6GBXkV+aKS6srFirlvHx1KgrT0uDy/Ae3JQZ6T
+            JBY2iClVBMi7wU3KMApt1qGBrN8UVuVXjTx2Amk=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+
+          interface Ethernet0/0
+           description beheernetwerk
+           ip address 10.55.1.3 255.255.255.0
+           no shutdown
+          interface Ethernet0/1
+           ip address 10.55.13.2 255.255.255.252
+           no shutdown
+          interface Ethernet0/2
+           ip address 10.55.30.1 255.255.255.0
+           no shutdown
+          interface Ethernet0/3
+           shutdown
+          router ospf 1
+           router-id 3.3.3.3
+           passive-interface Ethernet0/2
+           network 10.55.13.0 0.0.0.3 area 0
+           network 10.55.30.0 0.0.0.255 area 0
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: R3
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 120
+    y: 40
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname SW1
+          ip domain name lab.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          ip ssh server algorithm authentication publickey
+          username ansible privilege 15
+          ip ssh pubkey-chain
+           username ansible
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQCiJ8w4t0mGfVrHJc4QzTHZ2/YL7nIw+NUP/aCoeUZ6
+            zi1jXV2BLYCKXDNiKjD+b99IiJPC7BFabupGKkl7dhi23iyuY15muKGy4CNaUGehH7hM2q/8
+            R1jJBWsmt4y4Iy2NmJ0v5uSdE8fmNQrRq+hc2EQ7lkHSu6orsPyrMC80yef2jXgB3SJCWBdq
+            7k9edaL8zC7ZvPM4xziLWer+1+fpjUM1MzX3yKheHNEDRz9QRRMQyKBWINeuLEABpS+PQZn2
+            2ZoCe/FQhJI3qYQ0hIfmL6puKYN6ulIExnH8mHVwhuwLQHm3hKnUD6pLVqe8tz0UZmmb8wAB
+            5M7cvOCtNCLYO7+UiUrTY1h7u7zMIUu1Mg5gpwTk2fy3ZD+Gjc1vC7aPKbtEhj1kJiL60hIa
+            RTvKsID11Zt24ox2gMIYBqGdu1b7SfTPxQ6GBXkV+aKS6srFirlvHx1KgrT0uDy/Ae3JQZ6T
+            JBY2iClVBMi7wU3KMApt1qGBrN8UVuVXjTx2Amk=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+           access-class VTY-BEHEER in
+
+          vlan 99
+           name BEHEER
+          interface Ethernet0/0
+           description beheernetwerk
+           switchport mode access
+           switchport access vlan 99
+          interface Ethernet0/1
+           description uplink
+           switchport mode access
+          interface Vlan99
+           ip address 10.55.1.11 255.255.255.0
+           no shutdown
+          ip default-gateway 10.55.1.1
+
+          ip access-list standard VTY-BEHEER
+           permit host 10.55.1.10
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: null
+    label: SW1
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: 220
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname SW2
+          ip domain name lab.local
+          crypto key generate rsa modulus 3072
+          ip ssh version 2
+          ip ssh server algorithm authentication publickey
+          username ansible privilege 15
+          ip ssh pubkey-chain
+           username ansible
+            key-string
+            AAAAB3NzaC1yc2EAAAADAQABAAABgQCiJ8w4t0mGfVrHJc4QzTHZ2/YL7nIw+NUP/aCoeUZ6
+            zi1jXV2BLYCKXDNiKjD+b99IiJPC7BFabupGKkl7dhi23iyuY15muKGy4CNaUGehH7hM2q/8
+            R1jJBWsmt4y4Iy2NmJ0v5uSdE8fmNQrRq+hc2EQ7lkHSu6orsPyrMC80yef2jXgB3SJCWBdq
+            7k9edaL8zC7ZvPM4xziLWer+1+fpjUM1MzX3yKheHNEDRz9QRRMQyKBWINeuLEABpS+PQZn2
+            2ZoCe/FQhJI3qYQ0hIfmL6puKYN6ulIExnH8mHVwhuwLQHm3hKnUD6pLVqe8tz0UZmmb8wAB
+            5M7cvOCtNCLYO7+UiUrTY1h7u7zMIUu1Mg5gpwTk2fy3ZD+Gjc1vC7aPKbtEhj1kJiL60hIa
+            RTvKsID11Zt24ox2gMIYBqGdu1b7SfTPxQ6GBXkV+aKS6srFirlvHx1KgrT0uDy/Ae3JQZ6T
+            JBY2iClVBMi7wU3KMApt1qGBrN8UVuVXjTx2Amk=
+            exit
+          line vty 0 4
+           login local
+           transport input ssh
+           access-class VTY-BEHEER in
+
+          vlan 99
+           name BEHEER
+          interface Ethernet0/0
+           description beheernetwerk
+           switchport mode access
+           switchport access vlan 99
+          interface Ethernet0/1
+           description uplink
+           switchport mode access
+          interface Vlan99
+           ip address 10.55.1.12 255.255.255.0
+           no shutdown
+          ip default-gateway 10.55.1.1
+
+          ip access-list standard VTY-BEHEER
+           permit host 10.55.1.100
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n7
+    image_definition: null
+    label: SW2
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 120
+    y: 220
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+links:
+  - id: l0
+    n1: n0
+    n2: n3
+    i1: i0
+    i2: i4
+    conditioning: {}
+    label: INTERNET-port<->R1-Ethernet0/3
+  - id: l1
+    n1: n1
+    n2: n2
+    i1: i0
+    i2: i0
+    conditioning: {}
+    label: BEHEER-ens2<->MGMT-port0
+  - id: l2
+    n1: n3
+    n2: n2
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: R1-Ethernet0/0<->MGMT-port1
+  - id: l3
+    n1: n4
+    n2: n2
+    i1: i1
+    i2: i2
+    conditioning: {}
+    label: R2-Ethernet0/0<->MGMT-port2
+  - id: l4
+    n1: n5
+    n2: n2
+    i1: i1
+    i2: i3
+    conditioning: {}
+    label: R3-Ethernet0/0<->MGMT-port3
+  - id: l5
+    n1: n6
+    n2: n2
+    i1: i1
+    i2: i4
+    conditioning: {}
+    label: SW1-Ethernet0/0<->MGMT-port4
+  - id: l6
+    n1: n7
+    n2: n2
+    i1: i1
+    i2: i5
+    conditioning: {}
+    label: SW2-Ethernet0/0<->MGMT-port5
+  - id: l7
+    n1: n3
+    n2: n4
+    i1: i2
+    i2: i2
+    conditioning: {}
+    label: R1-Ethernet0/1<->R2-Ethernet0/1
+  - id: l8
+    n1: n3
+    n2: n5
+    i1: i3
+    i2: i2
+    conditioning: {}
+    label: R1-Ethernet0/2<->R3-Ethernet0/1
+  - id: l9
+    n1: n4
+    n2: n6
+    i1: i3
+    i2: i2
+    conditioning: {}
+    label: R2-Ethernet0/2<->SW1-Ethernet0/1
+  - id: l10
+    n1: n5
+    n2: n7
+    i1: i3
+    i2: i2
+    conditioning: {}
+    label: R3-Ethernet0/2<->SW2-Ethernet0/1
+lab:
+  description: 'Troubleshootinglab Ansible: een overgedragen Ansible-project laten
+    werken en het netwerk naar de gewenste situatie brengen.'
+  notes: |-
+    # Lab 5.5.3 - Het project van de vorige beheerder
+
+    ## Situatie
+    **Zorgcentrum De Linde** had een beheerder die alles met Ansible deed. Hij is vertrokken. Zijn laatste bericht: *"Het project in ~/ansible werkt bijna, je hoeft alleen nog `site.yml` te draaien."*
+
+    Jouw opdracht: zorg dat het netwerk aan de **gewenste situatie** voldoet, door het Ansible-project te repareren en uit te voeren. Configureer de gewenste situatie **niet** met de hand. Je mag de console alleen gebruiken om te kijken, en om iets te herstellen waardoor Ansible het apparaat niet kan bereiken.
+
+    ## Topologie
+    | Apparaat | Beheeradres | Overig |
+    |---|---|---|
+    | BEHEER (Ubuntu) | 10.55.1.10 | Ansible, projectmap `~/ansible` |
+    | R1 | 10.55.1.1 | E0/1 → R2 (10.55.12.0/30), E0/2 → R3 (10.55.13.0/30), E0/3 internet |
+    | R2 | 10.55.1.2 | E0/1 → R1, E0/2 → SW1 (LAN 10.55.20.0/24) |
+    | R3 | 10.55.1.3 | E0/1 → R1, E0/2 → SW2 (LAN 10.55.30.0/24) |
+    | SW1 | 10.55.1.11 (Vlan99) | E0/0 beheer (VLAN 99), E0/1 uplink naar R2 |
+    | SW2 | 10.55.1.12 (Vlan99) | E0/0 beheer (VLAN 99), E0/1 uplink naar R3 |
+
+    Alle apparaten hangen met Ethernet0/0 aan het beheernetwerk 10.55.1.0/24 (switch MGMT).
+    Ansible logt in als gebruiker `ansible` met een SSH-sleutel (`~/.ssh/ansible_key`), zonder wachtwoord.
+    Inloggen op BEHEER: `cisco` / `cisco`. Routers en switches: via de console.
+
+    Wacht na het opstarten tot `ansible --version` werkt (±2-3 minuten). Werk vanuit `cd ~/ansible`, en lees eerst `LEESMIJ.txt`.
+
+    ## Gewenste situatie
+    | Wat | Waar | Waarde |
+    |---|---|---|
+    | NTP-server | alle 5 apparaten | `ntp server 10.55.1.10` |
+    | Syslogserver | alle 5 apparaten | `logging host 10.55.1.10` |
+    | Omschrijvingen | R1 | E0/1 "naar R2", E0/2 "naar R3" |
+    | | R2 | E0/1 "uplink naar R1", E0/2 "LAN zorgafdeling" |
+    | | R3 | E0/1 "uplink naar R1", E0/2 "LAN kantoor" |
+    | VLAN's | SW1 en SW2 | 10 ZORG, 20 KANTOOR, 30 BEWONERS-WIFI, 99 BEHEER |
+    | Ansible | BEHEER | `ansible-playbook playbooks/site.yml` geeft bij de tweede keer voor **alle 5** apparaten `failed=0` en `changed=0` |
+    | Beveiliging | SW1 en SW2 | SSH (vty) alleen toegestaan vanaf BEHEER (10.55.1.10) |
+
+    ## Werkwijze
+    1. Voer `ansible-playbook playbooks/site.yml` uit en lees de foutmelding nauwkeurig. Welk bestand, welke regel, welk apparaat?
+    2. Gebruik de hulpmiddelen uit `LEESMIJ.txt`: `--syntax-check`, `ansible-inventory --graph` en `--host`, `-v`/`-vvv`.
+    3. Los één probleem tegelijk op, en voer het playbook daarna opnieuw uit.
+    4. Let op: niet elke fout geeft een foutmelding. Controleer het resultaat ook op de apparaten zelf, bijvoorbeeld met:
+       `ansible routers -m cisco.ios.ios_command -a "commands='show interfaces description'"`
+    5. Houd een logboek bij: per probleem het symptoom (letterlijke melding), de oorzaak (bestand + regel) en de oplossing.
+
+    ## Opdrachten
+    1. Vul het logboek in voor alle problemen die je vindt (de vorige beheerder heeft er meer dan één achtergelaten).
+    2. Welke van de problemen gaf **geen** foutmelding? Hoe heb je ze toch gevonden?
+    3. Eén probleem kon je niet met Ansible oplossen. Welk, en waarom niet?
+    4. Bedenk voor elk probleem hoe je het in de toekomst eerder had kunnen ontdekken (denk aan `--syntax-check`, `--check`, een controle-playbook, code review).
+
+    ## Reflectie
+    1. Waarom is het gevaarlijk als een apparaat "stil" wordt overgeslagen?
+    2. Variabelen kunnen op meerdere plaatsen staan (inventory, `group_vars/<groep>.yml`, `host_vars/<host>.yml`). Welke wint als dezelfde variabele op twee plaatsen staat? Wat zag je daarvan in dit lab?
+    3. Ansible heeft SSH nodig om een apparaat te kunnen beheren. Wat betekent dat als je met Ansible de vty-ACL of de SSH-instellingen wilt wijzigen?
+  title: Lab 5.5.3 - Het project van de vorige beheerder
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
