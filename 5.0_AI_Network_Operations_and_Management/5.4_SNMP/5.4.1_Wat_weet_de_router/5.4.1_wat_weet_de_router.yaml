@@ -1,0 +1,689 @@
+annotations:
+  - border_color: '#1F4E79'
+    border_style: ''
+    color: '#1F4E79'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      Inloggen: NMS/PC1/PC2 cisco / cisco, routers via de console.
+      Communities: Vlinder-RO (lezen), Vlinder-RW (schrijven), Vlinder-TRAP
+      Op NMS: snmpget, snmpwalk, snmpset, nms, traps
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -560.0
+    y1: -360.0
+    z_index: 1
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: default
+        content: NAT
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: INTERNET
+    node_definition: external_connector
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -240
+    interfaces:
+      - id: i0
+        label: port
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: NMS
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          package_update: true
+          packages:
+            - snmp
+            - snmptrapd
+            - snmp-mibs-downloader
+          write_files:
+            - path: /home/cisco/nms/apparaten.conf
+              owner: cisco:cisco
+              permissions: '0644'
+              defer: true
+              content: |
+                # naam  ip-adres     versie  community
+                R1      10.54.1.1    v2c     Vlinder-RO
+                R2      10.54.12.2   v2c     Vlinder-RO
+            - path: /opt/nms/nms.py
+              owner: root:root
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/usr/bin/env python3
+                """nms - een heel klein monitoringdashboard (Network Management Station) op basis van SNMP.
+
+                Gebruik:
+                    nms            blijft draaien en vraagt elke 60 seconden alle apparaten uit (stoppen: Ctrl+C)
+                    nms -i 20      zelfde, maar elke 20 seconden
+                    nms -1         één keer uitvragen (er wordt dan geen verkeer berekend)
+
+                Apparaten staan in ~/nms/apparaten.conf, één per regel:
+                    <naam> <ip-adres> v2c <community>
+                    <naam> <ip-adres> v3 <gebruiker> <auth-wachtwoord> <priv-wachtwoord>     (SHA + AES-128, authPriv)
+
+                Per apparaat vraagt nms op (polling):
+                    SNMPv2-MIB::sysUpTime.0                     hoe lang draait de SNMP-agent al
+                    IF-MIB::ifDescr, ifAdminStatus, ifOperStatus naam, ingestelde status en werkelijke status
+                    IF-MIB::ifHCInOctets, ifHCOutOctets         byte-tellers -> verkeer = verschil x 8 / tijd
+                """
+                import subprocess
+                import sys
+                import time
+                from pathlib import Path
+
+                CONF = Path.home() / "nms" / "apparaten.conf"
+
+
+                def lees_conf():
+                    apparaten = []
+                    for regel in CONF.read_text().splitlines():
+                        d = regel.split()
+                        if not d or d[0].startswith("#"):
+                            continue
+                        if len(d) >= 4 and d[2] == "v2c":
+                            auth = ["-v2c", "-c", d[3]]
+                        elif len(d) >= 6 and d[2] == "v3":
+                            auth = ["-v3", "-l", "authPriv", "-u", d[3], "-a", "SHA", "-A", d[4], "-x", "AES", "-X", d[5]]
+                        else:
+                            print(f"[!] Regel niet begrepen in {CONF}: {regel}")
+                            continue
+                        apparaten.append((d[0], d[1], auth, d[2]))
+                    return apparaten
+
+
+                def snmp(cmd, auth, ip, *oids):
+                    p = subprocess.run([cmd, *auth, "-t", "2", "-r", "1", "-OQs", ip, *oids],
+                                       capture_output=True, text=True)
+                    if p.returncode != 0 or "Timeout" in p.stderr:
+                        fout = (p.stderr.strip().splitlines() or ["geen antwoord"])[-1]
+                        return None, fout
+                    res = {}
+                    for regel in p.stdout.splitlines():
+                        if " = " in regel:
+                            k, v = regel.split(" = ", 1)
+                            res[k.strip()] = v.strip().strip('"')
+                    return res, None
+
+
+                def poll(ip, auth):
+                    up, fout = snmp("snmpget", auth, ip, "sysUpTime.0", "sysName.0")
+                    if up is None:
+                        return None, fout
+                    uptime = next((v for k, v in up.items() if k.startswith("sysUpTime")), "?")
+                    data = {"uptime": uptime, "naam": up.get("sysName.0", "?"), "if": {}}
+                    for kol in ("ifDescr", "ifAdminStatus", "ifOperStatus", "ifHCInOctets", "ifHCOutOctets"):
+                        res, fout = snmp("snmpbulkwalk", auth, ip, kol)
+                        if res is None:
+                            return None, fout
+                        for k, v in res.items():
+                            idx = k.split(".")[-1]
+                            data["if"].setdefault(idx, {})[kol] = v
+                    return data, None
+
+
+                def mbit(nu, vorig, sec):
+                    try:
+                        return f"{(int(nu) - int(vorig)) * 8 / sec / 1e6:7.2f}"
+                    except (ValueError, TypeError, ZeroDivisionError):
+                        return "      -"
+
+
+                def toon(apparaten, staat, vorige, interval):
+                    print("\033[2J\033[H", end="")
+                    print(f"NMS-dashboard   poll om {time.strftime('%H:%M:%S')}   interval {interval} s   (Ctrl+C = stoppen)")
+                    print("=" * 78)
+                    for naam, ip, auth, versie in apparaten:
+                        data, fout, t = staat[naam]
+                        if data is None:
+                            print(f"\n{naam} ({ip}, SNMP{versie})   ONBEREIKBAAR: {fout}")
+                            continue
+                        print(f"\n{naam} ({ip}, SNMP{versie})   sysName={data['naam']}   uptime agent {data['uptime']}")
+                        print(f"   {'idx':4}{'interface':16}{'status':10}{'in Mbit/s':>11}{'uit Mbit/s':>12}")
+                        oud = vorige.get(naam)
+                        for idx, i in sorted(data["if"].items(), key=lambda x: int(x[0])):
+                            if i.get("ifDescr", "").startswith("Null"):
+                                continue
+                            if oud and oud[0] is not None and idx in oud[0]["if"]:
+                                sec = t - oud[2]
+                                o = oud[0]["if"][idx]
+                                inn = mbit(i.get("ifHCInOctets"), o.get("ifHCInOctets"), sec)
+                                uit = mbit(i.get("ifHCOutOctets"), o.get("ifHCOutOctets"), sec)
+                            else:
+                                inn = uit = "      -"
+                            status = i.get("ifOperStatus", "?")
+                            if i.get("ifAdminStatus", "").startswith("down"):
+                                status, markering = "uit", "  (bewust uitgezet)"
+                            else:
+                                markering = "  <-- DOWN" if status.startswith("down") else ""
+                            print(f"   {idx:4}{i.get('ifDescr', '?'):16}{status:10}{inn:>11}{uit:>12}{markering}")
+                    print("\nVerkeer = (teller nu - teller vorige poll) x 8 / seconden. Bij de eerste poll is er nog geen verschil.")
+
+
+                def main():
+                    args = sys.argv[1:]
+                    if args and args[0] in ("-h", "--help"):
+                        print(__doc__)
+                        return
+                    eenmaal = "-1" in args
+                    interval = int(args[args.index("-i") + 1]) if "-i" in args else 60
+                    apparaten = lees_conf()
+                    vorige = {}
+                    try:
+                        while True:
+                            staat = {}
+                            for naam, ip, auth, versie in apparaten:
+                                data, fout = poll(ip, auth)
+                                staat[naam] = (data, fout, time.time())
+                            toon(apparaten, staat, vorige, interval)
+                            if eenmaal:
+                                return
+                            vorige = staat
+                            time.sleep(interval)
+                    except KeyboardInterrupt:
+                        print("\nnms gestopt.")
+
+
+                if __name__ == "__main__":
+                    main()
+            - path: /usr/local/bin/traps
+              owner: root:root
+              permissions: '0755'
+              defer: true
+              content: |
+                #!/bin/bash
+                # traps - toont de SNMP-traps en -informs die het NMS heeft ontvangen (UDP 162)
+                #   traps        laatste 20 meldingen
+                #   traps -f     blijf meekijken (stoppen met Ctrl+C)
+                LOG=/var/log/snmp-traps.log
+                if [ "$1" = "-f" ]; then tail -n 5 -f "$LOG" | tr '\t' '\n'; else tail -n 40 "$LOG" | tr '\t' '\n'; fi
+            - path: /etc/snmp/lab-trapd.conf
+              owner: root:root
+              permissions: '0644'
+              defer: true
+              content: |
+                authCommunity log Vlinder-TRAP
+            - path: /etc/systemd/system/traps-ontvanger.service
+              owner: root:root
+              permissions: '0644'
+              defer: true
+              content: |
+                [Unit]
+                Description=SNMP-trapontvanger voor het lab (snmptrapd)
+                After=network-online.target
+                [Service]
+                ExecStartPre=/bin/sh -c 'touch /var/log/snmp-traps.log; chmod 644 /var/log/snmp-traps.log'
+                ExecStart=/usr/sbin/snmptrapd -f -C -c /etc/snmp/lab-trapd.conf -m +OSPF-MIB:OSPF-TRAP-MIB -Lf /var/log/snmp-traps.log udp:162
+                Restart=always
+                [Install]
+                WantedBy=multi-user.target
+          runcmd:
+            - chown -R cisco:cisco /home/cisco
+            - sed -i 's/^mibs :/#mibs :/' /etc/snmp/snmp.conf
+            - echo 'mibs +OSPF-MIB:OSPF-TRAP-MIB' >> /etc/snmp/snmp.conf
+            - systemctl disable --now snmpd snmptrapd.socket snmptrapd || true
+            - ln -sf /opt/nms/nms.py /usr/local/bin/nms
+            - systemctl daemon-reload
+            - systemctl enable --now traps-ontvanger
+      - name: network-config
+        content: |-
+          network:
+            version: 2
+            ethernets:
+              ens2:
+                addresses: [10.54.1.10/24]
+                routes:
+                  - to: default
+                    via: 10.54.1.1
+                nameservers:
+                  addresses: [8.8.8.8]
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: NMS
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -360
+    y: 0
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R1
+          interface Ethernet0/0
+           description beheernetwerk (NMS)
+           ip address 10.54.1.1 255.255.255.0
+           ip nat inside
+           no shutdown
+          interface Ethernet0/1
+           description naar R2
+           ip address 10.54.12.1 255.255.255.252
+           ip nat inside
+           no shutdown
+          interface Ethernet0/2
+           description LAN receptie
+           ip address 10.54.10.1 255.255.255.0
+           ip nat inside
+           no shutdown
+          interface Ethernet0/3
+           description internet
+           ip address dhcp
+           ip nat outside
+           no shutdown
+          ip access-list standard NAT
+           permit 10.54.0.0 0.0.255.255
+          ip nat inside source list NAT interface Ethernet0/3 overload
+          router ospf 1
+           router-id 1.1.1.1
+           passive-interface Ethernet0/0
+           passive-interface Ethernet0/2
+           network 10.54.0.0 0.0.255.255 area 0
+           default-information originate
+
+          snmp-server community Vlinder-RO RO
+          snmp-server community Vlinder-RW RW
+          snmp-server location Vakantiepark De Vlinder, receptie
+          snmp-server contact Servicedesk De Vlinder
+          snmp-server ifindex persist
+          snmp-server enable traps snmp linkdown linkup coldstart warmstart
+          snmp-server enable traps ospf state-change neighbor-state-change
+          snmp-server host 10.54.1.10 version 2c Vlinder-TRAP
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: R1
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname PC1
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.54.10.10/24 dev eth0
+          ip route add default via 10.54.10.1
+          echo nameserver 8.8.8.8 > /etc/resolv.conf
+          (for i in $(seq 1 60); do apk add -q iperf3 >/tmp/apk.log 2>&1 && break; sleep 10; done; true) &
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: PC1
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname R2
+          interface Ethernet0/0
+           description naar R1
+           ip address 10.54.12.2 255.255.255.252
+           load-interval 30
+           no shutdown
+          interface Ethernet0/1
+           description LAN zwembad en recreatie
+           ip address 10.54.20.1 255.255.255.0
+           load-interval 30
+           no shutdown
+          interface Ethernet0/2
+           shutdown
+          interface Ethernet0/3
+           shutdown
+          router ospf 1
+           router-id 2.2.2.2
+           passive-interface Ethernet0/1
+           network 10.54.0.0 0.0.255.255 area 0
+
+          snmp-server community Vlinder-RO RO
+          snmp-server community Vlinder-RW RW
+          snmp-server location Vakantiepark De Vlinder, zwembad
+          snmp-server contact Servicedesk De Vlinder
+          snmp-server ifindex persist
+          snmp-server enable traps snmp linkdown linkup coldstart warmstart
+          snmp-server enable traps ospf state-change neighbor-state-change
+          snmp-server host 10.54.1.10 version 2c Vlinder-TRAP
+
+          line con 0
+           privilege level 15
+           exec-timeout 0 0
+           logging synchronous
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: R2
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 280
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          hostname PC2
+          USERNAME=cisco
+          PASSWORD=cisco
+          # standaard-DHCP-client van het image uitschakelen (statische host)
+          sed -i 's/iface eth0 inet dhcp/iface eth0 inet manual/' /etc/network/interfaces
+          pkill udhcpc 2>/dev/null
+          ip addr flush dev eth0
+          ip link set dev eth0 up
+          ip address add 10.54.20.10/24 dev eth0
+          ip route add default via 10.54.20.1
+          echo nameserver 8.8.8.8 > /etc/resolv.conf
+          (for i in $(seq 1 60); do apk add -q iperf3 >/tmp/apk.log 2>&1 && break; sleep 10; done; iperf3 -s -D) &
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: PC2
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 520
+    y: 0
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n2
+    i1: i0
+    i2: i4
+    conditioning: {}
+    label: INTERNET-port<->R1-Ethernet0/3
+  - id: l1
+    n1: n1
+    n2: n2
+    i1: i0
+    i2: i1
+    conditioning: {}
+    label: NMS-ens2<->R1-Ethernet0/0
+  - id: l2
+    n1: n2
+    n2: n3
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: R1-Ethernet0/2<->PC1-eth0
+  - id: l3
+    n1: n2
+    n2: n4
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: R1-Ethernet0/1<->R2-Ethernet0/0
+  - id: l4
+    n1: n4
+    n2: n5
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: R2-Ethernet0/1<->PC2-eth0
+lab:
+  description: 'Verkenningslab SNMP: manager en agent, MIB/OID, Get/GetNext/GetBulk/walk,
+    bandbreedte uit ifHCInOctets, polling-dashboard, traps en informs, Set met RO/RW-community.'
+  notes: |-
+    # Lab 5.4.1 - Wat weet de router?
+
+    ## Situatie
+    **Vakantiepark De Vlinder** wil weten of het netwerk goed werkt, zonder dat iemand de hele dag op routers inlogt. Daarvoor gebruiken ze **SNMP** (Simple Network Management Protocol):
+    - een **NMS** (Network Management Station, de *manager*) vraagt gegevens op;
+    - de routers (de *agents*) geven antwoord, en melden zelf als er iets gebeurt.
+
+    In dit lab ontdek je hoe dat werkt.
+
+    ## Topologie
+    | Apparaat | Adres | Rol |
+    |---|---|---|
+    | NMS (Ubuntu) | 10.54.1.10/24 | manager: net-snmp-hulpmiddelen, `nms`-dashboard, trapontvanger |
+    | R1 | 10.54.1.1 (beheer), 10.54.10.1 (receptie), 10.54.12.1 | agent |
+    | R2 | 10.54.12.2, 10.54.20.1 (zwembad) | agent |
+    | PC1 | 10.54.10.10 | pc bij de receptie |
+    | PC2 | 10.54.20.10 | server bij het zwembad (iperf3-server) |
+
+    Inloggen: NMS, PC1 en PC2 `cisco` / `cisco`; routers via de console.
+    SNMP-gegevens (SNMPv2c):
+
+    | Community | Recht |
+    |---|---|
+    | `Vlinder-RO` | alleen lezen |
+    | `Vlinder-RW` | lezen en schrijven |
+    | `Vlinder-TRAP` | voor traps naar het NMS |
+
+    Na het opstarten installeert NMS zelf de SNMP-software. Wacht tot `which snmpget` een pad geeft (±2 minuten).
+
+    ## Achtergrond
+    | Begrip | Betekenis |
+    |---|---|
+    | **MIB** | Management Information Base: de "woordenlijst" van wat je kunt opvragen |
+    | **OID** | Object Identifier: het unieke nummer van één gegeven, bijvoorbeeld `1.3.6.1.2.1.1.5.0` (= sysName) |
+    | **Get / GetNext / GetBulk** | één waarde opvragen / de volgende in de boom / een heel blok tegelijk |
+    | **Set** | een waarde wijzigen |
+    | **Trap / Inform** | een melding die de agent zelf stuurt (een inform moet bevestigd worden) |
+    | **Poorten** | UDP 161 (vragen aan de agent) en UDP 162 (meldingen naar de manager) |
+
+    ## Deel 1 - Get: losse gegevens opvragen
+    1. Vraag op NMS de systeemgegevens van R1 op:
+       `snmpget -v2c -c Vlinder-RO 10.54.1.1 sysDescr.0 sysName.0 sysLocation.0 sysContact.0 sysUpTime.0`
+       Waar staan deze gegevens in de configuratie van R1?
+    2. Zet de naam om in een nummer: `snmptranslate -On SNMPv2-MIB::sysName.0`. Vraag sysName nu op met het nummer in plaats van de naam. Krijg je hetzelfde antwoord?
+    3. Teken het begin van de OID-boom: wat betekenen de delen `1.3.6.1.2.1` en `1.3.6.1.4.1`? Tip: `snmptranslate -Tp -IR system | head -20` en `snmptranslate -Td SNMPv2-SMI::enterprises`.
+    4. Leveranciers hebben hun eigen MIB onder `enterprises`. Cisco heeft nummer 9. Vraag de processorbelasting van R1 op (in %, gemiddelde over 5 seconden, 1 minuut en 5 minuten):
+       `snmpget -v2c -c Vlinder-RO 10.54.1.1 1.3.6.1.4.1.9.2.1.56.0 1.3.6.1.4.1.9.2.1.57.0 1.3.6.1.4.1.9.2.1.58.0`
+       Waarom krijg je hier geen namen te zien maar alleen nummers?
+    5. Vergelijk sysUpTime met `show version | include uptime` op R1. Is dat hetzelfde? (Tip: van welk proces is sysUpTime de uptime?)
+
+    ## Deel 2 - Walk: een tabel doorlopen
+    1. Vraag alle interfacenamen op: `snmpwalk -v2c -c Vlinder-RO 10.54.12.2 ifDescr`. Wat is het getal achter `ifDescr.`? Vergelijk met `show snmp mib ifmib ifindex` op R2.
+    2. Vraag de status op: `snmpwalk -v2c -c Vlinder-RO 10.54.12.2 ifOperStatus`. Welk ifIndex hoort bij welke interface? Welke interfaces zijn `down`?
+    3. Doe een GetNext op `sysName.0`: `snmpgetnext -v2c -c Vlinder-RO 10.54.12.2 sysName.0`. Welk object krijg je terug? Leg uit hoe snmpwalk met GetNext een hele tabel doorloopt.
+    4. Vergelijk walk met bulkwalk:
+       - Kijk op R2 naar `show snmp | include packets input`.
+       - Voer `snmpwalk -v2c -c Vlinder-RO 10.54.12.2 ifTable` uit, en kijk opnieuw.
+       - Doe hetzelfde met `snmpbulkwalk`.
+       Hoeveel pakketten kostte elk? Waarom is dat verschil belangrijk voor een NMS dat 500 apparaten bewaakt?
+
+    ## Deel 3 - Tellers: zelf het verkeer uitrekenen
+    1. Start op PC1 verkeer naar PC2 (8 Mbit/s, 2 minuten): `iperf3 -c 10.54.20.10 -b 8M -t 120`
+    2. Vraag op NMS meteen de ontvangen bytes op van R2 Ethernet0/0 (ifIndex 1), wacht ±20 seconden en vraag ze nog een keer op:
+       `snmpget -v2c -c Vlinder-RO 10.54.12.2 ifHCInOctets.1 sysUpTime.0`
+    3. Reken uit: verkeer (Mbit/s) = (teller2 − teller1) × 8 / (tijd2 − tijd1) / 1 000 000. Gebruik sysUpTime voor de tijd (in honderdsten van een seconde). Klopt de uitkomst met 8 Mbit/s?
+    4. Vergelijk met R2: `show interfaces Ethernet0/0 | include rate`.
+    5. Waarom gebruik je ifHCInOctets (64 bit) en niet ifInOctets (32 bit)? Reken uit na hoeveel tijd een 32-bit-teller bij 1 Gbit/s weer bij 0 begint.
+    6. Start het dashboard: `nms -i 20` (stoppen met Ctrl+C). Het dashboard doet precies wat jij net met de hand deed. Start eventueel opnieuw verkeer op PC1. Lees `nms -h`: welke OID's vraagt het dashboard op?
+
+    ## Deel 4 - Traps: de router meldt zelf
+    1. Start het dashboard met het standaardinterval: `nms` (elke 60 seconden).
+    2. Zet op R2 via de console de interface naar het zwembad uit: `interface Ethernet0/1` → `shutdown`. Noteer de tijd (`show clock`).
+    3. Hoe lang duurt het voordat het dashboard de storing laat zien?
+    4. Stop het dashboard en bekijk de traps: `traps`. Wanneer kwam de linkDown-trap binnen? Welke gegevens zitten erin?
+    5. Zet de interface weer aan. Welke trap volgt?
+       - Zet nu op **R1** de verbinding naar R2 uit (`interface Ethernet0/1` → `shutdown`). Wacht een minuut en zet hem weer aan.
+       - Bekijk de traps: welke traps stuurde R1 bij het uitzetten, en welke bij het aanzetten (`linkDown`, `linkUp`, `ospfNbrStateChange`)?
+       - Ook R2 merkt dat zijn OSPF-buur wegvalt. Zie je een trap van R2 van het moment van de storing? Wanneer kwamen de traps van R2 wél binnen? Verklaar dit. Wat betekent dit voor het bewaken met alleen traps?
+    6. Bekijk `show snmp host` en `show snmp | section Trap` op R2. Hoeveel traps heeft R2 verstuurd?
+    7. Traps gaan over UDP zonder bevestiging. Configureer op R2 een **inform** naar het NMS en een inform naar een NMS dat niet bestaat:
+       `snmp-server host 10.54.1.10 informs version 2c Vlinder-TRAP`
+       `snmp-server host 10.54.1.99 informs version 2c Vlinder-TRAP`
+       Zet Ethernet0/1 nog een keer uit en weer aan. Bekijk direct `show snmp pending` en daarna `show snmp | section Inform`. Wat is het verschil tussen de twee bestemmingen?
+
+    ## Deel 5 - Set: wijzigen via SNMP
+    1. Wijzig het contact van R1 met de RO-community:
+       `snmpset -v2c -c Vlinder-RO 10.54.1.1 sysContact.0 s "Jan - toestel 214"`. Wat gebeurt er?
+    2. Doe hetzelfde met `Vlinder-RW`. Controleer op R1 met `show running-config | include contact`.
+    3. Zet via SNMP een interface uit: `snmpset -v2c -c Vlinder-RW 10.54.12.2 ifAdminStatus.2 i 2`. Wat zie je op R2, en wat in `traps`? Zet hem terug met `i 1`.
+    4. Bekijk `show snmp` op R2. Welke tellers zijn er opgelopen?
+    5. Wat kan iemand die de RW-community kent? Waarom gebruiken de meeste organisaties SNMP alleen om te lezen?
+
+    ## Reflectie
+    1. Leg in je eigen woorden uit: manager, agent, MIB, OID.
+    2. Polling of traps: wat zijn de voor- en nadelen van elk? Waarom gebruikt een goed NMS allebei?
+    3. Wat is het verschil tussen een trap en een inform?
+    4. Noem drie dingen die een beheerafdeling met SNMP-gegevens doet (denk aan grafieken, alarmen en inventaris).
+    5. In dit lab stond de community in de opdracht. Is dat een probleem? Dat onderzoek je in lab 5.4.2.
+  title: Lab 5.4.1 - Wat weet de router
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1

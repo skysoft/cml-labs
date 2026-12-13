@@ -75,6 +75,6 @@ Gebruikte node-types: `iol-xe`, `ioll2-xe`, `unmanaged_switch` en `alpine`.
 | [5.1 Agentic AI](5.0_AI_Network_Operations_and_Management/5.1_Agentic_AI/) | 2 |
 | [5.2 Prompting Generative AI](5.0_AI_Network_Operations_and_Management/5.2_Prompting_Generative_AI/) | 2 |
 | [5.3 Network Management Approaches](5.0_AI_Network_Operations_and_Management/5.3_Network_Management_Approaches/) | 3 |
-| [5.4 SNMP](5.0_AI_Network_Operations_and_Management/5.4_SNMP/) | - |
+| [5.4 SNMP](5.0_AI_Network_Operations_and_Management/5.4_SNMP/) | 2 |
 | [5.5 Ansible](5.0_AI_Network_Operations_and_Management/5.5_Ansible/) | - |
 | [5.6 Syslog](5.0_AI_Network_Operations_and_Management/5.6_Syslog/) | - |
